@@ -872,6 +872,47 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
                 pol = "REJECT"
             sr_rules.append(f"RULE-SET,https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/Shadowrocket/{r}.list,{pol}")
 
+    # 从 rewrite/QuantumultX 自动提取纯 URL 去广告拦截与跳转规则（100% 与 QX 联动，零 JS 报错风险）
+    sr_rewrites = [
+        "^https?://(www.)?g.cn https://www.google.com 302",
+        "^https?://(www.)?google.cn https://www.google.com 302",
+    ]
+    sr_mitm_hosts = set()
+    sr_rw_sources = {"amapads", "caiyunads", "goofishads", "qishuimusicads", "tiebaads", "weiboads", "soul", "unblockurlinwechat"}
+    qx_rw_dir = "rewrite/QuantumultX"
+    if os.path.exists(qx_rw_dir):
+        for fname in sorted(os.listdir(qx_rw_dir)):
+            if not fname.endswith((".conf", ".snippet")):
+                continue
+            bname = os.path.splitext(fname)[0].lower()
+            if bname not in sr_rw_sources:
+                continue
+            if not REWRITE_META.get(bname, (None, True))[1]:
+                continue
+            with open(os.path.join(qx_rw_dir, fname), "r", encoding="utf-8", errors="ignore") as rf:
+                content_lines = rf.read().splitlines()
+            file_rw_count = 0
+            for line in content_lines:
+                s = line.strip()
+                if not s or s.startswith(("#", ";", "//")):
+                    continue
+                m_rw = re.match(r"^(\S+)\s+url\s+(reject-200|reject-img|reject-dict|reject)\s*$", s)
+                if m_rw:
+                    sr_rewrites.append(f"{m_rw.group(1)} - {m_rw.group(2)}")
+                    file_rw_count += 1
+                    continue
+                m_302 = re.match(r"^(\S+)\s+url\s+(302|307)\s+(\S+)\s*$", s)
+                if m_302:
+                    sr_rewrites.append(f"{m_302.group(1)} {m_302.group(3)} {m_302.group(2)}")
+                    file_rw_count += 1
+            if file_rw_count > 0:
+                for line in content_lines:
+                    if line.strip().startswith("hostname") and "=" in line:
+                        for h in line.split("=", 1)[1].split(","):
+                            h = h.strip().replace("%append%", "").strip()
+                            if h and "(" not in h and ")" not in h and "|" not in h:
+                                sr_mitm_hosts.add(h)
+
     sr_conf_lines = [
         f"# Wang47 Shadowrocket 动态配置 (与 Quantumult X 实时同步) - 构建时间: {now_str} (UTC+8)",
         "# ══════════════════════════════════════════════════════════════════════",
@@ -895,6 +936,7 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
         "hijack-dns = 8.8.8.8:53, 8.8.4.4:53",
         "udp-policy-not-supported-behaviour = REJECT",
         "block-quic = all-proxy",
+        f"update-url = https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/Profiles/Shadowrocket.conf",
         "",
         "[Proxy]",
         "# 节点由 Shadowrocket 订阅提供，导入配置后添加您的机场订阅即可自动按地区归类。",
@@ -924,10 +966,16 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
         "localhost = 127.0.0.1",
         "",
         "[URL Rewrite]",
-        "^https?://(www.)?g.cn https://www.google.com 302",
-        "^https?://(www.)?google.cn https://www.google.com 302",
+        *sr_rewrites,
         ""
     ]
+    if sr_mitm_hosts:
+        sr_conf_lines.extend([
+            "[MITM]",
+            "skip-server-cert-verify = true",
+            f"hostname = {', '.join(sorted(sr_mitm_hosts))}",
+            ""
+        ])
 
     write_file(sr_conf_path, "\n".join(sr_conf_lines))
     shutil.copy(sr_conf_path, "Shadowrocket.conf")
