@@ -136,6 +136,8 @@ class RuleManager:
     def _refresh_qx_outputs(self):
         sync_all.build_all_list()
         sync_all.assemble_quantumultx_conf()
+        sync_all.convert_qx_rules_to_shadowrocket()
+        sync_all.assemble_shadowrocket_conf()
         sync_all.validate_deliverables()
 
 

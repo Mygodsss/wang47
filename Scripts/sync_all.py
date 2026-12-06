@@ -693,6 +693,247 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47"):
     print(f"✅ Profiles/QuantumultX.conf 动态装配完成，共同步 {len(dynamic_tasks)} 项检测组件！")
 
 
+VALID_SR_TYPES = {
+    "DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD",
+    "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP", "USER-AGENT"
+}
+
+QX_TO_SR_TYPE = {
+    "HOST": "DOMAIN",
+    "HOST-SUFFIX": "DOMAIN-SUFFIX",
+    "HOST-KEYWORD": "DOMAIN-KEYWORD",
+    "IP-CIDR": "IP-CIDR",
+    "IP-CIDR6": "IP-CIDR6",
+    "IP-ASN": "IP-ASN",
+    "GEOIP": "GEOIP",
+    "USER-AGENT": "USER-AGENT",
+}
+
+
+def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir="rule/Shadowrocket", conf_path="Profiles/QuantumultX.conf"):
+    """以 QX 规则为唯一源头，自动编译生成 Shadowrocket 独立规则集与全量规则包"""
+    if not os.path.exists(qx_rule_dir):
+        return 0
+    os.makedirs(sr_rule_dir, exist_ok=True)
+    defined_policies = parse_defined_qx_policies(conf_path)
+    policy_lookup = {p.lower(): p for p in defined_policies}
+
+    def map_sr_pol(pol):
+        if pol.lower() == "direct":
+            return "DIRECT"
+        if pol.lower() == "reject":
+            return "REJECT"
+        return pol
+
+    all_stems = [
+        f[:-5] for f in os.listdir(qx_rule_dir)
+        if f.endswith(".list") and f.lower() != "all.list" and f[:-5].lower() not in DEPRECATED_RULES
+    ]
+    sorted_stems = sorted(all_stems, key=lambda s: get_rule_meta(s)[2])
+
+    tz = timezone(timedelta(hours=8))
+    now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
+    sr_master = [
+        "# Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)",
+        f"# 更新时间: {now_str} (UTC+8)",
+        ""
+    ]
+    seen_rules = set()
+    total_valid = 0
+
+    for stem in sorted_stems:
+        qx_path = os.path.join(qx_rule_dir, f"{stem}.list")
+        sr_path = os.path.join(sr_rule_dir, f"{stem}.list")
+        header_meta = extract_header_meta(qx_path)
+        meta_tag, default_pol, _ = get_rule_meta(stem)
+        file_policy = header_meta.get("policy", default_pol)
+        if file_policy not in defined_policies:
+            file_policy = policy_lookup.get(file_policy.lower(), default_pol)
+        sr_policy = map_sr_pol(file_policy)
+
+        sr_lines = [
+            f"# Shadowrocket 规则集: {header_meta.get('tag', meta_tag)}",
+            f"# 同步源: rule/QuantumultX/{stem}.list",
+            ""
+        ]
+        with open(qx_path, "r", encoding="utf-8", errors="ignore") as f:
+            for raw_line in f:
+                parsed = normalize_rule_line(raw_line)
+                if not parsed:
+                    continue
+                rtype, target, has_no_resolve, _ = parsed
+                sr_type = QX_TO_SR_TYPE.get(rtype)
+                if not sr_type or sr_type not in VALID_SR_TYPES:
+                    continue
+                if sr_type in ("IP-CIDR", "IP-CIDR6") and has_no_resolve:
+                    sr_lines.append(f"{sr_type},{target},no-resolve")
+                else:
+                    sr_lines.append(f"{sr_type},{target}")
+
+                dedup_key = (sr_type, target.lower())
+                if dedup_key not in seen_rules:
+                    seen_rules.add(dedup_key)
+                    if sr_type in ("IP-CIDR", "IP-CIDR6") and has_no_resolve:
+                        sr_master.append(f"{sr_type},{target},{sr_policy},no-resolve")
+                    else:
+                        sr_master.append(f"{sr_type},{target},{sr_policy}")
+                    total_valid += 1
+
+        write_file(sr_path, "\n".join(sr_lines) + "\n")
+
+    sr_master.extend([
+        "GEOIP,CN,DIRECT",
+        "FINAL,兜底分流"
+    ])
+    write_file(os.path.join(sr_rule_dir, "all.list"), "\n".join(sr_master) + "\n")
+    print(f"✅ Shadowrocket 规则集同步完成（共 {len(sorted_stems)} 份独立规则 + all.list {total_valid} 条）！")
+    return total_valid
+
+
+def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
+    """从 Profiles/QuantumultX.conf 自动解析策略组与规则绑定，生成 100% 对齐的 Shadowrocket.conf"""
+    qx_conf_path = "Profiles/QuantumultX.conf"
+    sr_conf_path = "Profiles/Shadowrocket.conf"
+    if not os.path.exists(qx_conf_path):
+        return
+
+    with open(qx_conf_path, "r", encoding="utf-8") as f:
+        qx_text = f.read()
+
+    tz = timezone(timedelta(hours=8))
+    now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
+
+    # 解析 QX [policy] 段并转换为 Shadowrocket [Proxy Group]
+    policy_match = re.search(r"\[policy\]\n([\s\S]*?)(?=\n\[|\Z)", qx_text)
+    sr_biz_groups = []
+    sr_region_groups = []
+
+    if policy_match:
+        for raw_line in policy_match.group(1).splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith(("#", ";")):
+                continue
+            if line.startswith(("static=", "url-latency-benchmark=")):
+                is_url_test = line.startswith("url-latency-benchmark=")
+                body = line.split("=", 1)[1]
+                # 剥离 img-url=...（含其后内容，若在末尾）
+                body = re.sub(r",\s*img-url=.*$", "", body)
+                if "server-tag-regex=" in body:
+                    gname = body.split(",", 1)[0].strip()
+                    m_reg = re.search(r"server-tag-regex=(.+?)(?:,\s*(?:check-interval|tolerance|alive-checking)=|$)", body)
+                    regex = m_reg.group(1).strip() if m_reg else ""
+                    if is_url_test:
+                        m_int = re.search(r"check-interval=(\d+)", body)
+                        m_tol = re.search(r"tolerance=(\d+)", body)
+                        interval = m_int.group(1) if m_int else "600"
+                        tolerance = m_tol.group(1) if m_tol else "30"
+                        sr_region_groups.append(
+                            f"{gname} = url-test,url=http://cp.cloudflare.com/generate_204,"
+                            f"interval={interval},tolerance={tolerance},timeout=5,select=0,policy-regex-filter={regex}"
+                        )
+                    else:
+                        sr_region_groups.append(f"{gname} = select,select=0,policy-regex-filter={regex}")
+                else:
+                    parts = [p.strip() for p in body.split(",") if p.strip()]
+                    gname = parts[0]
+                    opts = []
+                    for p in parts[1:]:
+                        if p.lower() == "direct":
+                            opts.append("DIRECT")
+                        elif p.lower() == "reject":
+                            opts.append("REJECT")
+                        else:
+                            opts.append(p)
+                    default_opt = opts[0] if opts else "DIRECT"
+                    sr_biz_groups.append(f"{gname} = select,{','.join(opts)},policy-select-name={default_opt}")
+
+    # 生成 [Rule] 段（与 QX [filter_remote] 完全对齐）
+    sr_rules = []
+    qx_rule_dir = "rule/QuantumultX"
+    defined_policies = parse_defined_qx_policies(qx_conf_path)
+    if os.path.exists(qx_rule_dir):
+        all_rules = [
+            f[:-5] for f in os.listdir(qx_rule_dir)
+            if f.endswith(".list") and f.lower() != "all.list" and f[:-5].lower() not in DEPRECATED_RULES
+        ]
+        sorted_rules = sorted(all_rules, key=lambda x: get_rule_meta(x)[2])
+        for r in sorted_rules:
+            file_path = os.path.join(qx_rule_dir, f"{r}.list")
+            if count_valid_rules(open(file_path, "r", encoding="utf-8", errors="ignore").read()) == 0:
+                continue
+            _, meta_pol, _ = get_rule_meta(r)
+            header_meta = extract_header_meta(file_path)
+            pol = header_meta.get("policy", meta_pol)
+            if pol not in defined_policies:
+                pol = meta_pol if meta_pol in defined_policies else "全球代理"
+            if pol.lower() == "direct":
+                pol = "DIRECT"
+            elif pol.lower() == "reject":
+                pol = "REJECT"
+            sr_rules.append(f"RULE-SET,https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/Shadowrocket/{r}.list,{pol}")
+
+    sr_conf_lines = [
+        f"# Wang47 Shadowrocket 动态配置 (与 Quantumult X 实时同步) - 构建时间: {now_str} (UTC+8)",
+        "# ══════════════════════════════════════════════════════════════════════",
+        "#   Wang47 Shadowrocket 旗舰分流配置 (Web3 · AI · 流媒体 · 规则自动同步)",
+        f"#   仓库主页: https://github.com/{repo_user}/{repo_name}",
+        "# ══════════════════════════════════════════════════════════════════════",
+        "",
+        "[General]",
+        "bypass-system = true",
+        "skip-proxy = 192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local, captive.apple.com, *.ccb.com, *.abchina.com.cn, *.psbc.com, www.baidu.com",
+        "tun-excluded-routes = 10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32",
+        "dns-server = https://doh.pub/dns-query, https://dns.alidns.com/dns-query, 223.5.5.5, 119.29.29.29",
+        "fallback-dns-server = system",
+        "ipv6 = false",
+        "prefer-ipv6 = false",
+        "dns-direct-system = false",
+        "icmp-auto-reply = true",
+        "always-reject-url-rewrite = false",
+        "private-ip-answer = true",
+        "dns-direct-fallback-proxy = true",
+        "hijack-dns = 8.8.8.8:53, 8.8.4.4:53",
+        "udp-policy-not-supported-behaviour = REJECT",
+        "block-quic = all-proxy",
+        "",
+        "[Proxy]",
+        "# 节点由 Shadowrocket 订阅提供，导入配置后添加您的机场订阅即可自动按地区归类。",
+        "",
+        "[Proxy Group]",
+        "# 1. 业务场景主控面板 (与 QX 策略组完全对齐)",
+        *sr_biz_groups,
+        "",
+        "# 2. 地区与专线节点池 (自动测速优选 + 静态边缘地区)",
+        *sr_region_groups,
+        "",
+        "[Rule]",
+        "# 远程精细分流规则集 (与 QX 同步并按优先级排列)",
+        *sr_rules,
+        "",
+        "# 本地兜底与规则更新源保障",
+        "DOMAIN-SUFFIX,githubusercontent.com,全球代理",
+        "DOMAIN-SUFFIX,jsdelivr.net,全球代理",
+        "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
+        "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+        "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
+        "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
+        "GEOIP,CN,DIRECT",
+        "FINAL,兜底分流",
+        "",
+        "[Host]",
+        "localhost = 127.0.0.1",
+        "",
+        "[URL Rewrite]",
+        "^https?://(www.)?g.cn https://www.google.com 302",
+        "^https?://(www.)?google.cn https://www.google.com 302",
+        ""
+    ]
+
+    write_file(sr_conf_path, "\n".join(sr_conf_lines))
+    shutil.copy(sr_conf_path, "Shadowrocket.conf")
+    print(f"✅ Profiles/Shadowrocket.conf 自动装配完成（同步 {len(sr_biz_groups)} 个业务组 + {len(sr_region_groups)} 个地区池）！")
+
+
 def validate_deliverables(conf_path="QuantumultX.conf", all_list_path="rule/QuantumultX/all.list"):
     """交付前强校验：确保主配置与全量规则包不存在任何未定义策略引用"""
     defined = parse_defined_qx_policies(conf_path)
@@ -725,7 +966,48 @@ def validate_deliverables(conf_path="QuantumultX.conf", all_list_path="rule/Quan
 
     if errors:
         raise RuntimeError("❌ 配置完整性自检未通过:\n  - " + "\n  - ".join(errors))
-    print("🛡️ 交付前完整性强校验 100% 通过（零悬空策略组、零跨级乱绑、零残缺规则）！")
+
+    # 同步校验 Shadowrocket.conf 与 rule/Shadowrocket/all.list
+    sr_conf_path = "Shadowrocket.conf"
+    sr_all_path = "rule/Shadowrocket/all.list"
+    if os.path.exists(sr_conf_path):
+        sr_text = open(sr_conf_path, encoding="utf-8").read()
+        sr_groups = {"DIRECT", "REJECT"}
+        in_pg = False
+        for line in sr_text.splitlines():
+            s = line.strip()
+            if s == "[Proxy Group]":
+                in_pg = True
+                continue
+            if s.startswith("[") and s != "[Proxy Group]":
+                in_pg = False
+            if in_pg and "=" in s and not s.startswith("#"):
+                sr_groups.add(s.split("=", 1)[0].strip())
+        in_rule = False
+        for idx, line in enumerate(sr_text.splitlines(), 1):
+            s = line.strip()
+            if s == "[Rule]":
+                in_rule = True
+                continue
+            if s.startswith("[") and s != "[Rule]":
+                in_rule = False
+            if in_rule and s and not s.startswith("#"):
+                parts = [p.strip() for p in s.split(",")]
+                pol = parts[-1] if parts[-1].lower() != "no-resolve" else parts[-2]
+                if pol not in sr_groups:
+                    raise RuntimeError(f"❌ Shadowrocket.conf:L{idx} 引用未定义策略组 '{pol}'")
+    if os.path.exists(sr_all_path):
+        for idx, line in enumerate(open(sr_all_path, encoding="utf-8"), 1):
+            s = line.strip()
+            if not s or s.startswith("#"):
+                continue
+            parts = [p.strip() for p in s.split(",")]
+            if parts[0] == "FINAL":
+                continue
+            if len(parts) < 3:
+                raise RuntimeError(f"❌ {sr_all_path}:L{idx} 规则列数不足 3 列: {s}")
+
+    print("🛡️ 双端交付前完整性强校验 100% 通过（QX + Shadowrocket 零悬空策略组、零残缺规则）！")
 
 
 def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.md", repo_user="Mygodsss", repo_name="wang47"):
@@ -774,8 +1056,8 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
             cat_rows = [
                 f"#### {cat_title}",
                 "",
-                "| 服务名称 | 规则条数 | 默认归属策略组 | 独立订阅直链 |",
-                "| :--- | :---: | :---: | :---: |"
+                "| 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |",
+                "| :--- | :---: | :---: | :---: | :---: |"
             ]
             has_item = False
             for item_name in items:
@@ -788,8 +1070,9 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
                 meta_tag, meta_pol, _ = get_rule_meta(real_stem)
                 tag = header_meta.get("tag", meta_tag)
                 pol = header_meta.get("policy", meta_pol)
-                raw_url = f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/QuantumultX/{real_stem}.list"
-                cat_rows.append(f"| {tag} | `{cnt:,}` 条 | `{pol}` | [`{real_stem}.list`]({raw_url}) |")
+                qx_url = f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/QuantumultX/{real_stem}.list"
+                sr_url = f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/Shadowrocket/{real_stem}.list"
+                cat_rows.append(f"| {tag} | `{cnt:,}` 条 | `{pol}` | [`QX`]({qx_url}) | [`Shadowrocket`]({sr_url}) |")
                 has_item = True
             if has_item:
                 cat_sections.extend(cat_rows + [""])
@@ -860,6 +1143,8 @@ if __name__ == "__main__":
     skip_net = "--local-only" in _sys.argv
     compile_rules(skip_network=skip_net)
     assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47")
+    convert_qx_rules_to_shadowrocket()
+    assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47")
     validate_deliverables()
     update_readme_markdown()
-    print("\n🚀 [All Done] Wang47 Quantumult X 全动态规则与自检引擎执行完毕！")
+    print("\n🚀 [All Done] Wang47 双端全动态规则与自检引擎执行完毕！")

@@ -1,0 +1,7 @@
+# Shadowrocket 规则集: 💳 Stripe 跨境支付网关
+# 同步源: rule/QuantumultX/stripe.list
+
+DOMAIN-KEYWORD,stripe
+DOMAIN-SUFFIX,stripe.com
+DOMAIN-SUFFIX,stripe.network
+DOMAIN-SUFFIX,stripecdn.com

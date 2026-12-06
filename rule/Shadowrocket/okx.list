@@ -1,0 +1,6 @@
+# Shadowrocket 规则集: 🪙 欧易 OKX 交易所
+# 同步源: rule/QuantumultX/okx.list
+
+DOMAIN-SUFFIX,okex.com
+DOMAIN-SUFFIX,oklink.com
+DOMAIN-SUFFIX,okx.com

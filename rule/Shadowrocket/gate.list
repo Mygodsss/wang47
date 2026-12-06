@@ -1,0 +1,7 @@
+# Shadowrocket 规则集: 🪙 Gate.io 芝麻开门
+# 同步源: rule/QuantumultX/gate.list
+
+DOMAIN-SUFFIX,gate.io
+DOMAIN-SUFFIX,gateimg.com
+DOMAIN-SUFFIX,gateio.services
+DOMAIN-KEYWORD,gateio

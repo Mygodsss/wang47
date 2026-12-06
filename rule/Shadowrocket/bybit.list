@@ -1,0 +1,7 @@
+# Shadowrocket 规则集: 🪙 Bybit 交易所
+# 同步源: rule/QuantumultX/bybit.list
+
+DOMAIN-SUFFIX,bybit.com
+DOMAIN-SUFFIX,bybit-global.com
+DOMAIN-SUFFIX,bytick.com
+DOMAIN-KEYWORD,bybit
