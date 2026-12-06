@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-07 05:04:00 (UTC+8)
+# 更新时间: 2026-12-07 05:10:11 (UTC+8)
 
 DOMAIN-SUFFIX,umiwi.com,DIRECT
 DOMAIN,app.adjust.com,DIRECT
