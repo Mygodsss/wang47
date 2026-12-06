@@ -1,14 +1,14 @@
 # Google Maps 专用规则
 # tag: 🗺️ 谷歌地图与瓦片切片
-# policy: 自动选择
+# policy: google
 
-HOST-SUFFIX,maps.google.com
-HOST-SUFFIX,maps.googleapis.com
-HOST-SUFFIX,lh3.googleusercontent.com
-HOST-SUFFIX,lh4.googleusercontent.com
-HOST-SUFFIX,lh5.googleusercontent.com
-HOST-SUFFIX,lh6.googleusercontent.com
-HOST-SUFFIX,ggpht.com
-HOST-SUFFIX,photos.l.google.com
-HOST-KEYWORD,mapcontent
-HOST-KEYWORD,maps.gstatic.com
+HOST-SUFFIX,maps.google.com,GoogleMaps
+HOST-SUFFIX,maps.googleapis.com,GoogleMaps
+HOST-SUFFIX,lh3.googleusercontent.com,GoogleMaps
+HOST-SUFFIX,lh4.googleusercontent.com,GoogleMaps
+HOST-SUFFIX,lh5.googleusercontent.com,GoogleMaps
+HOST-SUFFIX,lh6.googleusercontent.com,GoogleMaps
+HOST-SUFFIX,ggpht.com,GoogleMaps
+HOST-SUFFIX,photos.l.google.com,GoogleMaps
+HOST-KEYWORD,mapcontent,GoogleMaps
+HOST-KEYWORD,maps.gstatic.com,GoogleMaps

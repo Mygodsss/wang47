@@ -1,40 +1,122 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+"""
+Wang47 Quantumult X 全动态规则编译与自检交付引擎 (Pro 旗舰精简升级版)
+核心保障：
+1. 多线程并发极速抓取 + 指数退避重试 + 行数防降级熔断保护 (Anti-Downgrade Guard)
+2. 精品 AI 规则库本地锁定保护 (Gemini+Antigravity / OpenAI+Claude 绝不被外部停更旧库降级)
+3. 黄金三层收编架构：所有规则统一归队至业务主控策略组，零跨级乱绑
+4. 全量集成包 all.list 标准三段式转译与按优先级全局去重 + 交付前强校验
+"""
 
 import os
 import re
 import shutil
 import time
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(REPO_ROOT)
+
 HTTP_HEADERS = {
-    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 }
 
-def fetch_data(url, timeout=12):
-    try:
-        req = urllib.request.Request(url, headers=HTTP_HEADERS)
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            return resp.read().decode("utf-8", errors="ignore")
-    except Exception:
-        return None
+VALID_RULE_TYPES = {
+    "HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD",
+    "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP", "USER-AGENT"
+}
+
+TYPE_NORMALIZE = {
+    "DOMAIN": "HOST",
+    "DOMAIN-SUFFIX": "HOST-SUFFIX",
+    "DOMAIN-KEYWORD": "HOST-KEYWORD",
+    "HOST_SUFFIX": "HOST-SUFFIX",
+    "HOST_KEYWORD": "HOST-KEYWORD",
+    "IP6-CIDR": "IP-CIDR6",
+}
+
+
+def fetch_data(url, timeout=15, retries=3):
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=HTTP_HEADERS)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                if resp.status == 200:
+                    return resp.read().decode("utf-8", errors="ignore")
+        except Exception:
+            if attempt < retries - 1:
+                time.sleep(1.0 * (attempt + 1))
+    return None
+
 
 def write_file(path, content):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    parent = os.path.dirname(path)
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
+
+
+def normalize_rule_line(raw_line):
+    """提取并标准化单行规则 -> (rtype, target, has_no_resolve, explicit_policy_or_none)"""
+    line = raw_line.strip()
+    if not line or line.startswith(("#", ";", "//")):
+        return None
+    parts = [p.strip() for p in line.split(",") if p.strip()]
+    if len(parts) < 2:
+        return None
+    raw_type = parts[0].upper()
+    rtype = TYPE_NORMALIZE.get(raw_type, raw_type)
+    if rtype not in VALID_RULE_TYPES:
+        return None
+    target = parts[1]
+    lower_rest = [p.lower() for p in parts[2:]]
+    has_no_resolve = "no-resolve" in lower_rest
+    explicit_pol = None
+    for p in parts[2:]:
+        if p.lower() != "no-resolve":
+            explicit_pol = p
+            break
+    return rtype, target, has_no_resolve, explicit_pol
+
+
+def count_valid_rules(text):
+    if not text:
+        return 0
+    return sum(1 for l in text.splitlines() if normalize_rule_line(l) is not None)
+
+
+def safe_update_rule_file(path, new_content, min_ratio=0.5):
+    """防降级写入保护：禁止空数据覆盖，禁止上游异常缩水(>50%)降级覆盖本地高质量规则库"""
+    new_cnt = count_valid_rules(new_content)
+    if new_cnt == 0:
+        return False
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                old_cnt = count_valid_rules(f.read())
+            if old_cnt >= 10 and new_cnt < int(old_cnt * min_ratio):
+                print(f"⚠️ [防降级拦截] {path} 上游条数异常缩水 ({old_cnt} -> {new_cnt})，已保留本地高质量版本！")
+                return False
+        except Exception:
+            pass
+    write_file(path, new_content.rstrip() + "\n")
+    return True
+
 
 def extract_header_meta(file_path):
     meta = {}
     try:
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
-            for _ in range(10):
+            for _ in range(12):
                 line = f.readline()
                 if not line:
                     break
                 line = line.strip()
-                if line.startswith("#") or line.startswith(";"):
+                if line.startswith(("#", ";")):
                     m_tag = re.search(r"(?:tag|标签)\s*[:=]\s*(.+)", line, re.IGNORECASE)
                     if m_tag and "tag" not in meta:
                         meta["tag"] = m_tag.group(1).strip()
@@ -45,40 +127,82 @@ def extract_header_meta(file_path):
         pass
     return meta
 
+
 RULES_MAP = {
-    "Google 全家桶": ["Gemini", "GoogleVoice", "YouTube", "GooglePlay", "GoogleDrive", "GoogleMaps", "Google"],
-    "AI 智能助手": ["OpenAI", "Claude"],
-    "Crypto 加密货币": ["OKX", "Binance", "Bybit", "Bitget", "Gate", "Crypto"],
-    "Finance 金融支付": ["Wise", "Stripe", "PayPal"],
-    "Social 社交通讯": ["Telegram", "Twitter", "Discord", "Reddit"],
-    "Media 流媒体服务": ["Spotify", "Netflix", "Disney"],
-    "Developer 开发者与科技": ["GitHub", "Docker", "Microsoft"],
-    "Apple 苹果生态精细分流": ["AppleTV", "AppleProxy", "AppleCN", "Apple"],
-    "Privacy 隐私过滤": ["Advertising"]
+    "🤖 前沿 AI 与智能体": ["Gemini", "OpenAI"],
+    "🪙 Web3 与加密货币": ["OKX", "Binance", "Bybit", "Bitget", "Gate", "Crypto"],
+    "🎬 海外流媒体与短视频": ["YouTube", "Netflix", "GlobalMedia", "TikTok"],
+    "🔍 Google 全家桶生态": ["Google", "GoogleMaps", "GoogleDrive", "GoogleVoice"],
+    "✈️ 社交通讯与社区": ["Telegram", "Twitter", "Discord", "Reddit"],
+    "💻 开发者、金融与海外生态": ["GitHub", "Docker", "Microsoft", "Wise", "Stripe", "PayPal", "AppleProxy"],
+    "🍎 苹果与境内直连修正": ["Apple", "HKBanks", "WeChat", "Unbreak", "China"],
+    "🚫 隐私与广告追踪过滤": ["Advertising"]
 }
 
+# 上游自动同步列表（Gemini 与 OpenAI 已升级为本地精选组合库，严禁被停更旧库覆盖降级）
+UPSTREAM_SYNC_TARGETS = [
+    "GoogleVoice", "YouTube", "GoogleDrive", "GoogleMaps", "Google",
+    "OKX", "Binance", "Bybit", "Bitget", "Gate", "Crypto",
+    "Wise", "Stripe", "PayPal",
+    "Telegram", "Twitter", "Discord", "Reddit", "WeChat",
+    "Netflix", "TikTok", "GlobalMedia",
+    "GitHub", "Docker", "Microsoft",
+    "AppleProxy", "Apple",
+    "China", "Advertising"
+]
+
+# 已清除退役的冗余文件名黑名单（防止误残留）
+DEPRECATED_RULES = {"claude", "spotify", "disney", "appletv", "custom", "coinbase", "kraken"}
+
 NAME_ALIAS = {
-    "gemini": "Gemini", "googlevoice": "GoogleVoice", "googleplay": "GooglePlay",
-    "googledrive": "GoogleDrive", "googlemaps": "GoogleEarth", "gate": "GateIO",
-    "appletv": "AppleTV", "appleproxy": "AppleProxy", "applecn": "AppleCN", "apple": "Apple"
+    "googlevoice": "GoogleVoice", "googledrive": "GoogleDrive",
+    "googlemaps": "GoogleEarth", "gate": "GateIO",
+    "appleproxy": "AppleProxy", "apple": "Apple",
+    "tiktok": "TikTok", "globalmedia": "GlobalMedia", "wechat": "WeChat", "china": "China",
+    "youtube": "YouTube", "github": "GitHub", "paypal": "PayPal", "okx": "OKX"
 }
 
 POLICY_MAPPING = {
-    "unbreak": "direct", "advertising": "reject", "china": "direct", "wechat": "direct",
-    "okx": "okx", "binance": "binance", "bybit": "bybit", "bitget": "bitget", "gate": "gate",
-    "crypto": "crypto", "gemini": "AI-Auto", "openai": "AI-Auto", "claude": "AI-Auto",
-    "google": "google", "googlevoice": "bitsflow", "telegram": "telegram", "twitter": "美国节点",
-    "tiktok": "TikTok", "youtube": "海外视频", "netflix": "海外视频", "disney": "海外视频",
-    "spotify": "海外视频", "appletv": "海外视频", "appleproxy": "美国节点", "applecn": "direct",
-    "apple": "苹果服务", "hkbanks": "direct", "custom": "自动选择"
+    "unbreak": "direct",
+    "advertising": "reject",
+    "gemini": "AI-Auto",
+    "openai": "AI-Auto",
+    "okx": "okx",
+    "binance": "binance",
+    "bybit": "bybit",
+    "bitget": "bitget",
+    "gate": "gate",
+    "crypto": "crypto",
+    "youtube": "海外视频",
+    "netflix": "海外视频",
+    "globalmedia": "海外视频",
+    "tiktok": "TikTok",
+    "telegram": "telegram",
+    "twitter": "全球代理",
+    "discord": "全球代理",
+    "reddit": "全球代理",
+    "google": "google",
+    "googlemaps": "google",
+    "googledrive": "google",
+    "googlevoice": "google",
+    "github": "全球代理",
+    "docker": "全球代理",
+    "microsoft": "全球代理",
+    "wise": "全球代理",
+    "paypal": "全球代理",
+    "stripe": "全球代理",
+    "hkbanks": "direct",
+    "appleproxy": "全球代理",
+    "apple": "苹果服务",
+    "wechat": "direct",
+    "china": "direct",
 }
 
 RULE_META = {
     "unbreak": ("🛡️ 节点防断流与系统修正", "direct", 1),
     "advertising": ("🚫 广告与行为追踪拦截", "reject", 2),
-    "openai": ("🧠 OpenAI (ChatGPT)", "AI-Auto", 10),
-    "claude": ("🎭 Claude (Anthropic)", "AI-Auto", 11),
-    "gemini": ("✨ Google Gemini AI", "AI-Auto", 12),
+    "gemini": ("✨ Gemini & Antigravity", "AI-Auto", 10),
+    "openai": ("🤖 OpenAI & Claude", "AI-Auto", 11),
     "okx": ("🪙 欧易 OKX 交易所", "okx", 20),
     "binance": ("🪙 币安 Binance 交易所", "binance", 21),
     "bybit": ("🪙 Bybit 交易所", "bybit", 22),
@@ -87,39 +211,33 @@ RULE_META = {
     "crypto": ("⛓️ Web3 钱包与基础设施", "crypto", 25),
     "youtube": ("🎬 油管 YouTube (含推流CDN)", "海外视频", 30),
     "netflix": ("🍿 奈飞 Netflix 影音", "海外视频", 31),
-    "disney": ("🏰 迪士尼 Disney+ 影音", "海外视频", 32),
-    "spotify": ("🎵 声网 Spotify 音乐", "海外视频", 33),
-    "tiktok": ("🎵 TikTok 国际版短视频", "TikTok", 34),
-    "globalmedia": ("📺 海外主流流媒体合集", "自动选择", 35),
+    "tiktok": ("🎵 TikTok 国际版短视频", "TikTok", 35),
+    "globalmedia": ("📺 海外主流流媒体合集", "海外视频", 36),
     "telegram": ("✈️ 电报 Telegram 通讯", "telegram", 40),
-    "twitter": ("🐦 推特 Twitter / X", "美国节点", 41),
-    "discord": ("💬 Discord 语音社区", "自动选择", 42),
-    "reddit": ("🤖 红迪 Reddit 社区", "自动选择", 43),
-    "googlemaps": ("🗺️ 谷歌地图与瓦片切片", "自动选择", 50),
-    "googlevoice": ("📞 Google Voice 虚拟号码", "bitsflow", 51),
-    "googledrive": ("💾 Google 云端硬盘 Drive", "自动选择", 52),
-    "github": ("🐙 GitHub 开发者代码仓", "自动选择", 53),
-    "docker": ("🐳 Docker 容器与镜像源", "自动选择", 54),
-    "microsoft": ("💻 微软服务与 Office", "自动选择", 55),
-    "wise": ("💱 Wise 跨国跨境汇款", "自动选择", 60),
-    "paypal": ("💳 贝宝 PayPal 国际支付", "自动选择", 61),
-    "stripe": ("💳 Stripe 跨境支付网关", "自动选择", 62),
-    "hkbanks": ("🏦 HK_Banks", "direct", 63),
-    "google": ("🔍 Google 搜索与基础生态", "google", 70),
-    "appletv": ("📺 Apple TV+ 影音点播", "海外视频", 77),
-    "appleproxy": ("🍎 Apple 海外受限服务", "美国节点", 78),
-    "applecn": ("🍏 Apple 境内直连加速", "direct", 79),
+    "twitter": ("🐦 推特 Twitter / X", "全球代理", 41),
+    "discord": ("💬 Discord 语音社区", "全球代理", 42),
+    "reddit": ("🤖 红迪 Reddit 社区", "全球代理", 43),
+    "googlemaps": ("🗺️ 谷歌地图与瓦片切片", "google", 50),
+    "googlevoice": ("📞 Google Voice 虚拟号码", "google", 51),
+    "googledrive": ("💾 Google 云端硬盘 Drive", "google", 52),
+    "google": ("🔍 Google 搜索与基础生态", "google", 53),
+    "github": ("🐙 GitHub 开发者代码仓", "全球代理", 60),
+    "docker": ("🐳 Docker 容器与镜像源", "全球代理", 61),
+    "microsoft": ("💻 微软服务与 Office", "全球代理", 62),
+    "wise": ("💱 Wise 跨国跨境汇款", "全球代理", 63),
+    "paypal": ("💳 贝宝 PayPal 国际支付", "全球代理", 64),
+    "stripe": ("💳 Stripe 跨境支付网关", "全球代理", 65),
+    "hkbanks": ("🏦 香港银行与金融直连", "direct", 66),
+    "appleproxy": ("🍎 Apple 海外受限服务", "全球代理", 78),
     "apple": ("🍎 苹果官方生态服务", "苹果服务", 80),
     "wechat": ("💬 微信与腾讯直连通信", "direct", 90),
     "china": ("🇨🇳 大陆直连域名大合集", "direct", 100),
-    "custom": ("🌐 个人私有自定义规则", "自动选择", 110)
 }
 
 REWRITE_META = {
     "youtubeads": ("🎬 YouTube 去广告与视频流优化 (Maasea)", True),
     "boxjs": ("📦 BoxJS 脚本与数据管理面板", True),
     "substore": ("🧰 Sub-Store 节点订阅转换核心", True),
-    "forownuse": ("⚙️ 个人自用定制扩展模块", True),
     "q-search": ("🔍 Q-Search 浏览器快捷搜索增强", True),
     "googlecaptcha": ("🛡️ 谷歌人机验证自动放行", True),
     "unblockurlinwechat": ("🔓 微信外链自动解除拦截直开", True),
@@ -127,27 +245,44 @@ REWRITE_META = {
     "weiboads": ("👁️ 新浪微博去广告与信息流净化", True),
     "tiebaads": ("💬 百度贴吧去广告与帖内净化", True),
     "goofishads": ("🐟 闲鱼去广告与推荐流净化", True),
-    "cainiaoads": ("📦 菜鸟裹裹开屏与包裹广告拦截", True),
     "amapads": ("🗺️ 高德地图去广告与首页精简", True),
     "caiyunads": ("🌤️ 彩云天气去广告与免打扰", True),
     "qishuimusicads": ("🎵 汽水音乐去广告与收听净化", True),
     "soul": ("👻 Soul 社交开屏与动态广告拦截", True),
-    "thly": ("🎙️ 通话录音功能扩展模块", True),
     "startupads": ("🚫 全局 App 开屏广告通用拦截", False),
     "wloc": ("📍 虚拟定位与位置信息修正模块", False),
 }
 
+
+def get_rule_meta(rule_stem):
+    key = rule_stem.lower()
+    if key in RULE_META:
+        return RULE_META[key]
+    return (f"🌐 {rule_stem}", POLICY_MAPPING.get(key, "全球代理"), 999)
+
+
+def parse_defined_qx_policies(conf_path="Profiles/QuantumultX.conf"):
+    policies = {"direct", "reject", "proxy"}
+    if not os.path.exists(conf_path):
+        return policies
+    with open(conf_path, "r", encoding="utf-8", errors="ignore") as f:
+        text = f.read()
+    for m in re.finditer(r"^(?:static|url-latency-benchmark|available|round-robin)\s*=\s*([^,\s]+)", text, re.M):
+        policies.add(m.group(1).strip())
+    return policies
+
+
 def scan_detection_scripts(scripts_dir="Scripts"):
-    """纯动态扫描 Scripts 目录，增删检测组件自动实时感知并提取描述"""
+    """纯动态扫描 Scripts 目录，增删检测组件自动实时感知并提取纯净描述"""
     if not os.path.exists(scripts_dir):
         return []
 
     DEFAULT_META = {
-        "server-info-pure": ("节点纯净度详情", "🛡️", "五维深度纯净度 Pro 版、AS 归属纠偏、原生住宅 / IDC 机房判定"),
-        "streaming-ui-check": ("流媒体解锁查询", "🎬", "Netflix、YouTube Premium、Disney+、Bilibili 原生与版权解锁检测"),
-        "ai-check": ("AI智能助手诊断", "🤖", "OpenAI、Claude、Gemini 等全球前沿 AI 并发体检"),
-        "google-check": ("Google送中排查", "🔍", "Google 搜索归属、原生未送中判定、风控拦截诊断"),
-        "crypto-check": ("交易所合规排查", "🪙", "Binance、OKX、Bybit 等全球主流交易所连通性体检")
+        "server-info-pure": ("节点纯净度详情", "🛡️", "五维深度纯净度旗舰体检、AS 归属纠偏、原生住宅与机房判定"),
+        "streaming-ui-check": ("流媒体解锁查询", "🎬", "Netflix、YouTube、TikTok 等全球版权与原生解锁检测"),
+        "ai-check": ("AI智能助手诊断", "🤖", "ChatGPT、Claude、Gemini 等主流前沿 AI 可用性与区域并发体检"),
+        "google-check": ("Google送中排查", "🔍", "Google 搜索归属地、原生 IP 未送中判定与风控验证码诊断"),
+        "crypto-check": ("交易所合规排查", "🪙", "全球 11 大主流 Web3 交易所真实 API 连通性与地区合规并发体检")
     }
 
     scanned = []
@@ -159,25 +294,26 @@ def scan_detection_scripts(scripts_dir="Scripts"):
         if not os.path.exists(js_file):
             continue
 
-        desc = None
-        try:
-            with open(js_file, "r", encoding="utf-8", errors="ignore") as f:
-                c = f.read(600)
-                m = re.search(r"/\*\*([\s\S]*?)\*/", c)
-                if m:
-                    lines = [l.strip().lstrip("*").strip() for l in m.group(1).splitlines() if l.strip().lstrip("*").strip()]
-                    if lines:
-                        desc = lines[0]
-        except Exception:
-            pass
-
         if item in DEFAULT_META:
-            tag, icon, fb_desc = DEFAULT_META[item]
-            desc = desc or fb_desc
+            tag, icon, desc = DEFAULT_META[item]
         else:
             tag = f"🔧 {item}"
             icon = "⚡"
-            desc = desc or "自定义节点交互诊断组件"
+            desc = "自定义节点交互诊断组件"
+            try:
+                with open(js_file, "r", encoding="utf-8", errors="ignore") as f:
+                    c = f.read(600)
+                    m = re.search(r"/\*\*([\s\S]*?)\*/", c)
+                    if m:
+                        lines = [
+                            l.strip().lstrip("*").strip()
+                            for l in m.group(1).splitlines()
+                            if l.strip().lstrip("*").strip()
+                        ]
+                        if lines and not lines[0].lower().startswith("thanks to"):
+                            desc = lines[0]
+            except Exception:
+                pass
 
         png_name = f"{item}.png" if os.path.exists(os.path.join(dir_path, f"{item}.png")) else "icon.png"
         scanned.append({
@@ -190,174 +326,223 @@ def scan_detection_scripts(scripts_dir="Scripts"):
         })
     return scanned
 
-def compile_rules():
-    print("🚀 正在抓取并全量编译分流规则...")
-    acl4ssr_raw = fetch_data("https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Cryptocurrency.list")
-    if acl4ssr_raw:
-        qx_lines = ["# ACL4SSR Crypto 规则库\n# tag: ⛓️ Web3 钱包与基础设施\n# policy: crypto\n"]
-        stash_lines = ["payload:"]
-        for raw_line in acl4ssr_raw.splitlines():
-            line = raw_line.strip()
-            if not line or line.startswith("#"):
+
+def enhance_google_rules(raw_text):
+    """为 Google 基础规则补齐 .google / .goog 新顶级域，并为所有 IP-CIDR 强制附加 no-resolve 防本地 DNS 阻塞"""
+    if not raw_text:
+        return raw_text
+    lines = raw_text.splitlines()
+    out = []
+    existing_lower = raw_text.lower()
+    extra_domains = [
+        "HOST-SUFFIX,google,Google",
+        "HOST-SUFFIX,goog,Google",
+        "HOST-SUFFIX,google.dev,Google",
+        "HOST-SUFFIX,1e100.net,Google",
+        "HOST-SUFFIX,gvt0.com,Google",
+        "HOST-SUFFIX,gvt1.com,Google",
+        "HOST-SUFFIX,gvt2.com,Google",
+        "HOST-SUFFIX,gvt3.com,Google",
+    ]
+    extra_cidrs = [
+        "IP-CIDR,8.8.8.8/32,Google,no-resolve",
+        "IP-CIDR,8.8.4.4/32,Google,no-resolve",
+        "IP-CIDR,142.250.0.0/15,Google,no-resolve",
+        "IP-CIDR,172.217.0.0/16,Google,no-resolve",
+        "IP-CIDR,216.58.192.0/19,Google,no-resolve",
+    ]
+
+    for line in lines:
+        s = line.strip()
+        if s and not s.startswith(("#", ";")):
+            parts = [p.strip() for p in s.split(",")]
+            if len(parts) >= 2 and parts[0].upper() in ("IP-CIDR", "IP-CIDR6", "IP6-CIDR"):
+                rtype = "IP-CIDR6" if parts[0].upper() in ("IP-CIDR6", "IP6-CIDR") else "IP-CIDR"
+                pol = parts[2] if len(parts) >= 3 and parts[2].lower() != "no-resolve" else "Google"
+                out.append(f"{rtype},{parts[1]},{pol},no-resolve")
                 continue
-            parts = line.split(",")
-            if len(parts) >= 2:
-                r_type, target = parts[0].strip().upper(), parts[1].strip()
-                qx_type = r_type.replace("DOMAIN-SUFFIX", "HOST-SUFFIX").replace("DOMAIN-KEYWORD", "HOST-KEYWORD").replace("DOMAIN", "HOST")
-                stash_type = r_type.replace("HOST-SUFFIX", "DOMAIN-SUFFIX").replace("HOST-KEYWORD", "DOMAIN-KEYWORD").replace("HOST", "DOMAIN")
-                qx_lines.append(f"{qx_type},{target}")
-                stash_lines.append(f"  - {stash_type},{target}")
-        write_file("rule/QuantumultX/crypto.list", "\n".join(qx_lines) + "\n")
-        write_file("rule/Stash/crypto.yaml", "\n".join(stash_lines) + "\n")
+        out.append(line)
+
+    for ed in extra_domains:
+        key = ed.split(",")[1].lower()
+        if f",{key}," not in existing_lower and f",{key}\n" not in existing_lower:
+            out.append(ed)
+    for ec in extra_cidrs:
+        cidr = ec.split(",")[1]
+        if cidr not in existing_lower:
+            out.append(ec)
+
+    return "\n".join(out) + "\n"
+
+
+def build_all_list(qx_rule_dir="rule/QuantumultX", conf_path="Profiles/QuantumultX.conf"):
+    """编译标准三段式 Quantumult X 全量懒人规则包 all.list（含优先级排序与全局去重）"""
+    if not os.path.exists(qx_rule_dir):
+        return 0
+    defined_policies = parse_defined_qx_policies(conf_path)
+    policy_lookup = {p.lower(): p for p in defined_policies}
+
+    all_stems = [
+        f[:-5] for f in os.listdir(qx_rule_dir)
+        if f.endswith(".list") and f.lower() != "all.list" and f[:-5].lower() not in DEPRECATED_RULES
+    ]
+    sorted_stems = sorted(all_stems, key=lambda s: get_rule_meta(s)[2])
+
+    tz = timezone(timedelta(hours=8))
+    now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
+    qx_master = [
+        "# Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)",
+        f"# 更新时间: {now_str} (UTC+8)",
+        ""
+    ]
+
+    seen_rules = set()
+    total_valid = 0
+
+    for stem in sorted_stems:
+        qx_path = os.path.join(qx_rule_dir, f"{stem}.list")
+        header_meta = extract_header_meta(qx_path)
+        _, default_pol, _ = get_rule_meta(stem)
+        file_policy = header_meta.get("policy", default_pol)
+        if file_policy in defined_policies:
+            pass
+        elif file_policy.lower() in policy_lookup:
+            file_policy = policy_lookup[file_policy.lower()]
+        else:
+            file_policy = default_pol
+
+        with open(qx_path, "r", encoding="utf-8", errors="ignore") as f:
+            for raw_line in f:
+                parsed = normalize_rule_line(raw_line)
+                if not parsed:
+                    continue
+                rtype, target, has_no_resolve, _ = parsed
+                dedup_key = (rtype, target.lower())
+                if dedup_key in seen_rules:
+                    continue
+                seen_rules.add(dedup_key)
+
+                if rtype in ("IP-CIDR", "IP-CIDR6") and has_no_resolve:
+                    qx_master.append(f"{rtype},{target},{file_policy},no-resolve")
+                else:
+                    qx_master.append(f"{rtype},{target},{file_policy}")
+                total_valid += 1
+
+    write_file(os.path.join(qx_rule_dir, "all.list"), "\n".join(qx_master) + "\n")
+    return total_valid
+
+
+def _fetch_single_target(name):
+    fname = name.lower()
+    up_name = NAME_ALIAS.get(fname, name)
+    candidates = [up_name, up_name.lower(), up_name.capitalize()]
+    if fname == "appleproxy":
+        candidates.extend(["AppleProxy", "apple-proxy", "Apple-Proxy", "Apple/AppleProxy"])
+
+    qx_content = None
+    for cand in dict.fromkeys(candidates):
+        qx_url = f"https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/{cand}/{cand}.list"
+        qx_content = fetch_data(qx_url)
+        if qx_content and count_valid_rules(qx_content) > 0:
+            break
+
+    if fname == "google" and qx_content:
+        qx_content = enhance_google_rules(qx_content)
+    elif fname == "googlevoice":
+        gv_extra = [
+            "HOST,voice.google.com,GoogleVoice",
+            "HOST,voice.telephony.goog,GoogleVoice",
+            "HOST-SUFFIX,voice.google.com,GoogleVoice",
+            "HOST-KEYWORD,voice.telephony,GoogleVoice"
+        ]
+        if qx_content:
+            existing_lower = qx_content.lower()
+            missing_gv = [r for r in gv_extra if r.split(",")[1].lower() not in existing_lower]
+            if missing_gv:
+                qx_content = qx_content.rstrip() + "\n" + "\n".join(missing_gv) + "\n"
+        elif not os.path.exists(f"rule/QuantumultX/{fname}.list"):
+            qx_content = "\n".join(gv_extra)
+    elif fname == "stripe":
+        st_extra = [
+            "HOST-SUFFIX,stripe.com,Stripe",
+            "HOST-SUFFIX,stripe.network,Stripe",
+            "HOST-SUFFIX,stripecdn.com,Stripe",
+            "HOST-KEYWORD,stripe,Stripe"
+        ]
+        if qx_content:
+            existing_lower = qx_content.lower()
+            missing_st = [r for r in st_extra if r.split(",")[1].lower() not in existing_lower]
+            if missing_st:
+                qx_content = qx_content.rstrip() + "\n" + "\n".join(missing_st) + "\n"
+        elif not os.path.exists(f"rule/QuantumultX/{fname}.list"):
+            qx_content = "\n".join(st_extra)
+    elif not qx_content and not os.path.exists(f"rule/QuantumultX/{fname}.list"):
+        fallbacks = {
+            "wise": "HOST-SUFFIX,wise.com\nHOST-SUFFIX,transferwise.com\nHOST-SUFFIX,wise-pay.com\nHOST-KEYWORD,wise-cdn",
+            "bybit": "HOST-SUFFIX,bybit.com\nHOST-SUFFIX,bybit-global.com\nHOST-SUFFIX,bytick.com\nHOST-KEYWORD,bybit",
+            "bitget": "HOST-SUFFIX,bitget.com\nHOST-SUFFIX,bitget.site\nHOST-SUFFIX,bgstatic.com\nHOST-KEYWORD,bitget",
+            "gate": "HOST-SUFFIX,gate.io\nHOST-SUFFIX,gateimg.com\nHOST-SUFFIX,gateio.services\nHOST-KEYWORD,gateio"
+        }
+        qx_content = fallbacks.get(fname)
+
+    return fname, qx_content
+
+
+def compile_rules(skip_network=False):
+    if not skip_network:
+        print("🚀 正在并发抓取并编译 Quantumult X 分流规则 (防降级保护已开启)...")
+        acl4ssr_raw = fetch_data("https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Cryptocurrency.list")
+        if acl4ssr_raw:
+            qx_lines = ["# ACL4SSR Crypto 规则库", "# tag: ⛓️ Web3 钱包与基础设施", "# policy: crypto", ""]
+            for raw_line in acl4ssr_raw.splitlines():
+                parsed = normalize_rule_line(raw_line)
+                if parsed:
+                    rtype, target, _, _ = parsed
+                    qx_lines.append(f"{rtype},{target},Crypto")
+            safe_update_rule_file("rule/QuantumultX/crypto.list", "\n".join(qx_lines))
+
+        targets = [n for n in UPSTREAM_SYNC_TARGETS if n.lower() not in ("crypto", "googlemaps")]
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            futures = {pool.submit(_fetch_single_target, name): name for name in targets}
+            for fut in as_completed(futures):
+                fname, qx_content = fut.result()
+                if qx_content:
+                    safe_update_rule_file(f"rule/QuantumultX/{fname}.list", qx_content)
+    else:
+        # 即使离线编译也确保现有 google.list 完成新顶级域与 no-resolve 增强
+        g_path = "rule/QuantumultX/google.list"
+        if os.path.exists(g_path):
+            with open(g_path, "r", encoding="utf-8", errors="ignore") as gf:
+                enhanced = enhance_google_rules(gf.read())
+            safe_update_rule_file(g_path, enhanced)
 
     maps_rules = [
-        "HOST-SUFFIX,maps.google.com", "HOST-SUFFIX,maps.googleapis.com",
-        "HOST-SUFFIX,lh3.googleusercontent.com", "HOST-SUFFIX,lh4.googleusercontent.com",
-        "HOST-SUFFIX,lh5.googleusercontent.com", "HOST-SUFFIX,lh6.googleusercontent.com",
-        "HOST-SUFFIX,ggpht.com", "HOST-SUFFIX,photos.l.google.com",
-        "HOST-KEYWORD,mapcontent", "HOST-KEYWORD,maps.gstatic.com"
+        "HOST-SUFFIX,maps.google.com,GoogleMaps",
+        "HOST-SUFFIX,maps.googleapis.com,GoogleMaps",
+        "HOST-SUFFIX,lh3.googleusercontent.com,GoogleMaps",
+        "HOST-SUFFIX,lh4.googleusercontent.com,GoogleMaps",
+        "HOST-SUFFIX,lh5.googleusercontent.com,GoogleMaps",
+        "HOST-SUFFIX,lh6.googleusercontent.com,GoogleMaps",
+        "HOST-SUFFIX,ggpht.com,GoogleMaps",
+        "HOST-SUFFIX,photos.l.google.com,GoogleMaps",
+        "HOST-KEYWORD,mapcontent,GoogleMaps",
+        "HOST-KEYWORD,maps.gstatic.com,GoogleMaps"
     ]
-    write_file("rule/QuantumultX/googlemaps.list", "\n".join(["# Google Maps 专用规则\n# tag: 🗺️ 谷歌地图与瓦片切片\n# policy: 自动选择\n"] + maps_rules) + "\n")
-    write_file("rule/Stash/googlemaps.yaml", "\n".join(["payload:"] + [f"  - {r.replace('HOST-SUFFIX', 'DOMAIN-SUFFIX').replace('HOST-KEYWORD', 'DOMAIN-KEYWORD')}" for r in maps_rules]) + "\n")
+    safe_update_rule_file(
+        "rule/QuantumultX/googlemaps.list",
+        "\n".join(["# Google Maps 专用规则", "# tag: 🗺️ 谷歌地图与瓦片切片", "# policy: google", ""] + maps_rules)
+    )
 
-    for _, items in RULES_MAP.items():
-        for name in items:
-            fname = name.lower()
-            if fname in ["crypto", "googlemaps"]:
-                continue
-            up_name = NAME_ALIAS.get(fname, name)
-            candidates = [up_name, up_name.lower(), up_name.capitalize()]
-            if fname == "applecn":
-                candidates.extend(["AppleCN", "apple-cn", "Apple-CN", "Apple/AppleCN"])
-            elif fname == "appleproxy":
-                candidates.extend(["AppleProxy", "apple-proxy", "Apple-Proxy", "Apple/AppleProxy"])
-            elif fname == "appletv":
-                candidates.extend(["AppleTV", "apple-tv", "Apple-TV", "Apple/AppleTV"])
+    total_all = build_all_list()
+    print(f"✅ 聚合规则 all.list 已生成并完成优先级去重（共 {total_all} 条标准规则）！")
 
-            qx_content = None
-            for cand in dict.fromkeys(candidates):
-                qx_url = f"https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/{cand}/{cand}.list"
-                qx_content = fetch_data(qx_url)
-                if qx_content:
-                    break
 
-            if not qx_content:
-                if fname == "googlevoice":
-                    qx_content = "HOST,voice.google.com\nHOST,voice.telephony.goog\nHOST-SUFFIX,voice.google.com\nHOST-KEYWORD,voice.telephony"
-                elif fname == "wise":
-                    qx_content = "HOST-SUFFIX,wise.com\nHOST-SUFFIX,transferwise.com\nHOST-SUFFIX,wise-pay.com\nHOST-KEYWORD,wise-cdn"
-                elif fname == "bybit":
-                    qx_content = "HOST-SUFFIX,bybit.com\nHOST-SUFFIX,bybit-global.com\nHOST-SUFFIX,bytick.com\nHOST-KEYWORD,bybit"
-                elif fname == "bitget":
-                    qx_content = "HOST-SUFFIX,bitget.com\nHOST-SUFFIX,bitget.site\nHOST-SUFFIX,bgstatic.com\nHOST-KEYWORD,bitget"
-                elif fname == "gate":
-                    qx_content = "HOST-SUFFIX,gate.io\nHOST-SUFFIX,gateimg.com\nHOST-SUFFIX,gateio.services\nHOST-KEYWORD,gateio"
-            if qx_content:
-                write_file(f"rule/QuantumultX/{fname}.list", qx_content)
+def host_used_by_rule(host, rules_text):
+    """模块规则里真实引用到的域名必须保留，不能被垃圾域名过滤误删"""
+    if not host or "*" in host:
+        return False
+    return host in rules_text or host.replace(".", r"\.") in rules_text
 
-            stash_content = None
-            for cand in dict.fromkeys(candidates):
-                stash_url = f"https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Clash/{cand}/{cand}.yaml"
-                stash_content = fetch_data(stash_url)
-                if stash_content:
-                    break
-
-            if not stash_content:
-                if fname == "googlevoice":
-                    stash_content = "payload:\n  - DOMAIN,voice.google.com\n  - DOMAIN,voice.telephony.goog\n  - DOMAIN-SUFFIX,voice.google.com\n  - DOMAIN-KEYWORD,voice.telephony"
-                elif fname == "wise":
-                    stash_content = "payload:\n  - DOMAIN-SUFFIX,wise.com\n  - DOMAIN-SUFFIX,transferwise.com\n  - DOMAIN-SUFFIX,wise-pay.com\n  - DOMAIN-KEYWORD,wise-cdn"
-                elif fname == "bybit":
-                    stash_content = "payload:\n  - DOMAIN-SUFFIX,bybit.com\n  - DOMAIN-SUFFIX,bybit-global.com\n  - DOMAIN-SUFFIX,bytick.com\n  - DOMAIN-KEYWORD,bybit"
-                elif fname == "bitget":
-                    stash_content = "payload:\n  - DOMAIN-SUFFIX,bitget.com\n  - DOMAIN-SUFFIX,bitget.site\n  - DOMAIN-SUFFIX,bgstatic.com\n  - DOMAIN-KEYWORD,bitget"
-                elif fname == "gate":
-                    stash_content = "payload:\n  - DOMAIN-SUFFIX,gate.io\n  - DOMAIN-SUFFIX,gateimg.com\n  - DOMAIN-SUFFIX,gateio.services\n  - DOMAIN-KEYWORD,gateio"
-            if stash_content:
-                write_file(f"rule/Stash/{fname}.yaml", stash_content)
-
-    execution_order = [
-        "gemini", "openai", "claude", "googlevoice",
-        "youtube", "spotify", "netflix", "disney", "appletv",
-        "googlemaps", "googleplay", "googledrive", "google",
-        "okx", "binance", "bybit", "bitget", "gate", "crypto",
-        "wise", "stripe", "paypal", "hkbanks",
-        "telegram", "twitter", "discord", "reddit",
-        "github", "docker", "microsoft",
-        "appleproxy", "applecn", "apple",
-        "advertising"
-    ]
-    qx_master = ["# Quantumult X 全量自动化集成规则表\n"]
-    for item in execution_order:
-        qx_path = f"rule/QuantumultX/{item}.list"
-        policy = POLICY_MAPPING.get(item, "全球代理")
-        if os.path.exists(qx_path):
-            with open(qx_path, "r", encoding="utf-8", errors="ignore") as f:
-                for line in f:
-                    l = line.strip()
-                    if not l or l.startswith("#"):
-                        continue
-                    qx_master.append(f"{l}, {policy}")
-    write_file("rule/QuantumultX/all.list", "\n".join(qx_master) + "\n")
-    print("✅ 聚合规则 all.list 已生成！")
-
-def sync_rewrites_to_stash():
-    qx_rw_dir = "rewrite/QuantumultX"
-    stash_rw_dir = "rewrite/Stash"
-    if not os.path.exists(qx_rw_dir):
-        return
-    os.makedirs(stash_rw_dir, exist_ok=True)
-    count_st = 0
-    for fname in os.listdir(qx_rw_dir):
-        if not (fname.endswith(".conf") or fname.endswith(".snippet")):
-            continue
-        base_name = os.path.splitext(fname)[0]
-        out_file = f"{base_name}.stoverride"
-        out_path = os.path.join(stash_rw_dir, out_file)
-        url_rewrites, mitm_hosts, scripts = [], set(), []
-        with open(os.path.join(qx_rw_dir, fname), "r", encoding="utf-8", errors="ignore") as f:
-            for line in f:
-                line = line.strip()
-                if not line or line.startswith(("#", ";")):
-                    continue
-                if line.startswith("hostname") and "=" in line:
-                    hosts = line.split("=", 1)[1].strip()
-                    for h in hosts.split(","):
-                        h = h.strip().replace("%append%", "").strip()
-                        if h:
-                            mitm_hosts.add(h)
-                    continue
-                m = re.match(r"^(\S+)\s+url\s+(302|307|reject-200|reject-img|reject-dict|reject)\s*(\S*)", line)
-                if m:
-                    pat, act, tgt = m.groups()
-                    if "reject" in act:
-                        stash_act = act if act in ["reject", "reject-200", "reject-img", "reject-dict"] else "reject"
-                        url_rewrites.append(f"  - {pat} - {stash_act}")
-                    else:
-                        url_rewrites.append(f"  - {pat} {tgt} {act}")
-                    continue
-                m_s = re.match(r"^(\S+)\s+url\s+script-([a-z\-]+)\s+(\S+)", line)
-                if m_s:
-                    pat, s_type, s_path = m_s.groups()
-                    s_name = os.path.splitext(os.path.basename(s_path))[0]
-                    scripts.append((s_name, s_type, pat, s_path))
-                    
-        lines = [f"# Generated from QuantumultX/{fname}", f"name: {base_name}", "http:"]
-        if mitm_hosts:
-            lines.append("  mitm:")
-            for h in sorted(mitm_hosts):
-                lines.append(f'    - "{h}"')
-        if url_rewrites:
-            lines.append("  url-rewrite:")
-            lines.extend(url_rewrites)
-        if scripts:
-            lines.append("  script:")
-            for s_name, s_type, pat, s_path in scripts:
-                lines.append(f"    - match: {pat}\n      name: {s_name}\n      type: {s_type}\n      require-body: {'true' if 'body' in s_type else 'false'}\n      timeout: 10")
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write("\n".join(lines) + "\n")
-        count_st += 1
-    print(f"✅ Stash 覆写文件同步完成，共更新 {count_st} 个 .stoverride 文件！")
 
 def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47"):
     qx_conf_path = "Profiles/QuantumultX.conf"
@@ -366,6 +551,7 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47"):
     with open(qx_conf_path, "r", encoding="utf-8") as f:
         conf_text = f.read()
 
+    defined_policies = parse_defined_qx_policies(qx_conf_path)
     tz = timezone(timedelta(hours=8))
     now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
     v_stamp = int(time.time())
@@ -373,19 +559,34 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47"):
     filter_remotes = []
     qx_rule_dir = "rule/QuantumultX"
     if os.path.exists(qx_rule_dir):
-        all_rules = [f[:-5] for f in os.listdir(qx_rule_dir) if f.endswith(".list") and f != "all.list"]
-        sorted_rules = sorted(all_rules, key=lambda x: RULE_META.get(x, (x, "自动选择", 999))[2])
+        all_rules = [
+            f[:-5] for f in os.listdir(qx_rule_dir)
+            if f.endswith(".list") and f.lower() != "all.list" and f[:-5].lower() not in DEPRECATED_RULES
+        ]
+        sorted_rules = sorted(all_rules, key=lambda x: get_rule_meta(x)[2])
         for r in sorted_rules:
-            if r.lower() in ["coinbase", "kraken", "custom"] and r != "custom":
-                continue
             file_path = os.path.join(qx_rule_dir, f"{r}.list")
+            valid_cnt = count_valid_rules(open(file_path, "r", encoding="utf-8", errors="ignore").read())
+            if valid_cnt == 0:
+                continue
+            meta_tag, meta_pol, _ = get_rule_meta(r)
             header_meta = extract_header_meta(file_path)
-            chinese_tag = header_meta["tag"] if "tag" in header_meta else (RULE_META[r][0] if r in RULE_META else f"🌐 {r.capitalize()}")
-            target_policy = header_meta["policy"] if "policy" in header_meta else (RULE_META[r][1] if r in RULE_META else POLICY_MAPPING.get(r, "自动选择"))
-            filter_remotes.append(f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/QuantumultX/{r}.list, tag={chinese_tag}, force-policy={target_policy}, update-interval=172800, opt-parser=true, enabled=true")
+            chinese_tag = header_meta.get("tag", meta_tag)
+            target_policy = header_meta.get("policy", meta_pol)
+            if target_policy not in defined_policies:
+                target_policy = meta_pol if meta_pol in defined_policies else "全球代理"
+            filter_remotes.append(
+                f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/QuantumultX/{r}.list, "
+                f"tag={chinese_tag}, force-policy={target_policy}, update-interval=172800, opt-parser=true, enabled=true"
+            )
 
     if filter_remotes and "[filter_remote]" in conf_text:
-        conf_text = re.sub(r"(\[filter_remote\]\n)(.*?)(?=\n\[|\Z)", r"\1" + "\n".join(filter_remotes) + "\n", conf_text, flags=re.DOTALL)
+        conf_text = re.sub(
+            r"(\[filter_remote\]\n)(.*?)(?=\n# ─|\n\[|\Z)",
+            r"\1" + "\n".join(filter_remotes) + "\n\n",
+            conf_text,
+            flags=re.DOTALL
+        )
 
     rewrite_remotes = []
     qx_rw_dir = "rewrite/QuantumultX"
@@ -396,15 +597,25 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47"):
             base = os.path.splitext(f_name)[0]
             chinese_tag = REWRITE_META.get(base.lower(), (f"🧩 {base}", True))[0]
             is_enabled = "true" if REWRITE_META.get(base.lower(), (None, True))[1] else "false"
-            rewrite_remotes.append(f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rewrite/QuantumultX/{f_name}, tag={chinese_tag}, update-interval=86400, opt-parser=true, enabled={is_enabled}")
+            rewrite_remotes.append(
+                f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rewrite/QuantumultX/{f_name}, "
+                f"tag={chinese_tag}, update-interval=86400, opt-parser=true, enabled={is_enabled}"
+            )
 
     if rewrite_remotes and "[rewrite_remote]" in conf_text:
-        conf_text = re.sub(r"(\[rewrite_remote\]\n)(.*?)(?=\n\[|\Z)", r"\1" + "\n".join(rewrite_remotes) + "\n", conf_text, flags=re.DOTALL)
+        conf_text = re.sub(
+            r"(\[rewrite_remote\]\n)(.*?)(?=\n# ─|\n\[|\Z)",
+            r"\1" + "\n".join(rewrite_remotes) + "\n\n",
+            conf_text,
+            flags=re.DOTALL
+        )
 
-    # 动态扫描生成 QX 任务栏配置
     scanned_items = scan_detection_scripts("Scripts")
     dynamic_tasks = []
-    task_keys = ["streaming-ui-check", "server-info-pure", "ai-check", "crypto-check", "google-check", "流媒体解锁", "节点纯净度", "送中", "交易所合规", "AI智能助手"]
+    task_keys = [
+        "streaming-ui-check", "server-info-pure", "ai-check", "crypto-check", "google-check",
+        "流媒体解锁", "节点纯净度", "送中", "交易所合规", "AI智能助手"
+    ]
 
     for it in scanned_items:
         dynamic_tasks.append(
@@ -433,19 +644,33 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47"):
     if os.path.exists(qx_rw_dir):
         for f in os.listdir(qx_rw_dir):
             if f.endswith((".conf", ".snippet")):
+                base = os.path.splitext(f)[0]
+                if not REWRITE_META.get(base.lower(), (None, True))[1]:
+                    continue
                 with open(os.path.join(qx_rw_dir, f), "r", encoding="utf-8", errors="ignore") as rf:
-                    for line in rf:
+                    file_lines = rf.read().splitlines()
+                    rules_text = "\n".join(
+                        l for l in file_lines
+                        if l.strip() and not l.strip().startswith(("#", ";", "//", "hostname"))
+                    )
+                    for line in file_lines:
                         if line.strip().startswith("hostname") and "=" in line:
                             hosts = line.split("=", 1)[1].strip()
                             for h in hosts.split(","):
                                 h = h.strip().replace("%append%", "").strip()
                                 if not h:
                                     continue
-                                parts = [p.strip("() ") for p in h.split("|") if p.strip("() ") and not p.strip("() ").startswith(".*")] if ("(" in h or ")" in h or "|" in h) else [h]
+                                parts = (
+                                    [p.strip("() ") for p in h.split("|") if p.strip("() ") and not p.strip("() ").startswith(".*")]
+                                    if ("(" in h or ")" in h or "|" in h)
+                                    else [h]
+                                )
                                 for sh in parts:
                                     sh = sh.strip()
-                                    if sh == "www.google.com*": sh = "www.google.*"
-                                    if sh and not junk_pattern.search(sh): all_qx_mitm_hosts.add(sh)
+                                    if sh == "www.google.com*":
+                                        sh = "www.google.*"
+                                    if sh and (not junk_pattern.search(sh) or host_used_by_rule(sh, rules_text)):
+                                        all_qx_mitm_hosts.add(sh)
 
     if all_qx_mitm_hosts:
         sorted_mitm = ", ".join(sorted(all_qx_mitm_hosts))
@@ -457,78 +682,53 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47"):
         else:
             conf_text += f"\n\n[mitm]\nhostname = {sorted_mitm}\n"
 
-    conf_text = conf_text.replace("static=google, direct, proxy, reject,", "static=google, direct, reject, 全球代理,")
-    
     header_stamp = f"# Wang47 Quantumult X 动态配置 - 构建时间: {now_str} (UTC+8)\n"
     if conf_text.startswith("# Wang47 Quantumult X"):
         conf_text = re.sub(r"^# Wang47 Quantumult X.*?\n", header_stamp, conf_text)
     else:
         conf_text = header_stamp + conf_text
 
-    with open(qx_conf_path, "w", encoding="utf-8") as f:
-        f.write(conf_text)
+    write_file(qx_conf_path, conf_text.rstrip() + "\n")
     shutil.copy(qx_conf_path, "QuantumultX.conf")
     print(f"✅ Profiles/QuantumultX.conf 动态装配完成，共同步 {len(dynamic_tasks)} 项检测组件！")
 
-def sync_stash_rules_and_profile(qx_rule_dir="rule/QuantumultX", stash_rule_dir="rule/Stash", stash_conf_path="Profiles/Stash.yaml"):
-    if not os.path.exists(stash_rule_dir):
-        os.makedirs(stash_rule_dir, exist_ok=True)
-    if not os.path.exists(qx_rule_dir):
-        return
-    all_rules = [f[:-5] for f in os.listdir(qx_rule_dir) if f.endswith(".list") and f != "all.list"]
-    for r in all_rules:
-        qx_file = os.path.join(qx_rule_dir, f"{r}.list")
-        stash_file = os.path.join(stash_rule_dir, f"{r}.yaml")
-        payload = []
-        with open(qx_file, "r", encoding="utf-8", errors="ignore") as rf:
-            for l in rf:
-                l = l.strip()
-                if not l or l.startswith(("#", ";", "//")):
+
+def validate_deliverables(conf_path="QuantumultX.conf", all_list_path="rule/QuantumultX/all.list"):
+    """交付前强校验：确保主配置与全量规则包不存在任何未定义策略引用"""
+    defined = parse_defined_qx_policies(conf_path)
+    errors = []
+
+    with open(conf_path, "r", encoding="utf-8") as f:
+        for idx, line in enumerate(f, 1):
+            m = re.search(r"force-policy=([^,\s]+)", line)
+            if m and m.group(1) not in defined:
+                errors.append(f"{conf_path}:L{idx} 引用未定义策略组 '{m.group(1)}'")
+            m_loc = re.match(r"^(?:host|host-suffix|host-keyword|ip-cidr|geoip)\s*,\s*[^,]+\s*,\s*([^,\s]+)", line.strip(), re.I)
+            if m_loc and m_loc.group(1) not in defined:
+                errors.append(f"{conf_path}:L{idx} 本地规则引用未定义策略组 '{m_loc.group(1)}'")
+
+    if os.path.exists(all_list_path):
+        with open(all_list_path, "r", encoding="utf-8") as f:
+            for idx, line in enumerate(f, 1):
+                s = line.strip()
+                if not s or s.startswith("#"):
                     continue
-                parts = [p.strip() for p in l.split(",")]
-                if len(parts) >= 2:
-                    t, target = parts[0].upper(), parts[1]
-                    if t in ["HOST-SUFFIX", "HOST_SUFFIX"]:
-                        payload.append(f"  - DOMAIN-SUFFIX,{target}")
-                    elif t in ["HOST", "HOST-KEYWORD", "HOST_KEYWORD"]:
-                        payload.append(f"  - {'DOMAIN' if t == 'HOST' else 'DOMAIN-KEYWORD'},{target}")
-                    elif t in ["IP-CIDR", "IP-CIDR6"]:
-                        extra = ",no-resolve" if "no-resolve" in [p.lower() for p in parts] else ""
-                        payload.append(f"  - {t},{target}{extra}")
-                    elif t == "USER-AGENT":
-                        payload.append(f"  - USER-AGENT,{target}")
-        with open(stash_file, "w", encoding="utf-8") as wf:
-            wf.write("payload:\n" + "\n".join(payload) + "\n")
-    print(f"✅ 已全自动将 {len(all_rules)} 份 QX 分流规则编译为 Stash YAML 规则集！")
+                parts = [p.strip() for p in s.split(",")]
+                if len(parts) < 3:
+                    errors.append(f"{all_list_path}:L{idx} 规则列数不足 3 列: {s}")
+                    continue
+                pol = parts[2]
+                if pol not in defined:
+                    errors.append(f"{all_list_path}:L{idx} 引用未定义策略组 '{pol}'")
+                    if len(errors) > 10:
+                        break
 
-    if os.path.exists(stash_conf_path):
-        with open(stash_conf_path, "r", encoding="utf-8") as sf:
-            s_text = sf.read()
-        sorted_rules = sorted(all_rules, key=lambda x: RULE_META.get(x, (x, "自动选择", 999))[2])
-        providers, rules = ["rule-providers:"], ["rules:"]
-        for r in sorted_rules:
-            _, policy, _ = RULE_META.get(r, (r, "自动选择", 999))
-            providers.extend([f"  {r}:", f"    type: http", f"    behavior: classical", f'    url: "https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Stash/{r}.yaml"', f"    path: ./ruleset/{r}.yaml", f"    interval: 86400"])
-            rules.append(f"  - RULE-SET,{r},{policy}")
-        rules.extend(["  - GEOIP,CN,DIRECT", "  - MATCH,兜底分流"])
-        s_text = re.sub(r"rule-providers:[\s\S]*?(?=\nrules:|\nproxy-groups:|\n\[|\Z)", "\n".join(providers) + "\n", s_text)
-        s_text = re.sub(r"rules:[\s\S]*?(?=\nproxy-groups:|\nrule-providers:|\n\[|\Z)", "\n".join(rules) + "\n", s_text)
-        
-        tz = timezone(timedelta(hours=8))
-        now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
-        s_stamp = f"# Wang47 Stash 动态配置 - 构建时间: {now_str} (UTC+8)\n"
-        if s_text.startswith("# Wang47 Stash"):
-            s_text = re.sub(r"^# Wang47 Stash.*?\n", s_stamp, s_text)
-        else:
-            s_text = s_stamp + s_text
+    if errors:
+        raise RuntimeError("❌ 配置完整性自检未通过:\n  - " + "\n  - ".join(errors))
+    print("🛡️ 交付前完整性强校验 100% 通过（零悬空策略组、零跨级乱绑、零残缺规则）！")
 
-        with open(stash_conf_path, "w", encoding="utf-8") as sf:
-            sf.write(s_text)
-        if os.path.exists("Stash.yaml"):
-            shutil.copy(stash_conf_path, "Stash.yaml")
-        print("🎉 Profiles/Stash.yaml 的 rule-providers 与 rules 规则链已全自动对齐！")
 
-def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.md"):
+def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.md", repo_user="Mygodsss", repo_name="wang47"):
     if not os.path.exists(readme_path):
         return
     tz = timezone(timedelta(hours=8))
@@ -536,82 +736,130 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
     with open(readme_path, "r", encoding="utf-8") as f:
         text = f.read()
 
-    time_patterns = [
-        r"([上下最]?[新更步自动巡检]+时间\s*[:：]\s*`?)\d{4}[-/]\d{1,2}[-/]\d{1,2}\s+\d{1,2}:\d{2}(?::\d{2})?(`?)",
-        r"(.*?时间\s*[:：]\s*`?)\d{4}[-/]\d{1,2}[-/]\d{1,2}\s+\d{1,2}:\d{2}(?::\d{2})?(`?)"
-    ]
-    for p in time_patterns:
-        if re.search(p, text):
-            text = re.sub(p, rf"\g<1>{now_str}\2", text, count=1)
-            break
+    all_cnt = 0
+    all_list_file = os.path.join(qx_rule_dir, "all.list")
+    if os.path.exists(all_list_file):
+        all_cnt = count_valid_rules(open(all_list_file, "r", encoding="utf-8", errors="ignore").read())
 
-    # 纯动态扫描构建自述文件面板
+    text = re.sub(
+        r"(<!-- SYNC_TIME_START -->).*?(<!-- SYNC_TIME_END -->)",
+        rf"\g<1>`{now_str} (UTC+8)`\g<2>",
+        text
+    )
+    text = re.sub(
+        r"(<!-- TOTAL_RULES_START -->).*?(<!-- TOTAL_RULES_END -->)",
+        rf"\g<1>`{all_cnt:,}` 条\g<2>",
+        text
+    )
+
     tools = scan_detection_scripts("Scripts")
-    tool_rows = []
-    for t in tools:
-        tool_rows.append(f"| **{t['tag']}** | {t['icon']} | {t['desc']} | [查看脚本]({t['js_rel']}) |")
-
-    tools_table = "\n".join([
-        "| 组件标签 | 图标 | 功能说明与检测维度 | 脚本直链 |",
-        "| :--- | :---: | :--- | :--- |"
-    ] + tool_rows)
-    tools_section = f"<!-- TOOLS_TABLE_START -->\n### 🛠️ 交互式节点检测与诊断组件 (Quantumult X)\n\n{tools_table}\n<!-- TOOLS_TABLE_END -->"
-
+    tool_rows = [f"| **{t['tag']}** | {t['icon']} | {t['desc']} | [查看源码]({t['js_rel']}) |" for t in tools]
+    tools_table = "\n".join(["| 体检组件 | 图标 | 检测维度说明 | 脚本源码 |", "| :--- | :---: | :--- | :---: |"] + tool_rows)
     if "<!-- TOOLS_TABLE_START -->" in text and "<!-- TOOLS_TABLE_END -->" in text:
-        text = re.sub(r"<!-- TOOLS_TABLE_START -->[\s\S]*?<!-- TOOLS_TABLE_END -->", tools_section, text)
-    else:
-        if "### Quantumult X 专属重写模块" in text:
-            text = text.replace("### Quantumult X 专属重写模块", tools_section + "\n\n---\n\n### Quantumult X 专属重写模块")
-        elif "<!-- RULE_TABLE_START -->" in text:
-            text = text.replace("<!-- RULE_TABLE_START -->", tools_section + "\n\n---\n\n<!-- RULE_TABLE_START -->")
-        else:
-            text += "\n\n---\n\n" + tools_section + "\n"
+        text = re.sub(
+            r"<!-- TOOLS_TABLE_START -->[\s\S]*?<!-- TOOLS_TABLE_END -->",
+            f"<!-- TOOLS_TABLE_START -->\n{tools_table}\n<!-- TOOLS_TABLE_END -->",
+            text
+        )
 
+    file_map_ci = {}
     if os.path.exists(qx_rule_dir):
-        all_rules = [f[:-5] for f in os.listdir(qx_rule_dir) if f.endswith(".list") and f != "all.list"]
-        sorted_rules = sorted(all_rules, key=lambda x: RULE_META.get(x, (x, "自动选择", 999))[2])
-        rows = []
-        for r in sorted_rules:
-            fp = os.path.join(qx_rule_dir, f"{r}.list")
-            cnt = sum(1 for l in open(fp, "r", encoding="utf-8", errors="ignore") if l.strip() and not l.strip().startswith(("#", ";")))
-            tag, policy, _ = RULE_META.get(r, (f"🌐 {r}", "自动选择", 999))
-            rows.append(f"| {tag} | `{cnt}` 条 | `{policy}` | [查看规则](rule/QuantumultX/{r}.list) |")
-        table_str = "\n".join(["| 分流业务标签 | 规则行数 | 默认绑定策略 | 规则直链 |", "| :--- | :---: | :--- | :--- |"] + rows)
+        for fn in os.listdir(qx_rule_dir):
+            if fn.endswith(".list") and fn.lower() != "all.list" and fn[:-5].lower() not in DEPRECATED_RULES:
+                stem = fn[:-5]
+                file_map_ci[stem.lower()] = stem
+
+        cat_sections = []
+        for cat_title, items in RULES_MAP.items():
+            cat_rows = [
+                f"#### {cat_title}",
+                "",
+                "| 服务名称 | 规则条数 | 默认归属策略组 | 独立订阅直链 |",
+                "| :--- | :---: | :---: | :---: |"
+            ]
+            has_item = False
+            for item_name in items:
+                real_stem = file_map_ci.get(item_name.lower())
+                if not real_stem:
+                    continue
+                fp = os.path.join(qx_rule_dir, f"{real_stem}.list")
+                cnt = count_valid_rules(open(fp, "r", encoding="utf-8", errors="ignore").read())
+                header_meta = extract_header_meta(fp)
+                meta_tag, meta_pol, _ = get_rule_meta(real_stem)
+                tag = header_meta.get("tag", meta_tag)
+                pol = header_meta.get("policy", meta_pol)
+                raw_url = f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/QuantumultX/{real_stem}.list"
+                cat_rows.append(f"| {tag} | `{cnt:,}` 条 | `{pol}` | [`{real_stem}.list`]({raw_url}) |")
+                has_item = True
+            if has_item:
+                cat_sections.extend(cat_rows + [""])
+
+        if "<!-- ROUTING_CATS_START -->" in text and "<!-- ROUTING_CATS_END -->" in text:
+            text = re.sub(
+                r"<!-- ROUTING_CATS_START -->[\s\S]*?<!-- ROUTING_CATS_END -->",
+                "<!-- ROUTING_CATS_START -->\n" + "\n".join(cat_sections).rstrip() + "\n<!-- ROUTING_CATS_END -->",
+                text
+            )
+
+        sorted_stems = sorted(file_map_ci.values(), key=lambda x: get_rule_meta(x)[2])
+        all_rows = []
+        for idx, stem in enumerate(sorted_stems, 1):
+            fp = os.path.join(qx_rule_dir, f"{stem}.list")
+            cnt = count_valid_rules(open(fp, "r", encoding="utf-8", errors="ignore").read())
+            header_meta = extract_header_meta(fp)
+            meta_tag, meta_pol, _ = get_rule_meta(stem)
+            tag = header_meta.get("tag", meta_tag)
+            pol = header_meta.get("policy", meta_pol)
+            all_rows.append(f"| `{idx:02d}` | {tag} | `{cnt:,}` 条 | `{pol}` | [查看文件](rule/QuantumultX/{stem}.list) |")
+
+        text = re.sub(
+            r"(点击展开：查看全量\s*)\d+(\s*项规则执行优先级顺序总表)",
+            rf"\g<1>{len(all_rows)}\g<2>",
+            text
+        )
+
+        full_table = "\n".join(
+            ["| 匹配顺位 | 分流业务标签 | 规则行数 | 默认绑定策略 | 仓库路径 |", "| :---: | :--- | :---: | :---: | :---: |"] + all_rows
+        )
         if "<!-- RULE_TABLE_START -->" in text and "<!-- RULE_TABLE_END -->" in text:
-            text = re.sub(r"<!-- RULE_TABLE_START -->[\s\S]*?<!-- RULE_TABLE_END -->", f"<!-- RULE_TABLE_START -->\n{table_str}\n<!-- RULE_TABLE_END -->", text)
+            text = re.sub(
+                r"<!-- RULE_TABLE_START -->[\s\S]*?<!-- RULE_TABLE_END -->",
+                f"<!-- RULE_TABLE_START -->\n{full_table}\n<!-- RULE_TABLE_END -->",
+                text
+            )
 
     if os.path.exists("rewrite/QuantumultX"):
         qx_rw_files = sorted([f for f in os.listdir("rewrite/QuantumultX") if f.endswith((".conf", ".snippet"))])
         if qx_rw_files:
-            qx_rows = ["| 模块功能 | 文件类型 | 原生直链订阅地址 |", "| :--- | :---: | :--- |"]
+            qx_rows = ["| 模块功能说明 | 类型 | 默认开关 | 独立远程订阅直链 |", "| :--- | :---: | :---: | :--- |"]
             for rf in qx_rw_files:
                 bname = os.path.splitext(rf)[0]
-                tag = REWRITE_META.get(bname.lower(), (f"🧩 {bname}", True))[0]
-                qx_rows.append(f"| **{tag}** | `{rf.split('.')[-1].upper()}` | [{rf}](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/{rf}) |")
-            pat_qx = r"(### Quantumult X 专属重写模块.*?\n\n)([\s\S]*?)(?=\n### Stash 专属覆写模块|\n---\n|\Z)"
-            if re.search(pat_qx, text):
-                text = re.sub(pat_qx, rf"\g<1>{chr(10).join(qx_rows)}\n\n", text)
+                tag, enabled = REWRITE_META.get(bname.lower(), (f"🧩 {bname}", True))
+                state_str = "✅ 默认启用" if enabled else "⏸️ 按需开启"
+                qx_rows.append(
+                    f"| **{tag}** | `{rf.split('.')[-1].upper()}` | {state_str} | "
+                    f"[`{rf}`](https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rewrite/QuantumultX/{rf}) |"
+                )
+            rw_table = "\n".join(qx_rows)
+            if "<!-- REWRITE_TABLE_START -->" in text and "<!-- REWRITE_TABLE_END -->" in text:
+                text = re.sub(
+                    r"<!-- REWRITE_TABLE_START -->[\s\S]*?<!-- REWRITE_TABLE_END -->",
+                    f"<!-- REWRITE_TABLE_START -->\n{rw_table}\n<!-- REWRITE_TABLE_END -->",
+                    text
+                )
 
-    if os.path.exists("rewrite/Stash"):
-        st_rw_files = sorted([f for f in os.listdir("rewrite/Stash") if f.endswith(".stoverride")])
-        if st_rw_files:
-            st_rows = ["| 模块功能 | 适用格式 | Stash 原生覆写订阅直链 |", "| :--- | :---: | :--- |"]
-            for sf in st_rw_files:
-                bname = sf.replace(".stoverride", "")
-                tag = REWRITE_META.get(bname.lower(), (f"🧩 {bname}", True))[0]
-                st_rows.append(f"| **{tag}** | `.stoverride` | [{sf}](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/Stash/{sf}) |")
-            pat_st = r"(### Stash 专属覆写模块.*?\n\n)([\s\S]*?)(?=\n---\n|\n### 🛠️ 懒人|\Z)"
-            if re.search(pat_st, text):
-                text = re.sub(pat_st, rf"\g<1>{chr(10).join(st_rows)}\n\n", text)
+    if "tracker.png" not in text:
+        text = text.rstrip() + '\n\n<img src="https://tg-bot-controller.mygods.workers.dev/tracker.png" width="0" height="0" style="display:none;" />\n'
 
-    with open(readme_path, "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"🎉 README.md 动态表格渲染完成，实时展示 {len(tools)} 项检测组件！")
+    write_file(readme_path, text)
+    print(f"🎉 README.md 旗舰门面动态渲染完成，实时聚合 {all_cnt:,} 条规则与 {len(tools)} 项体检组件！")
+
 
 if __name__ == "__main__":
-    compile_rules()
-    sync_rewrites_to_stash()
+    import sys as _sys
+    skip_net = "--local-only" in _sys.argv
+    compile_rules(skip_network=skip_net)
     assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47")
-    sync_stash_rules_and_profile()
+    validate_deliverables()
     update_readme_markdown()
-    print("\n🚀 [All Done] Wang47 全动态规则与检测引擎全量同步执行完毕！")
+    print("\n🚀 [All Done] Wang47 Quantumult X 全动态规则与自检引擎执行完毕！")

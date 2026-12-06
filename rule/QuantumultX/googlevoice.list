@@ -5,3 +5,7 @@
 # HOST: 1
 # TOTAL: 1
 HOST,lens.l.google.com,GoogleVoice
+HOST,voice.google.com,GoogleVoice
+HOST,voice.telephony.goog,GoogleVoice
+HOST-SUFFIX,voice.google.com,GoogleVoice
+HOST-KEYWORD,voice.telephony,GoogleVoice

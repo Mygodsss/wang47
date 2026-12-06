@@ -1,21 +1,56 @@
-# NAME: Gemini
-# AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:20:02
-# HOST: 3
-# HOST-KEYWORD: 3
-# HOST-SUFFIX: 7
-# TOTAL: 13
-HOST,ai.google.dev,Gemini
-HOST,alkalimakersuite-pa.clients6.google.com,Gemini
-HOST,makersuite.google.com,Gemini
+# ==========================================================
+# Quantumult X 精选分流规则：Google Gemini + Antigravity
+# tag: ✨ Gemini & Antigravity
+# policy: AI-Auto
+# 涵盖：Antigravity (IDE/CLI/Agent) · Gemini · AI Studio · NotebookLM · Jules · DeepMind
+# ==========================================================
+
+# 1. Google Antigravity (IDE / CLI / Agent 核心后端与特性网关)
+HOST-SUFFIX,antigravity.google,Gemini
+HOST-SUFFIX,antigravity-unleash.goog,Gemini
+HOST,antigravity.googleapis.com,Gemini
+HOST,antigravity-pa.googleapis.com,Gemini
+HOST,cloudcode-pa.googleapis.com,Gemini
+HOST,daily-cloudcode-pa.googleapis.com,Gemini
+HOST,daily-cloudcode-pa.sandbox.googleapis.com,Gemini
+HOST,autopush-cloudcode-pa.sandbox.googleapis.com,Gemini
+HOST,cloudaicompanion.googleapis.com,Gemini
+HOST,aicode.googleapis.com,Gemini
+HOST,businessaicode.googleapis.com,Gemini
+HOST,aida.googleapis.com,Gemini
+HOST,aiplatform.us.rep.googleapis.com,Gemini
+HOST-KEYWORD,antigravity,Gemini
+
+# 2. Google Gemini / AI Studio / API 核心服务
+HOST-SUFFIX,gemini.google,Gemini
+HOST-SUFFIX,gemini.google.com,Gemini
 HOST-SUFFIX,bard.google.com,Gemini
+HOST,proactivebackend-pa.googleapis.com,Gemini
+HOST,robinfrontend-pa.googleapis.com,Gemini
+HOST,aisandbox-pa.googleapis.com,Gemini
+HOST-SUFFIX,aistudio.google.com,Gemini
+HOST-SUFFIX,makersuite.google.com,Gemini
+HOST-SUFFIX,generativeai.google,Gemini
+HOST-SUFFIX,ai.google.dev,Gemini
+HOST,generativelanguage.googleapis.com,Gemini
+HOST,aiplatform.googleapis.com,Gemini
+HOST,alkalimakersuite-pa.clients6.google.com,Gemini
+HOST,alkalicore-pa.clients6.google.com,Gemini
+HOST,webchannel-alkalimakersuite-pa.clients6.google.com,Gemini
+HOST-KEYWORD,generativelanguage,Gemini
+HOST-KEYWORD,alkalimakersuite,Gemini
+
+# 3. NotebookLM / Jules / DeepMind / Labs / 云端 AI 工作台
+HOST-SUFFIX,notebooklm.google,Gemini
+HOST-SUFFIX,notebooklm.google.com,Gemini
+HOST-SUFFIX,jules.google,Gemini
+HOST-SUFFIX,jules.google.com,Gemini
+HOST-SUFFIX,labs.google,Gemini
+HOST-SUFFIX,opal.google,Gemini
+HOST-SUFFIX,firebase.studio,Gemini
+HOST-SUFFIX,idx.dev,Gemini
 HOST-SUFFIX,deepmind.com,Gemini
 HOST-SUFFIX,deepmind.google,Gemini
-HOST-SUFFIX,gemini.google.com,Gemini
-HOST-SUFFIX,generativeai.google,Gemini
-HOST-SUFFIX,proactivebackend-pa.googleapis.com,Gemini
-HOST-SUFFIX,apis.google.com,Gemini
+HOST-SUFFIX,stitch.withgoogle.com,Gemini
+HOST-SUFFIX,autodraw.com,Gemini
 HOST-KEYWORD,colab,Gemini
-HOST-KEYWORD,developerprofiles,Gemini
-HOST-KEYWORD,generativelanguage,Gemini

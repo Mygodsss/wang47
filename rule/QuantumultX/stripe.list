@@ -5,3 +5,6 @@
 # HOST-KEYWORD: 1
 # TOTAL: 1
 HOST-KEYWORD,stripe,Stripe
+HOST-SUFFIX,stripe.com,Stripe
+HOST-SUFFIX,stripe.network,Stripe
+HOST-SUFFIX,stripecdn.com,Stripe

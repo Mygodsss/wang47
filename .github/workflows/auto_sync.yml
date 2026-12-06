@@ -1,4 +1,4 @@
-name: Full Automation Pipeline (Sync & Deliver)
+name: Full Automation Pipeline (Quantumult X Pro Sync)
 
 on:
   schedule:
@@ -38,18 +38,14 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Install Dependencies
-        run: |
-          pip install requests pyyaml
-
-      - name: Run Engine
+      - name: Run Quantumult X Sync & Validation Engine
         id: run_engine
         run: |
-          echo "🚀 正在执行全量抓取与双端资产编译..."
+          echo "🚀 正在执行 Quantumult X 全量抓取、防降级编译与完整性自检..."
           SYNC_PATH="Scripts/sync_all.py"
           [ ! -f "$SYNC_PATH" ] && SYNC_PATH="scripts/sync_all.py"
-          
-          # 不加 || true，如遇语法错误立即抛出报警，拒绝假死
+
+          # 严格校验模式：如遇策略悬空或语法错误立即抛出报警，绝不交付残次配置
           python3 "$SYNC_PATH"
 
       - name: Commit & Push Changes
@@ -58,18 +54,15 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-          for target in rule rewrite Profiles Scripts scripts QuantumultX.conf Stash.yaml README.md; do
-            if [ -e "$target" ]; then
-              git add -A "$target"
-            fi
-          done
+          # 精准识别实质变更：检查规则库/脚本是否有变动，或主配置除动态时间戳外的策略/列表是否有实质改动
+          RULE_OR_SCRIPT_DIFF=$(git status --porcelain -- rule rewrite Scripts .github)
+          CONF_SUBSTANTIVE_DIFF=$(git diff -U0 HEAD -- Profiles/QuantumultX.conf | grep -E '^[+-][^+-]' | grep -vE '^[+-]# Wang47 Quantumult X 动态配置' | grep -vE 'event-interaction https://.*\?v=[0-9]+' || true)
 
-          CORE_CHANGES=$(git diff --cached --name-only)
+          if [ -n "$RULE_OR_SCRIPT_DIFF" ] || [ -n "$CONF_SUBSTANTIVE_DIFF" ]; then
+            git add -A
+            echo "💡 检测到分流资产或配置实质变动，执行版本交付..."
+            git commit -m "chore(auto): sync upstream rules and update Quantumult X profile [skip ci]"
 
-          if [ -n "$CORE_CHANGES" ]; then
-            echo "💡 检测到核心分流资产或配置实质变动，执行版本交付..."
-            git commit -m "chore(auto): sync upstream rules and update subscription profiles [skip ci]"
-            
             SUCCESS=false
             for i in 1 2 3; do
               echo "🔄 尝试推送到远程仓库 (第 $i 次)..."
@@ -122,11 +115,11 @@ jobs:
 
           if status == 'success':
               if has_changes == 'true':
-                  text = f"🚀 *QX & Stash 自动同步完成*\n\n*状态:* 上游规则/主配置已刷新，最新订阅资产已交付仓库\n*时间:* {now_str} (UTC+8)\n*仓库:* [{repo}](https://github.com/{repo})"
+                  text = f"🚀 *Quantumult X 自动同步完成*\n\n*状态:* 上游规则与主配置已刷新并通过完整性自检\n*时间:* {now_str} (UTC+8)\n*仓库:* [{repo}](https://github.com/{repo})"
               else:
-                  text = f"ℹ️ *QX & Stash 日常巡检*\n\n*状态:* 上游规则无变动，双端订阅配置保持最新\n*时间:* {now_str} (UTC+8)"
+                  text = f"ℹ️ *Quantumult X 日常巡检*\n\n*状态:* 上游规则无变动，订阅配置保持最新\n*时间:* {now_str} (UTC+8)"
           else:
-              text = f"❌ *流水线运行报错*\n\n*排查链接:* https://github.com/{repo}/actions"
+              text = f"❌ *流水线运行或自检报错*\n\n*排查链接:* https://github.com/{repo}/actions"
 
           url = f'https://api.telegram.org/bot{token}/sendMessage'
           payload = {'chat_id': chat_id, 'text': text, 'parse_mode': 'Markdown', 'disable_web_page_preview': True}

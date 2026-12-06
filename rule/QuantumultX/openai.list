@@ -1,45 +1,60 @@
-# NAME: OpenAI
-# AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:20:00
-# HOST: 7
-# HOST-KEYWORD: 1
-# HOST-SUFFIX: 24
-# IP-ASN: 1
-# IP-CIDR: 2
-# TOTAL: 35
-HOST,browser-intake-datadoghq.com,OpenAI
-HOST,chat.openai.com.cdn.cloudflare.net,OpenAI
-HOST,openai-api.arkoselabs.com,OpenAI
+# ==========================================================
+# Quantumult X 精选分流规则：OpenAI (ChatGPT) + Claude (Anthropic)
+# tag: 🤖 OpenAI & Claude
+# policy: AI-Auto
+# 涵盖：ChatGPT · OpenAI API · LiveKit 语音 · Claude · Artifacts · MCP · 联合防风控鉴权
+# ==========================================================
+
+# 1. OpenAI / ChatGPT 主域名与静态资源
+HOST-SUFFIX,openai.com,OpenAI
+HOST-SUFFIX,chatgpt.com,OpenAI
+HOST-SUFFIX,chat.com,OpenAI
+HOST-SUFFIX,sora.com,OpenAI
+HOST-SUFFIX,oaistatic.com,OpenAI
+HOST-SUFFIX,oaiusercontent.com,OpenAI
+HOST-SUFFIX,oaistatsig.com,OpenAI
+HOST,cdn.openaimerge.com,OpenAI
+HOST-SUFFIX,openaiapi-site.azureedge.net,OpenAI
 HOST,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,OpenAI
 HOST,openaicomproductionae4b.blob.core.windows.net,OpenAI
 HOST,production-openaicom-storage.azureedge.net,OpenAI
-HOST,static.cloudflareinsights.com,OpenAI
-HOST-SUFFIX,ai.com,OpenAI
-HOST-SUFFIX,algolia.net,OpenAI
-HOST-SUFFIX,api.statsig.com,OpenAI
-HOST-SUFFIX,auth0.com,OpenAI
-HOST-SUFFIX,chatgpt.com,OpenAI
+HOST,openaicom.imgix.net,OpenAI
+
+# 2. ChatGPT 实时语音通信 (LiveKit WebRTC)
 HOST-SUFFIX,chatgpt.livekit.cloud,OpenAI
-HOST-SUFFIX,client-api.arkoselabs.com,OpenAI
-HOST-SUFFIX,events.statsigapi.net,OpenAI
-HOST-SUFFIX,featuregates.org,OpenAI
 HOST-SUFFIX,host.livekit.cloud,OpenAI
+HOST-SUFFIX,turn.livekit.cloud,OpenAI
+
+# 3. Anthropic / Claude / Artifacts / MCP 全系核心域名
+HOST-SUFFIX,claude.ai,OpenAI
+HOST-SUFFIX,claude.com,OpenAI
+HOST-SUFFIX,claude.app,OpenAI
+HOST-SUFFIX,anthropic.com,OpenAI
+HOST-SUFFIX,clau.de,OpenAI
+HOST-SUFFIX,claudeusercontent.com,OpenAI
+HOST-SUFFIX,claudemcpclient.com,OpenAI
+HOST-SUFFIX,claudemcpcontent.com,OpenAI
+HOST,servd-anthropic-website.b-cdn.net,OpenAI
+HOST,cdn.usefathom.com,OpenAI
+
+# 4. 登录鉴权、人机验证与风控特征同步 (保障与主站同一出口 IP)
+HOST,openai-api.arkoselabs.com,OpenAI
+HOST-SUFFIX,client-api.arkoselabs.com,OpenAI
+HOST-SUFFIX,workos.com,OpenAI
+HOST-SUFFIX,workoscdn.com,OpenAI
+HOST,workos.imgix.net,OpenAI
 HOST-SUFFIX,identrust.com,OpenAI
+HOST-SUFFIX,statsig.com,OpenAI
+HOST-SUFFIX,statsigapi.net,OpenAI
+HOST-SUFFIX,statsigcdn.com,OpenAI
+HOST-SUFFIX,featuregates.org,OpenAI
+HOST-SUFFIX,featureassets.org,OpenAI
+HOST-SUFFIX,prodregistryv2.org,OpenAI
+HOST-SUFFIX,assetsconfigcdn.org,OpenAI
+HOST-SUFFIX,beyondwickedmapping.org,OpenAI
 HOST-SUFFIX,intercom.io,OpenAI
 HOST-SUFFIX,intercomcdn.com,OpenAI
-HOST-SUFFIX,launchdarkly.com,OpenAI
-HOST-SUFFIX,oaistatic.com,OpenAI
-HOST-SUFFIX,oaiusercontent.com,OpenAI
-HOST-SUFFIX,observeit.net,OpenAI
-HOST-SUFFIX,openai.com,OpenAI
-HOST-SUFFIX,openaiapi-site.azureedge.net,OpenAI
-HOST-SUFFIX,openaicom.imgix.net,OpenAI
 HOST-SUFFIX,segment.io,OpenAI
-HOST-SUFFIX,sentry.io,OpenAI
-HOST-SUFFIX,stripe.com,OpenAI
-HOST-SUFFIX,turn.livekit.cloud,OpenAI
-HOST-KEYWORD,openai,OpenAI
-IP-CIDR,24.199.123.28/32,OpenAI
-IP-CIDR,64.23.132.171/32,OpenAI
-IP-ASN,20473,OpenAI
+HOST-SUFFIX,segment.com,OpenAI
+HOST-SUFFIX,browser-intake-datadoghq.com,OpenAI
+HOST-SUFFIX,browser-intake-us5-datadoghq.com,OpenAI
