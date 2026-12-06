@@ -1,11 +1,22 @@
 /**
- * 全球 11 大主流 Web3 交易所真实 API 可用性并发深度体检
+ * 全球 11 大主流 Web3 交易所真实 API 可用性并发深度体检 (绑定选中节点)
  */
+const targetPolicy = (typeof $environment !== "undefined")
+    ? ($environment.params || $environment.executeNode || "")
+    : "";
+
 const $ = {
     get: (url, cb) => {
-        const opt = { url: url, timeout: 4.5 };
-        if (typeof $httpClient !== "undefined") $httpClient.get(opt, cb);
-        else if (typeof $task !== "undefined") $task.fetch(opt).then(r => cb(null, r, r.body), e => cb(e, null, null));
+        const opt = {
+            url: url,
+            timeout: 4.5,
+            opts: targetPolicy ? { policy: targetPolicy } : {}
+        };
+        if (typeof $task !== "undefined") {
+            $task.fetch(opt).then(r => cb(null, r, r.body), e => cb(e, null, null));
+        } else if (typeof $httpClient !== "undefined") {
+            $httpClient.get({ url: url, timeout: 4.5 }, cb);
+        }
     },
     done: (obj) => $done(obj)
 };
@@ -34,19 +45,19 @@ exchanges.forEach((item, index) => {
             if (resp.statusCode === 200) {
                 results[index] = `🪙 ${label}：🟢 畅通`;
             } else if (resp.statusCode === 451 || resp.statusCode === 403) {
-                results[index] = `🪙 ${label}：🔴 地区受限 (${resp.statusCode})`;
+                results[index] = `🪙 ${label}：🔴 地区限制 (${resp.statusCode})`;
             } else {
-                results[index] = `🪙 ${label}：⚠️ 异常 (${resp.statusCode})`;
+                results[index] = `🪙 ${label}：⚠️ 状态异常 (${resp.statusCode})`;
             }
         } else {
             results[index] = `🪙 ${label}：⚠️ 连接超时`;
         }
-
         completed++;
         if (completed === exchanges.length) {
-            const message = results.join("\n");
+            const header = targetPolicy ? `📍 检测节点/策略：${targetPolicy}\n────────────────────\n` : "";
+            const message = header + results.join("\n");
             $.done({
-                title: "🪙 Web3 交易所真实可用性体检",
+                title: "🪙 交易所连通性与合规排查",
                 message: message,
                 content: message
             });
