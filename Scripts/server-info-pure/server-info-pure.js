@@ -1,5 +1,5 @@
 /**
- * Quantumult X 节点纯净度多源深度体检引擎 (绑定选中节点 · 多源取严零造假)
+ * Quantumult X 节点纯净度多源深度体检引擎 (全数字透明版 · 明确机房 · 不以机房硬降级)
  */
 const targetPolicy = (typeof $environment !== "undefined")
     ? ($environment.params || $environment.executeNode || "")
@@ -54,6 +54,30 @@ function parseScamalytics(html) {
     };
 }
 
+function identifyProviderBrand(org, asn) {
+    const text = `${org} ${asn}`;
+    const brands = [
+        [/oracle/i, "Oracle (甲骨文云)"],
+        [/amazon|aws/i, "AWS (亚马逊云)"],
+        [/google|gcp/i, "Google Cloud (谷歌云)"],
+        [/microsoft|azure/i, "Microsoft Azure (微软云)"],
+        [/digitalocean/i, "DigitalOcean"],
+        [/vultr|choopa|constant/i, "Vultr"],
+        [/linode|akamai/i, "Akamai / Linode"],
+        [/hetzner/i, "Hetzner"],
+        [/ovh/i, "OVHcloud"],
+        [/cloudflare/i, "Cloudflare"],
+        [/alibaba|aliyun/i, "阿里云 (Alibaba Cloud)"],
+        [/tencent/i, "腾讯云 (Tencent Cloud)"],
+        [/huawei/i, "华为云 (Huawei Cloud)"],
+        [/bandwagon|it7/i, "搬瓦工 (IT7)"]
+    ];
+    for (const [re, name] of brands) {
+        if (re.test(text)) return name;
+    }
+    return org || "未知机构";
+}
+
 async function inspectNode() {
     const [who, qry] = await Promise.all([
         fetchJson("https://ipwho.is/"),
@@ -67,7 +91,7 @@ async function inspectNode() {
         return;
     }
 
-    // 拿到真实出口 IP 后，并发查询更严格的 ProxyCheck 与 Scamalytics 风控库
+    // 拿到真实出口 IP 后，并发查询 ProxyCheck 与 Scamalytics 风控库
     const [pcheckRaw, scamHtml] = await Promise.all([
         fetchJson(`https://proxycheck.io/v2/${encodeURIComponent(ip)}?vpn=1&risk=1&asn=1`),
         fetchRaw(`https://scamalytics.com/ip/${encodeURIComponent(ip)}`)
@@ -94,29 +118,45 @@ async function inspectNode() {
     }
     const org = who?.connection?.org || pcheck?.organisation || pcheck?.provider || who?.connection?.isp || qry?.isp?.org || qry?.isp?.isp || "未知运营商";
     const netType = who?.type || (ip.includes(":") ? "IPv6" : "IPv4");
+    const brandName = identifyProviderBrand(org, asn);
 
-    // 多源交叉风控判定（取严原则：任意一家报风险即计入）
+    // 1. 客观机房/宽带属性识别（仅作客观归属展示，不直接对欺诈分硬降级）
     const isHosting = (who?.security?.hosting === true) ||
         (qry?.risk?.is_datacenter === true) ||
         (scam?.datacenter === true) ||
         /hosting|server/i.test(String(pcheck?.type || "")) ||
-        /oracle|amazon|aws|google|microsoft|azure|digitalocean|vultr|linode|akamai|hetzner|ovh|alibaba|tencent|cloudflare|hosting|cloud|server|datacenter|compute|vps|colo|cdn/i.test(`${org} ${asn}`);
+        /oracle|amazon|aws|google|microsoft|azure|digitalocean|vultr|linode|akamai|hetzner|ovh|alibaba|tencent|huawei|bandwagon|it7|cloudflare|hosting|cloud|server|datacenter|compute|vps|colo|cdn/i.test(`${org} ${asn}`);
 
-    const isProxy = (who?.security?.proxy === true) ||
-        (qry?.risk?.is_proxy === true) ||
-        (pcheck?.proxy === "yes") ||
-        (scam?.proxy === true);
+    const ipCategory = isHosting
+        ? `🏢 数据中心机房 · ${brandName}`
+        : `🏠 非机房/宽带运营商 · ${brandName}`;
 
-    const isVpn = (who?.security?.vpn === true) ||
-        (qry?.risk?.is_vpn === true) ||
-        /vpn/i.test(String(pcheck?.type || "")) ||
-        (scam?.vpn === true);
+    // 2. 分源威胁标记明细（清晰列出哪家库报警）
+    const proxyHits = [];
+    if (who?.security?.proxy === true) proxyHits.push("ipwho");
+    if (qry?.risk?.is_proxy === true) proxyHits.push("ipquery");
+    if (pcheck?.proxy === "yes") proxyHits.push("ProxyCheck");
+    if (scam?.proxy === true) proxyHits.push("Scam");
 
-    const isTor = (who?.security?.tor === true) ||
-        (qry?.risk?.is_tor === true) ||
-        /tor/i.test(String(pcheck?.type || "")) ||
-        (scam?.tor === true);
+    const vpnHits = [];
+    if (who?.security?.vpn === true) vpnHits.push("ipwho");
+    if (qry?.risk?.is_vpn === true) vpnHits.push("ipquery");
+    if (/vpn/i.test(String(pcheck?.type || ""))) vpnHits.push(`ProxyCheck(${pcheck.type})`);
+    if (scam?.vpn === true) vpnHits.push("Scam");
 
+    const torHits = [];
+    if (who?.security?.tor === true) torHits.push("ipwho");
+    if (qry?.risk?.is_tor === true) torHits.push("ipquery");
+    if (/tor/i.test(String(pcheck?.type || ""))) torHits.push("ProxyCheck");
+    if (scam?.tor === true) torHits.push("Scam");
+
+    const threatText = [
+        `Proxy:${proxyHits.length ? proxyHits.join("/") : "无"}`,
+        `VPN:${vpnHits.length ? vpnHits.join("/") : "无"}`,
+        `Tor:${torHits.length ? torHits.join("/") : "无"}`
+    ].join(" | ");
+
+    // 3. 纯数字欺诈与纯净度计算（只按各库真实打分计算，不用机房属性强行扣分）
     const scoreParts = [];
     const scoreValues = [];
     if (pcheck && typeof pcheck.risk === "number") {
@@ -135,34 +175,39 @@ async function inspectNode() {
         scoreParts.push(`ipquery:${s}`);
     }
 
-    let scoreText = "⚠️ 风控库均超时未返回（不予评级）";
+    let riskLine = "⚠️ 风控库均超时未返回（无法评分）";
+    let purityLine = "⚪ 无法计算 (风控库未响应)";
     let rankBadge = "⚪ 无法评级 (请重试)";
-    let aiFriendly = "⚪ 未知 (风控库未响应)";
 
     if (scoreValues.length > 0) {
         const maxScore = Math.max(...scoreValues);
-        scoreText = `${maxScore} / 100 (${scoreParts.join(" · ")})`;
+        const avgScore = Math.round(scoreValues.reduce((a, b) => a + b, 0) / scoreValues.length);
+        const avgPurity = 100 - avgScore;
+        const strictPurity = 100 - maxScore;
 
-        if (maxScore > 75 || isTor) {
-            rankBadge = "🔴 等级 D (高风险 · 极易被封控)";
-            aiFriendly = "🔴 很差 (高风险/极易触发验证或封号)";
-        } else if (maxScore >= 50 || isProxy || isVpn) {
-            rankBadge = "🟠 等级 C (中高风险 · 存在风控限制)";
-            aiFriendly = "🟠 较弱 (已被标记代理/VPN，易弹验证)";
+        riskLine = `均值 ${avgScore}/100 · 峰值 ${maxScore}/100 (${scoreParts.join(" · ")})`;
+        purityLine = `均值 ${avgPurity}% · 最严 ${strictPurity}%`;
+
+        // 仅依据欺诈分与实际威胁标记评级
+        if (maxScore > 75 || torHits.length > 0) {
+            rankBadge = `🔴 高风险 (峰值分 ${maxScore})`;
+        } else if (maxScore >= 50 || proxyHits.length > 0 || vpnHits.length > 0) {
+            rankBadge = `🟠 中高风险 (峰值分 ${maxScore} · 有代理/VPN标记)`;
         } else if (maxScore >= 25) {
-            rankBadge = "🟡 等级 B (中低风险 · 注意风控)";
-            aiFriendly = "🟡 一般 (存在一定风控概率)";
-        } else if (isHosting) {
-            // 数据中心机房即使欺诈分很低，也不会被风控系统当作高纯净家宽
-            rankBadge = "🟡 等级 B (机房 IP · 常规可用)";
-            aiFriendly = "🟡 良好 (机房段，严格站点易受限)";
+            rankBadge = `🟡 中低风险 (峰值分 ${maxScore})`;
         } else {
-            rankBadge = "🟢 等级 A (高纯净 · 低风控风险)";
-            aiFriendly = "🟢 极佳 (非机房低风控)";
+            rankBadge = `🟢 低风险 (峰值分 ${maxScore} · 无代理标记)`;
         }
     }
 
-    const ipCategory = isHosting ? "🏢 数据中心机房 (IDC/Hosting)" : "🏠 非机房/疑似住宅宽带";
+    // 4. 同网段关联设备数（来自 ProxyCheck 实测数字）
+    let subnetLine = "未返回";
+    if (pcheck && pcheck.devices) {
+        const addrCnt = typeof pcheck.devices.address === "number" ? pcheck.devices.address : "未知";
+        const subCnt = typeof pcheck.devices.subnet === "number" ? pcheck.devices.subnet : "未知";
+        subnetLine = `同段活跃代理 ${subCnt} 个 · 本IP记录 ${addrCnt} 个`;
+    }
+
     const locNote = (countryCode === "CN" || countryCode === "HK" || countryCode === "MO")
         ? "🟡 港/澳/陆地区受部分海外 AI 限制"
         : `🟢 海外地区 (${countryCode || "未知"})`;
@@ -175,12 +220,13 @@ async function inspectNode() {
         `🏢 骨干自治：${asn} · ${org}`,
         `────────────────────`,
         `🛡️ 节点属性：${ipCategory}`,
-        `📊 欺诈评分：${scoreText}`,
-        `🚨 威胁标记：Proxy: ${isProxy ? "是" : "否"} | VPN: ${isVpn ? "是" : "否"} | Tor: ${isTor ? "是" : "否"}`,
-        `✨ 纯净评级：${rankBadge}`,
+        `📊 欺诈风险：${riskLine}`,
+        `💧 ＩＰ纯净：${purityLine}`,
+        `🕸️ 网段关联：${subnetLine}`,
+        `🚨 威胁明细：${threatText}`,
+        `✨ 风险结论：${rankBadge}`,
         `────────────────────`,
-        `• 区域提示：${locNote}`,
-        `• 风控评估：${aiFriendly}`
+        `• 区域提示：${locNote}`
     ];
 
     const messageText = lines.join("\n");
