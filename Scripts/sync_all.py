@@ -129,7 +129,7 @@ def extract_header_meta(file_path):
 
 
 RULES_MAP = {
-    "🤖 前沿 AI 与智能体": ["Gemini", "OpenAI"],
+    "🤖 前沿 AI 与智能体": ["Gemini", "OpenAI", "Muse"],
     "🪙 Web3 与加密货币": ["OKX", "Binance", "Bybit", "Bitget", "Gate", "Crypto"],
     "🎬 海外流媒体与短视频": ["YouTube", "Netflix", "GlobalMedia", "TikTok"],
     "🔍 Google 全家桶生态": ["Google", "GoogleMaps", "GoogleDrive", "GoogleVoice"],
@@ -165,8 +165,9 @@ NAME_ALIAS = {
 POLICY_MAPPING = {
     "unbreak": "direct",
     "advertising": "reject",
-    "gemini": "AI-Auto",
-    "openai": "AI-Auto",
+    "gemini": "AI",
+    "openai": "AI",
+    "muse": "AI",
     "okx": "okx",
     "binance": "binance",
     "bybit": "bybit",

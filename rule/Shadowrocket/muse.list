@@ -1,0 +1,7 @@
+# Shadowrocket 规则集: 🎨 Muse AI
+# 同步源: rule/QuantumultX/muse.list
+
+DOMAIN-SUFFIX,meta.ai
+DOMAIN,ai.meta.com
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,museai.studio

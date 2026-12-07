@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-07 09:47:11 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`302,214` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-07 13:30:06 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`302,217` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -76,8 +76,9 @@
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gemini.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gemini.list) |
-| 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/openai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/openai.list) |
+| ✨ Gemini & Antigravity | `44` 条 | `AI` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gemini.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gemini.list) |
+| 🤖 OpenAI & Claude | `46` 条 | `AI` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/openai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/openai.list) |
+| 🎨 Muse AI | `4` 条 | `AI` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/muse.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/muse.list) |
 
 #### 🪙 Web3 与加密货币
 
@@ -147,7 +148,7 @@
 <!-- ROUTING_CATS_END -->
 
 <details>
-<summary><b>📋 点击展开：查看全量 33 项规则执行优先级顺序总表</b></summary>
+<summary><b>📋 点击展开：查看全量 34 项规则执行优先级顺序总表</b></summary>
 <br>
 
 <!-- RULE_TABLE_START -->
@@ -155,8 +156,8 @@
 | :---: | :--- | :---: | :---: | :---: |
 | `01` | 🛡️ 节点防断流与系统修正 | `32` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
 | `02` | 🚫 广告与行为追踪拦截 | `291,159` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
-| `03` | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/gemini.list) |
-| `04` | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/openai.list) |
+| `03` | ✨ Gemini & Antigravity | `44` 条 | `AI` | [查看文件](rule/QuantumultX/gemini.list) |
+| `04` | 🤖 OpenAI & Claude | `46` 条 | `AI` | [查看文件](rule/QuantumultX/openai.list) |
 | `05` | 🪙 欧易 OKX 交易所 | `3` 条 | `okx` | [查看文件](rule/QuantumultX/okx.list) |
 | `06` | 🪙 币安 Binance 交易所 | `12` 条 | `binance` | [查看文件](rule/QuantumultX/binance.list) |
 | `07` | 🪙 Bybit 交易所 | `4` 条 | `bybit` | [查看文件](rule/QuantumultX/bybit.list) |
@@ -186,6 +187,7 @@
 | `31` | 🍎 苹果官方生态服务 | `1,880` 条 | `苹果服务` | [查看文件](rule/QuantumultX/apple.list) |
 | `32` | 💬 微信与腾讯直连通信 | `43` 条 | `direct` | [查看文件](rule/QuantumultX/wechat.list) |
 | `33` | 🇨🇳 大陆直连域名大合集 | `3,753` 条 | `direct` | [查看文件](rule/QuantumultX/china.list) |
+| `34` | 🎨 Muse AI | `4` 条 | `AI` | [查看文件](rule/QuantumultX/muse.list) |
 <!-- RULE_TABLE_END -->
 
 </details>
