@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-07 13:30:01 (UTC+8)
+# 更新时间: 2026-12-07 20:29:14 (UTC+8)
 
 HOST-SUFFIX,umiwi.com,direct
 HOST,app.adjust.com,direct
@@ -302215,6 +302215,14 @@ IP-CIDR6,2a0b:b580::/48,direct
 IP-CIDR6,2a0b:b581::/48,direct
 IP-CIDR6,2a0b:b582::/48,direct
 IP-CIDR6,2a0b:b583::/48,direct
-HOST,ai.meta.com,AI
+HOST-SUFFIX,meta.com,AI
 HOST-SUFFIX,muse.ai,AI
 HOST-SUFFIX,museai.studio,AI
+HOST-SUFFIX,facebook.com,AI
+HOST-SUFFIX,facebook.net,AI
+HOST-SUFFIX,fb.com,AI
+HOST-SUFFIX,fbcdn.net,AI
+HOST-SUFFIX,fbsbx.com,AI
+HOST-SUFFIX,messenger.com,AI
+HOST-SUFFIX,m.me,AI
+HOST-KEYWORD,facebook,AI

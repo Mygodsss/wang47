@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-07 13:30:02 (UTC+8)
+# 更新时间: 2026-12-07 20:29:16 (UTC+8)
 
 DOMAIN-SUFFIX,umiwi.com,DIRECT
 DOMAIN,app.adjust.com,DIRECT
@@ -302188,8 +302188,16 @@ IP-CIDR6,2a0b:b580::/48,DIRECT
 IP-CIDR6,2a0b:b581::/48,DIRECT
 IP-CIDR6,2a0b:b582::/48,DIRECT
 IP-CIDR6,2a0b:b583::/48,DIRECT
-DOMAIN,ai.meta.com,AI
+DOMAIN-SUFFIX,meta.com,AI
 DOMAIN-SUFFIX,muse.ai,AI
 DOMAIN-SUFFIX,museai.studio,AI
+DOMAIN-SUFFIX,facebook.com,AI
+DOMAIN-SUFFIX,facebook.net,AI
+DOMAIN-SUFFIX,fb.com,AI
+DOMAIN-SUFFIX,fbcdn.net,AI
+DOMAIN-SUFFIX,fbsbx.com,AI
+DOMAIN-SUFFIX,messenger.com,AI
+DOMAIN-SUFFIX,m.me,AI
+DOMAIN-KEYWORD,facebook,AI
 GEOIP,CN,DIRECT
 FINAL,兜底分流
