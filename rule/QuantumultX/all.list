@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-07 13:30:01 (UTC+8)
+# 更新时间: 2026-12-07 13:31:50 (UTC+8)
 
 HOST-SUFFIX,umiwi.com,direct
 HOST,app.adjust.com,direct
