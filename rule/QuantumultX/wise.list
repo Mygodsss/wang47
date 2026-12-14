@@ -1,4 +1,9 @@
-HOST-SUFFIX,wise.com
-HOST-SUFFIX,transferwise.com
-HOST-SUFFIX,wise-pay.com
-HOST-KEYWORD,wise-cdn
+# ==========================================================
+# tag: 🏦 Wise 跨境汇款
+# policy: wise
+# upstream: local
+# ==========================================================
+
+# === Wise (原 TransferWise，2条) ===
+HOST-SUFFIX,wise.com,Wise
+HOST-SUFFIX,transferwise.com,Wise
