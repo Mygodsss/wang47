@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 16:41:18 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`302,254` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 16:47:04 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`302,254` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -76,10 +76,10 @@
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| ✨ Gemini & Antigravity | `44` 条 | `AI` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gemini.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gemini.list) |
-| 🤖 OpenAI & Claude | `46` 条 | `AI` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/openai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/openai.list) |
-| 🎨 Muse AI & Meta | `12` 条 | `AI` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/muse.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/muse.list) |
-| ⚡ 其他海外 AI (Grok · Cursor · Perplexity · Poe · OpenRouter 等) | `60` 条 | `AI` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/otherai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/otherai.list) |
+| ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gemini.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gemini.list) |
+| 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/openai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/openai.list) |
+| 🎨 Muse AI & Meta | `12` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/muse.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/muse.list) |
+| ⚡ 其他海外 AI (Grok · Cursor · Perplexity · Poe · OpenRouter 等) | `60` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/otherai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/otherai.list) |
 
 #### 🪙 Web3 与加密货币
 
@@ -157,10 +157,10 @@
 | :---: | :--- | :---: | :---: | :---: |
 | `01` | 🛡️ 节点防断流与系统修正 | `32` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
 | `02` | 🚫 广告与行为追踪拦截 | `291,159` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
-| `03` | ✨ Gemini & Antigravity | `44` 条 | `AI` | [查看文件](rule/QuantumultX/gemini.list) |
-| `04` | 🤖 OpenAI & Claude | `46` 条 | `AI` | [查看文件](rule/QuantumultX/openai.list) |
-| `05` | 🎨 Muse AI & Meta | `12` 条 | `AI` | [查看文件](rule/QuantumultX/muse.list) |
-| `06` | ⚡ 其他海外 AI (Grok · Cursor · Perplexity · Poe · OpenRouter 等) | `60` 条 | `AI` | [查看文件](rule/QuantumultX/otherai.list) |
+| `03` | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/gemini.list) |
+| `04` | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/openai.list) |
+| `05` | 🎨 Muse AI & Meta | `12` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/muse.list) |
+| `06` | ⚡ 其他海外 AI (Grok · Cursor · Perplexity · Poe · OpenRouter 等) | `60` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
 | `07` | 🪙 欧易 OKX 交易所 | `3` 条 | `okx` | [查看文件](rule/QuantumultX/okx.list) |
 | `08` | 🪙 币安 Binance 交易所 | `12` 条 | `binance` | [查看文件](rule/QuantumultX/binance.list) |
 | `09` | 🪙 Bybit 交易所 | `4` 条 | `bybit` | [查看文件](rule/QuantumultX/bybit.list) |
