@@ -1,4 +1,13 @@
-HOST-SUFFIX,bitget.com
-HOST-SUFFIX,bitget.site
-HOST-SUFFIX,bgstatic.com
-HOST-KEYWORD,bitget
+# ==========================================================
+# tag: 🪙 Bitget 交易所
+# policy: bitget
+# priority: 23
+# upstream: local
+# ==========================================================
+
+# === Bitget（5条）===
+HOST-SUFFIX,bitget.com,Bitget
+HOST-SUFFIX,bitget.fit,Bitget
+HOST-SUFFIX,bitgetapp.com,Bitget
+HOST-SUFFIX,bitgetapps.com,Bitget
+HOST-SUFFIX,bitgetimg.com,Bitget
