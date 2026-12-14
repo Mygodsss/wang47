@@ -2,6 +2,7 @@
 # 同步源: rule/QuantumultX/bitget.list
 
 DOMAIN-SUFFIX,bitget.com
-DOMAIN-SUFFIX,bitget.site
-DOMAIN-SUFFIX,bgstatic.com
-DOMAIN-KEYWORD,bitget
+DOMAIN-SUFFIX,bitget.fit
+DOMAIN-SUFFIX,bitgetapp.com
+DOMAIN-SUFFIX,bitgetapps.com
+DOMAIN-SUFFIX,bitgetimg.com

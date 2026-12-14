@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-14 18:05:09 (UTC+8)
+# 更新时间: 2026-12-14 18:06:04 (UTC+8)
 
 HOST-SUFFIX,antigravity.google,AI-Auto
 HOST-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -1234,13 +1234,22 @@ HOST-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com,bybit
 HOST-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de,bybit
 HOST-SUFFIX,wsot2022.com,bybit
 HOST-SUFFIX,bitget.com,bitget
-HOST-SUFFIX,bitget.site,bitget
-HOST-SUFFIX,bgstatic.com,bitget
-HOST-KEYWORD,bitget,bitget
+HOST-SUFFIX,bitget.fit,bitget
+HOST-SUFFIX,bitgetapp.com,bitget
+HOST-SUFFIX,bitgetapps.com,bitget
+HOST-SUFFIX,bitgetimg.com,bitget
+HOST-SUFFIX,gate.ac,gate
+HOST-SUFFIX,gate.com,gate
 HOST-SUFFIX,gate.io,gate
+HOST-SUFFIX,gate.tv,gate
+HOST-SUFFIX,gateapi.io,gate
+HOST-SUFFIX,gatedata.org,gate
 HOST-SUFFIX,gateimg.com,gate
+HOST-SUFFIX,gateio.live,gate
 HOST-SUFFIX,gateio.services,gate
-HOST-KEYWORD,gateio,gate
+HOST-SUFFIX,gatetrace.com,gate
+HOST-SUFFIX,gatexsecurity.com,gate
+HOST-SUFFIX,panpno.com,gate
 HOST-SUFFIX,kucoin.com,crypto
 HOST-SUFFIX,kucoin.net,crypto
 HOST-SUFFIX,mexc.com,crypto
