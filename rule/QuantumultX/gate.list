@@ -1,4 +1,20 @@
-HOST-SUFFIX,gate.io
-HOST-SUFFIX,gateimg.com
-HOST-SUFFIX,gateio.services
-HOST-KEYWORD,gateio
+# ==========================================================
+# tag: 🪙 Gate.io 交易所
+# policy: gate
+# priority: 24
+# upstream: local
+# ==========================================================
+
+# === Gate.io / 芝麻开门（12条）===
+HOST-SUFFIX,gate.ac,Gate
+HOST-SUFFIX,gate.com,Gate
+HOST-SUFFIX,gate.io,Gate
+HOST-SUFFIX,gate.tv,Gate
+HOST-SUFFIX,gateapi.io,Gate
+HOST-SUFFIX,gatedata.org,Gate
+HOST-SUFFIX,gateimg.com,Gate
+HOST-SUFFIX,gateio.live,Gate
+HOST-SUFFIX,gateio.services,Gate
+HOST-SUFFIX,gatetrace.com,Gate
+HOST-SUFFIX,gatexsecurity.com,Gate
+HOST-SUFFIX,panpno.com,Gate
