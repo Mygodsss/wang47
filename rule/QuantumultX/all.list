@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-14 17:12:13 (UTC+8)
+# 更新时间: 2026-12-14 18:01:44 (UTC+8)
 
 HOST-SUFFIX,antigravity.google,AI-Auto
 HOST-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -1150,8 +1150,17 @@ HOST-KEYWORD,-ad.video.yximgs.com,reject
 HOST-KEYWORD,-ad.wtzw.com,reject
 HOST-KEYWORD,-be-pack-sign.pglstatp-toutiao.com,reject
 HOST-SUFFIX,okex.com,okx
+HOST-SUFFIX,okex.org,okx
 HOST-SUFFIX,oklink.com,okx
+HOST-SUFFIX,okx-dns.com,okx
+HOST-SUFFIX,okx-dns1.com,okx
+HOST-SUFFIX,okx-dns2.com,okx
+HOST-SUFFIX,okx.ac,okx
+HOST-SUFFIX,okx.cab,okx
 HOST-SUFFIX,okx.com,okx
+HOST-SUFFIX,okx.com.cdn.cloudflare.net,okx
+HOST-SUFFIX,xlayer.tech,okx
+HOST-KEYWORD,okx,okx
 HOST-SUFFIX,appsflayer.com,binance
 HOST-SUFFIX,binance.cloud,binance
 HOST-SUFFIX,binance.com,binance

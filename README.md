@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 17:36:47 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,252` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 18:01:44 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,261` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -78,7 +78,7 @@
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| 🪙 欧易 OKX 交易所 | `3` 条 | `okx` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/okx.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/okx.list) |
+| 🪙 欧易 OKX 交易所 | `12` 条 | `okx` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/okx.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/okx.list) |
 | 🪙 币安 Binance 交易所 | `12` 条 | `binance` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/binance.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/binance.list) |
 | 🪙 Bybit 交易所 | `4` 条 | `bybit` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/bybit.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/bybit.list) |
 | 🪙 Bitget 交易所 | `4` 条 | `bitget` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/bitget.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/bitget.list) |
@@ -156,7 +156,7 @@
 | `04` | ⚡ Other AI (Grok/Cursor/Poe) | `60` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
 | `05` | 🛡️ 节点防断流与系统修正 | `16` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
 | `06` | 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
-| `07` | 🪙 欧易 OKX 交易所 | `3` 条 | `okx` | [查看文件](rule/QuantumultX/okx.list) |
+| `07` | 🪙 欧易 OKX 交易所 | `12` 条 | `okx` | [查看文件](rule/QuantumultX/okx.list) |
 | `08` | 🪙 币安 Binance 交易所 | `12` 条 | `binance` | [查看文件](rule/QuantumultX/binance.list) |
 | `09` | 🪙 Bybit 交易所 | `4` 条 | `bybit` | [查看文件](rule/QuantumultX/bybit.list) |
 | `10` | 🪙 Bitget 交易所 | `4` 条 | `bitget` | [查看文件](rule/QuantumultX/bitget.list) |

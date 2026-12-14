@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-14 17:12:14 (UTC+8)
+# 更新时间: 2026-12-14 18:01:44 (UTC+8)
 
 DOMAIN-SUFFIX,antigravity.google,AI-Auto
 DOMAIN-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -1150,8 +1150,17 @@ DOMAIN-KEYWORD,-ad.video.yximgs.com,REJECT
 DOMAIN-KEYWORD,-ad.wtzw.com,REJECT
 DOMAIN-KEYWORD,-be-pack-sign.pglstatp-toutiao.com,REJECT
 DOMAIN-SUFFIX,okex.com,okx
+DOMAIN-SUFFIX,okex.org,okx
 DOMAIN-SUFFIX,oklink.com,okx
+DOMAIN-SUFFIX,okx-dns.com,okx
+DOMAIN-SUFFIX,okx-dns1.com,okx
+DOMAIN-SUFFIX,okx-dns2.com,okx
+DOMAIN-SUFFIX,okx.ac,okx
+DOMAIN-SUFFIX,okx.cab,okx
 DOMAIN-SUFFIX,okx.com,okx
+DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,okx
+DOMAIN-SUFFIX,xlayer.tech,okx
+DOMAIN-KEYWORD,okx,okx
 DOMAIN-SUFFIX,appsflayer.com,binance
 DOMAIN-SUFFIX,binance.cloud,binance
 DOMAIN-SUFFIX,binance.com,binance
