@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-14 18:06:04 (UTC+8)
+# 更新时间: 2026-12-14 18:17:46 (UTC+8)
 
 HOST-SUFFIX,antigravity.google,AI-Auto
 HOST-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -91,18 +91,6 @@ HOST-SUFFIX,segment.io,AI-Auto
 HOST-SUFFIX,segment.com,AI-Auto
 HOST-SUFFIX,browser-intake-datadoghq.com,AI-Auto
 HOST-SUFFIX,browser-intake-us5-datadoghq.com,AI-Auto
-HOST-SUFFIX,meta.ai,AI-Auto
-HOST-SUFFIX,meta.com,AI-Auto
-HOST-SUFFIX,muse.ai,AI-Auto
-HOST-SUFFIX,museai.studio,AI-Auto
-HOST-SUFFIX,facebook.com,AI-Auto
-HOST-SUFFIX,facebook.net,AI-Auto
-HOST-SUFFIX,fb.com,AI-Auto
-HOST-SUFFIX,fbcdn.net,AI-Auto
-HOST-SUFFIX,fbsbx.com,AI-Auto
-HOST-SUFFIX,messenger.com,AI-Auto
-HOST-SUFFIX,m.me,AI-Auto
-HOST-KEYWORD,facebook,AI-Auto
 HOST,ai.google.dev,AI-Auto
 HOST,antigravity-unleash.goog,AI-Auto
 HOST,antigravity.google,AI-Auto
@@ -129,6 +117,7 @@ HOST-SUFFIX,generativelanguage.googleapis.com,AI-Auto
 HOST-SUFFIX,grok.com,AI-Auto
 HOST-SUFFIX,groq.com,AI-Auto
 HOST-SUFFIX,jasper.ai,AI-Auto
+HOST-SUFFIX,meta.ai,AI-Auto
 HOST-SUFFIX,openart.ai,AI-Auto
 HOST-SUFFIX,opencode.ai,AI-Auto
 HOST-SUFFIX,perplexity.ai,AI-Auto
@@ -153,6 +142,22 @@ HOST,analytics.strava.com,direct
 HOST,msg.umeng.com,direct
 HOST,msg.umengcloud.com,direct
 HOST-SUFFIX,stats.qiumibao.com,direct
+HOST-SUFFIX,meta.com,AI-Auto
+HOST-SUFFIX,muse.ai,AI-Auto
+HOST-SUFFIX,metaaivm.com,AI-Auto
+HOST-SUFFIX,metaaiusercontent.com,AI-Auto
+HOST-SUFFIX,atmeta.com,AI-Auto
+HOST-SUFFIX,vibes.ai,AI-Auto
+HOST-SUFFIX,llama.com,AI-Auto
+HOST-SUFFIX,llamameta.net,AI-Auto
+HOST-SUFFIX,facebook.com,AI-Auto
+HOST-SUFFIX,facebook.net,AI-Auto
+HOST-SUFFIX,fb.com,AI-Auto
+HOST-SUFFIX,fb.me,AI-Auto
+HOST-SUFFIX,fbcdn.net,AI-Auto
+HOST-SUFFIX,fbsbx.com,AI-Auto
+HOST-SUFFIX,messenger.com,AI-Auto
+HOST-SUFFIX,m.me,AI-Auto
 IP-CIDR,111.20.26.186/32,reject
 IP-CIDR,112.84.130.73/32,reject
 IP-CIDR,116.142.251.100/32,reject

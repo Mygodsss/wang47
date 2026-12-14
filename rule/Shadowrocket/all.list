@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-14 18:06:04 (UTC+8)
+# 更新时间: 2026-12-14 18:17:46 (UTC+8)
 
 DOMAIN-SUFFIX,antigravity.google,AI-Auto
 DOMAIN-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -91,18 +91,6 @@ DOMAIN-SUFFIX,segment.io,AI-Auto
 DOMAIN-SUFFIX,segment.com,AI-Auto
 DOMAIN-SUFFIX,browser-intake-datadoghq.com,AI-Auto
 DOMAIN-SUFFIX,browser-intake-us5-datadoghq.com,AI-Auto
-DOMAIN-SUFFIX,meta.ai,AI-Auto
-DOMAIN-SUFFIX,meta.com,AI-Auto
-DOMAIN-SUFFIX,muse.ai,AI-Auto
-DOMAIN-SUFFIX,museai.studio,AI-Auto
-DOMAIN-SUFFIX,facebook.com,AI-Auto
-DOMAIN-SUFFIX,facebook.net,AI-Auto
-DOMAIN-SUFFIX,fb.com,AI-Auto
-DOMAIN-SUFFIX,fbcdn.net,AI-Auto
-DOMAIN-SUFFIX,fbsbx.com,AI-Auto
-DOMAIN-SUFFIX,messenger.com,AI-Auto
-DOMAIN-SUFFIX,m.me,AI-Auto
-DOMAIN-KEYWORD,facebook,AI-Auto
 DOMAIN,ai.google.dev,AI-Auto
 DOMAIN,antigravity-unleash.goog,AI-Auto
 DOMAIN,antigravity.google,AI-Auto
@@ -129,6 +117,7 @@ DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI-Auto
 DOMAIN-SUFFIX,grok.com,AI-Auto
 DOMAIN-SUFFIX,groq.com,AI-Auto
 DOMAIN-SUFFIX,jasper.ai,AI-Auto
+DOMAIN-SUFFIX,meta.ai,AI-Auto
 DOMAIN-SUFFIX,openart.ai,AI-Auto
 DOMAIN-SUFFIX,opencode.ai,AI-Auto
 DOMAIN-SUFFIX,perplexity.ai,AI-Auto
@@ -153,6 +142,22 @@ DOMAIN,analytics.strava.com,DIRECT
 DOMAIN,msg.umeng.com,DIRECT
 DOMAIN,msg.umengcloud.com,DIRECT
 DOMAIN-SUFFIX,stats.qiumibao.com,DIRECT
+DOMAIN-SUFFIX,meta.com,AI-Auto
+DOMAIN-SUFFIX,muse.ai,AI-Auto
+DOMAIN-SUFFIX,metaaivm.com,AI-Auto
+DOMAIN-SUFFIX,metaaiusercontent.com,AI-Auto
+DOMAIN-SUFFIX,atmeta.com,AI-Auto
+DOMAIN-SUFFIX,vibes.ai,AI-Auto
+DOMAIN-SUFFIX,llama.com,AI-Auto
+DOMAIN-SUFFIX,llamameta.net,AI-Auto
+DOMAIN-SUFFIX,facebook.com,AI-Auto
+DOMAIN-SUFFIX,facebook.net,AI-Auto
+DOMAIN-SUFFIX,fb.com,AI-Auto
+DOMAIN-SUFFIX,fb.me,AI-Auto
+DOMAIN-SUFFIX,fbcdn.net,AI-Auto
+DOMAIN-SUFFIX,fbsbx.com,AI-Auto
+DOMAIN-SUFFIX,messenger.com,AI-Auto
+DOMAIN-SUFFIX,m.me,AI-Auto
 IP-CIDR,111.20.26.186/32,REJECT
 IP-CIDR,112.84.130.73/32,REJECT
 IP-CIDR,116.142.251.100/32,REJECT
