@@ -1,9 +1,20 @@
-# NAME: OKX
-# AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2024-01-08 16:03:00
-# HOST-SUFFIX: 3
-# TOTAL: 3
+# ==========================================================
+# tag: 🪙 欧易 OKX 交易所
+# policy: okx
+# priority: 20
+# upstream: local
+# ==========================================================
+
+# === OKX / 欧易（含 OKLink / X Layer，12条）===
 HOST-SUFFIX,okex.com,OKX
+HOST-SUFFIX,okex.org,OKX
 HOST-SUFFIX,oklink.com,OKX
+HOST-SUFFIX,okx-dns.com,OKX
+HOST-SUFFIX,okx-dns1.com,OKX
+HOST-SUFFIX,okx-dns2.com,OKX
+HOST-SUFFIX,okx.ac,OKX
+HOST-SUFFIX,okx.cab,OKX
 HOST-SUFFIX,okx.com,OKX
+HOST-SUFFIX,okx.com.cdn.cloudflare.net,OKX
+HOST-SUFFIX,xlayer.tech,OKX
+HOST-KEYWORD,okx,OKX
