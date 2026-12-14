@@ -84,7 +84,7 @@ jobs:
           if [ -n "$RULE_OR_SCRIPT_DIFF" ] || [ -n "$CONF_OR_DOC_DIFF" ]; then
             git add -A
             echo "💡 检测到分流资产或配置实质变动，执行版本交付..."
-            git commit -m "chore(auto): sync upstream rules and update Quantumult X profile [skip ci]"
+            git commit -m "自动同步：更新上游分流规则与双端配置 [skip ci]"
 
             SUCCESS=false
             for i in 1 2 3; do
@@ -102,7 +102,7 @@ jobs:
                 python3 Scripts/sync_all.py --local-only --report-json "$SYNC_REPORT_PATH"
                 if [ -n "$(git status --porcelain)" ]; then
                   git add -A
-                  git commit -m "chore(auto): sync upstream rules and update Quantumult X profile [skip ci]"
+                  git commit -m "自动同步：更新上游分流规则与双端配置 [skip ci]"
                 else
                   SUCCESS=true
                   break
