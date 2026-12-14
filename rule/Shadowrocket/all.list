@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-14 15:13:27 (UTC+8)
+# 更新时间: 2026-12-14 16:35:50 (UTC+8)
 
 DOMAIN-SUFFIX,umiwi.com,DIRECT
 DOMAIN,app.adjust.com,DIRECT
@@ -291286,6 +291286,40 @@ DOMAIN-SUFFIX,fbsbx.com,AI
 DOMAIN-SUFFIX,messenger.com,AI
 DOMAIN-SUFFIX,m.me,AI
 DOMAIN-KEYWORD,facebook,AI
+DOMAIN,ai.google.dev,AI
+DOMAIN,antigravity-unleash.goog,AI
+DOMAIN,antigravity.google,AI
+DOMAIN,api.github.com,AI
+DOMAIN,api.jetbrains.ai,AI
+DOMAIN,bridge.claudeusercontent.com,AI
+DOMAIN,claude.site,AI
+DOMAIN,cloud.zed.dev,AI
+DOMAIN,file.oaiusercontent.com,AI
+DOMAIN,gateway.ai.cloudflare.com,AI
+DOMAIN,jules.google.com,AI
+DOMAIN,openrouter.ai,AI
+DOMAIN,server.codeium.com,AI
+DOMAIN,server.self-serve.windsurf.com,AI
+DOMAIN-SUFFIX,ai.com,AI
+DOMAIN-SUFFIX,chatgpt.site,AI
+DOMAIN-SUFFIX,clipdrop.co,AI
+DOMAIN-SUFFIX,cloudcode-pa.googleapis.com,AI
+DOMAIN-SUFFIX,cursor.sh,AI
+DOMAIN-SUFFIX,dify.ai,AI
+DOMAIN-SUFFIX,g.ai,AI
+DOMAIN-SUFFIX,geller-pa.googleapis.com,AI
+DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI
+DOMAIN-SUFFIX,grok.com,AI
+DOMAIN-SUFFIX,groq.com,AI
+DOMAIN-SUFFIX,jasper.ai,AI
+DOMAIN-SUFFIX,openart.ai,AI
+DOMAIN-SUFFIX,opencode.ai,AI
+DOMAIN-SUFFIX,perplexity.ai,AI
+DOMAIN-SUFFIX,poe.com,AI
+DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,AI
+DOMAIN-SUFFIX,x.ai,AI
+DOMAIN-KEYWORD,alkalimakersuite-pa.clients6.google.com,AI
+DOMAIN-KEYWORD,openai,AI
 DOMAIN-SUFFIX,okex.com,okx
 DOMAIN-SUFFIX,oklink.com,okx
 DOMAIN-SUFFIX,okx.com,okx
@@ -292855,7 +292889,6 @@ DOMAIN-SUFFIX,ttwebview.com,TikTok
 DOMAIN-KEYWORD,musical.ly,TikTok
 DOMAIN-KEYWORD,tiktok,TikTok
 USER-AGENT,TikTok*,TikTok
-DOMAIN,ai.google.dev,海外视频
 DOMAIN,aistudio.google.com,海外视频
 DOMAIN,akmcdnoversea-tw.inter.ptqy.gitv.tv,海外视频
 DOMAIN,api.githubcopilot.com,海外视频
@@ -293040,7 +293073,6 @@ DOMAIN-SUFFIX,cstatic.net,海外视频
 DOMAIN-SUFFIX,curbed.com,海外视频
 DOMAIN-SUFFIX,curiositystream.com,海外视频
 DOMAIN-SUFFIX,cursor.com,海外视频
-DOMAIN-SUFFIX,cursor.sh,海外视频
 DOMAIN-SUFFIX,cwseed.com,海外视频
 DOMAIN-SUFFIX,cwtv.com,海外视频
 DOMAIN-SUFFIX,d9.flashtalking.com,海外视频
@@ -293678,7 +293710,6 @@ DOMAIN-SUFFIX,pashtovoa.com,海外视频
 DOMAIN-SUFFIX,payhulu.com,海外视频
 DOMAIN-SUFFIX,pbs.org,海外视频
 DOMAIN-SUFFIX,peacocktv.com,海外视频
-DOMAIN-SUFFIX,perplexity.ai,海外视频
 DOMAIN-SUFFIX,persagg.com,海外视频
 DOMAIN-SUFFIX,phncdn.com,海外视频
 DOMAIN-SUFFIX,phprcdn.com,海外视频
@@ -293912,7 +293943,6 @@ DOMAIN-SUFFIX,wofl.tv,海外视频
 DOMAIN-SUFFIX,woflthenewsstation.com,海外视频
 DOMAIN-SUFFIX,wogx.com,海外视频
 DOMAIN-SUFFIX,wwwhuluplus.com,海外视频
-DOMAIN-SUFFIX,x.ai,海外视频
 DOMAIN-SUFFIX,yb.uncn.jp,海外视频
 DOMAIN-SUFFIX,z5.app,海外视频
 DOMAIN-SUFFIX,z5.com,海外视频
@@ -294908,7 +294938,6 @@ IP-ASN,59930,telegram
 IP-ASN,62014,telegram
 IP-ASN,62041,telegram
 DOMAIN-SUFFIX,cms-twdigitalassets.com,全球代理
-DOMAIN-SUFFIX,grok.com,全球代理
 DOMAIN-SUFFIX,periscope.tv,全球代理
 DOMAIN-SUFFIX,pscp.tv,全球代理
 DOMAIN-SUFFIX,t.co,全球代理

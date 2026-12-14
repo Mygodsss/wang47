@@ -1,6 +1,7 @@
-# Google Maps 专用规则
 # tag: 🗺️ 谷歌地图与瓦片切片
 # policy: google
+
+# Google Maps 专用规则
 
 HOST-SUFFIX,maps.google.com,GoogleMaps
 HOST-SUFFIX,maps.googleapis.com,GoogleMaps

@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-14 15:13:26 (UTC+8)
+# 更新时间: 2026-12-14 16:35:48 (UTC+8)
 
 HOST-SUFFIX,umiwi.com,direct
 HOST,app.adjust.com,direct
@@ -291286,6 +291286,40 @@ HOST-SUFFIX,fbsbx.com,AI
 HOST-SUFFIX,messenger.com,AI
 HOST-SUFFIX,m.me,AI
 HOST-KEYWORD,facebook,AI
+HOST,ai.google.dev,AI
+HOST,antigravity-unleash.goog,AI
+HOST,antigravity.google,AI
+HOST,api.github.com,AI
+HOST,api.jetbrains.ai,AI
+HOST,bridge.claudeusercontent.com,AI
+HOST,claude.site,AI
+HOST,cloud.zed.dev,AI
+HOST,file.oaiusercontent.com,AI
+HOST,gateway.ai.cloudflare.com,AI
+HOST,jules.google.com,AI
+HOST,openrouter.ai,AI
+HOST,server.codeium.com,AI
+HOST,server.self-serve.windsurf.com,AI
+HOST-SUFFIX,ai.com,AI
+HOST-SUFFIX,chatgpt.site,AI
+HOST-SUFFIX,clipdrop.co,AI
+HOST-SUFFIX,cloudcode-pa.googleapis.com,AI
+HOST-SUFFIX,cursor.sh,AI
+HOST-SUFFIX,dify.ai,AI
+HOST-SUFFIX,g.ai,AI
+HOST-SUFFIX,geller-pa.googleapis.com,AI
+HOST-SUFFIX,generativelanguage.googleapis.com,AI
+HOST-SUFFIX,grok.com,AI
+HOST-SUFFIX,groq.com,AI
+HOST-SUFFIX,jasper.ai,AI
+HOST-SUFFIX,openart.ai,AI
+HOST-SUFFIX,opencode.ai,AI
+HOST-SUFFIX,perplexity.ai,AI
+HOST-SUFFIX,poe.com,AI
+HOST-SUFFIX,proactivebackend-pa.googleapis.com,AI
+HOST-SUFFIX,x.ai,AI
+HOST-KEYWORD,alkalimakersuite-pa.clients6.google.com,AI
+HOST-KEYWORD,openai,AI
 HOST-SUFFIX,okex.com,okx
 HOST-SUFFIX,oklink.com,okx
 HOST-SUFFIX,okx.com,okx
@@ -292859,7 +292893,6 @@ HOST-SUFFIX,ttwebview.com,TikTok
 HOST-KEYWORD,musical.ly,TikTok
 HOST-KEYWORD,tiktok,TikTok
 USER-AGENT,TikTok*,TikTok
-HOST,ai.google.dev,海外视频
 HOST,aistudio.google.com,海外视频
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,海外视频
 HOST,api.githubcopilot.com,海外视频
@@ -293044,7 +293077,6 @@ HOST-SUFFIX,cstatic.net,海外视频
 HOST-SUFFIX,curbed.com,海外视频
 HOST-SUFFIX,curiositystream.com,海外视频
 HOST-SUFFIX,cursor.com,海外视频
-HOST-SUFFIX,cursor.sh,海外视频
 HOST-SUFFIX,cwseed.com,海外视频
 HOST-SUFFIX,cwtv.com,海外视频
 HOST-SUFFIX,d9.flashtalking.com,海外视频
@@ -293682,7 +293714,6 @@ HOST-SUFFIX,pashtovoa.com,海外视频
 HOST-SUFFIX,payhulu.com,海外视频
 HOST-SUFFIX,pbs.org,海外视频
 HOST-SUFFIX,peacocktv.com,海外视频
-HOST-SUFFIX,perplexity.ai,海外视频
 HOST-SUFFIX,persagg.com,海外视频
 HOST-SUFFIX,phncdn.com,海外视频
 HOST-SUFFIX,phprcdn.com,海外视频
@@ -293916,7 +293947,6 @@ HOST-SUFFIX,wofl.tv,海外视频
 HOST-SUFFIX,woflthenewsstation.com,海外视频
 HOST-SUFFIX,wogx.com,海外视频
 HOST-SUFFIX,wwwhuluplus.com,海外视频
-HOST-SUFFIX,x.ai,海外视频
 HOST-SUFFIX,yb.uncn.jp,海外视频
 HOST-SUFFIX,z5.app,海外视频
 HOST-SUFFIX,z5.com,海外视频
@@ -294918,7 +294948,6 @@ IP-ASN,59930,telegram
 IP-ASN,62014,telegram
 IP-ASN,62041,telegram
 HOST-SUFFIX,cms-twdigitalassets.com,全球代理
-HOST-SUFFIX,grok.com,全球代理
 HOST-SUFFIX,periscope.tv,全球代理
 HOST-SUFFIX,pscp.tv,全球代理
 HOST-SUFFIX,t.co,全球代理

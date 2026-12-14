@@ -150,10 +150,13 @@ def safe_update_rule_file(path, new_content, min_ratio=0.5):
 
 
 def extract_header_meta(file_path):
+    """解析规则文件顶部元数据注释：tag / policy / priority / upstream / category"""
     meta = {}
+    if not file_path or not os.path.exists(file_path):
+        return meta
     try:
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
-            for _ in range(12):
+            for _ in range(15):
                 line = f.readline()
                 if not line:
                     break
@@ -165,9 +168,84 @@ def extract_header_meta(file_path):
                     m_pol = re.search(r"(?:policy|策略)\s*[:=]\s*(.+)", line, re.IGNORECASE)
                     if m_pol and "policy" not in meta:
                         meta["policy"] = m_pol.group(1).strip()
+                    m_prio = re.search(r"(?:priority|顺位|优先级)\s*[:=]\s*(\d+)", line, re.IGNORECASE)
+                    if m_prio and "priority" not in meta:
+                        meta["priority"] = int(m_prio.group(1))
+                    m_up = re.search(r"(?:upstream|上游|source)\s*[:=]\s*(\S+)", line, re.IGNORECASE)
+                    if m_up and "upstream" not in meta:
+                        meta["upstream"] = m_up.group(1).strip()
+                    m_cat = re.search(r"(?:category|分类)\s*[:=]\s*(.+)", line, re.IGNORECASE)
+                    if m_cat and "category" not in meta:
+                        meta["category"] = m_cat.group(1).strip()
     except Exception:
         pass
     return meta
+
+
+HEADER_META_KEY_RE = re.compile(
+    r"^[#;]\s*(?:tag|标签|policy|策略|priority|顺位|优先级|upstream|上游|source|category|分类)\s*[:=]",
+    re.IGNORECASE
+)
+
+
+def preserve_header_meta(file_path, new_content):
+    """上游拉取覆盖时，自动保留原文件顶部的元数据注释"""
+    if not file_path or not os.path.exists(file_path) or not new_content:
+        return new_content
+    saved_headers = []
+    try:
+        with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
+            for _ in range(15):
+                line = f.readline()
+                if not line:
+                    break
+                s = line.strip()
+                if HEADER_META_KEY_RE.match(s):
+                    saved_headers.append(s)
+    except Exception:
+        return new_content
+
+    if not saved_headers:
+        return new_content
+
+    body_lines = new_content.splitlines()
+    filtered_body = []
+    for idx, line in enumerate(body_lines):
+        if idx < 15 and HEADER_META_KEY_RE.match(line.strip()):
+            continue
+        filtered_body.append(line)
+    while filtered_body and not filtered_body[0].strip():
+        filtered_body.pop(0)
+    return "\n".join(saved_headers + [""] + filtered_body) + "\n"
+
+
+def normalize_dynamic_upstream_content(raw_text, stem):
+    """若动态上游规则使用 Surge/Clash 的 DOMAIN* 语法，自动转译为 QX 标准格式"""
+    if not raw_text:
+        return raw_text
+    lines = raw_text.splitlines()
+    has_non_qx = any(
+        l.strip().upper().startswith(("DOMAIN,", "DOMAIN-SUFFIX,", "DOMAIN-KEYWORD,", "IP-CIDR6,"))
+        for l in lines
+    )
+    if not has_non_qx:
+        return raw_text
+    out = []
+    for line in lines:
+        s = line.strip()
+        if not s or s.startswith(("#", ";", "//")):
+            out.append(line)
+            continue
+        parsed = normalize_rule_line(s)
+        if not parsed:
+            continue
+        rtype, target, has_no_resolve, explicit_pol = parsed
+        pol = explicit_pol or stem
+        if rtype in ("IP-CIDR", "IP6-CIDR") and has_no_resolve:
+            out.append(f"{rtype},{target},{pol},no-resolve")
+        else:
+            out.append(f"{rtype},{target},{pol}")
+    return "\n".join(out) + "\n"
 
 
 RULES_MAP = {
@@ -297,11 +375,21 @@ REWRITE_META = {
 }
 
 
-def get_rule_meta(rule_stem):
+def get_rule_meta(rule_stem, file_path=None):
     key = rule_stem.lower()
-    if key in RULE_META:
-        return RULE_META[key]
-    return (f"🌐 {rule_stem}", POLICY_MAPPING.get(key, "全球代理"), 999)
+    if file_path is None:
+        candidate = os.path.join("rule", "QuantumultX", f"{rule_stem}.list")
+        if os.path.exists(candidate):
+            file_path = candidate
+    hmeta = extract_header_meta(file_path) if file_path else {}
+    base_tag, base_pol, base_prio = RULE_META.get(
+        key, (f"🌐 {rule_stem}", POLICY_MAPPING.get(key, "全球代理"), 999)
+    )
+    return (
+        hmeta.get("tag", base_tag),
+        hmeta.get("policy", base_pol),
+        hmeta.get("priority", base_prio),
+    )
 
 
 def parse_defined_qx_policies(conf_path="Profiles/QuantumultX.conf"):
@@ -535,6 +623,17 @@ def _fetch_single_target(name):
     return fname, qx_content
 
 
+def _fetch_dynamic_upstream(stem, url, fp):
+    raw = fetch_data(url)
+    if not raw or count_valid_rules(raw) == 0:
+        return stem, fp, None
+    normalized = normalize_dynamic_upstream_content(raw, stem)
+    if stem.lower() == "google":
+        normalized = enhance_google_rules(normalized)
+    merged = preserve_header_meta(fp, normalized)
+    return stem, fp, merged
+
+
 def compile_rules(skip_network=False):
     report = {
         "fetch_failures": [],
@@ -543,33 +642,77 @@ def compile_rules(skip_network=False):
         "all_list_changed": False,
         "total_rules": 0,
     }
-    if not skip_network:
-        print("🚀 正在并发抓取并编译 Quantumult X 分流规则 (防降级保护已开启)...")
-        acl4ssr_raw = fetch_data("https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Cryptocurrency.list")
-        if acl4ssr_raw:
-            qx_lines = ["# ACL4SSR Crypto 规则库", "# tag: ⛓️ Web3 钱包与基础设施", "# policy: crypto", ""]
-            for raw_line in acl4ssr_raw.splitlines():
-                parsed = normalize_rule_line(raw_line)
-                if parsed:
-                    rtype, target, _, _ = parsed
-                    qx_lines.append(f"{rtype},{target},Crypto")
-            st = safe_update_rule_file("rule/QuantumultX/crypto.list", "\n".join(qx_lines))
-            if st == "updated":
-                report["updated_rules"].append("crypto")
-            elif st == "blocked":
-                report["downgrade_blocked"].append("crypto")
-        else:
-            print("⚠️ [抓取失败] crypto (ACL4SSR)")
-            report["fetch_failures"].append("crypto")
+    qx_rule_dir = "rule/QuantumultX"
+    dynamic_upstreams = {}
+    locked_locals = set()
+    if os.path.exists(qx_rule_dir):
+        for fn in sorted(os.listdir(qx_rule_dir)):
+            if not fn.endswith(".list") or fn.lower() == "all.list":
+                continue
+            stem = fn[:-5]
+            if stem.lower() in DEPRECATED_RULES:
+                continue
+            fp = os.path.join(qx_rule_dir, fn)
+            up = extract_header_meta(fp).get("upstream", "").strip()
+            if up.lower() in ("local", "none", "locked"):
+                locked_locals.add(stem.lower())
+            elif up.startswith(("http://", "https://")):
+                dynamic_upstreams[stem] = (up, fp)
 
-        targets = [n for n in UPSTREAM_SYNC_TARGETS if n.lower() not in ("crypto", "googlemaps")]
+    if not skip_network:
+        print("🚀 正在并发抓取并编译 Quantumult X 分流规则 (全动态驱动 + 防降级保护已开启)...")
+        if "crypto" not in locked_locals and "crypto" not in {k.lower() for k in dynamic_upstreams}:
+            acl4ssr_raw = fetch_data("https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Cryptocurrency.list")
+            if acl4ssr_raw:
+                qx_lines = ["# ACL4SSR Crypto 规则库", "# tag: ⛓️ Web3 钱包与基础设施", "# policy: crypto", ""]
+                for raw_line in acl4ssr_raw.splitlines():
+                    parsed = normalize_rule_line(raw_line)
+                    if parsed:
+                        rtype, target, _, _ = parsed
+                        qx_lines.append(f"{rtype},{target},Crypto")
+                fp_crypto = "rule/QuantumultX/crypto.list"
+                st = safe_update_rule_file(fp_crypto, preserve_header_meta(fp_crypto, "\n".join(qx_lines)))
+                if st == "updated":
+                    report["updated_rules"].append("crypto")
+                elif st == "blocked":
+                    report["downgrade_blocked"].append("crypto")
+            else:
+                print("⚠️ [抓取失败] crypto (ACL4SSR)")
+                report["fetch_failures"].append("crypto")
+
+        dyn_lower = {k.lower() for k in dynamic_upstreams}
+        legacy_targets = [
+            n for n in UPSTREAM_SYNC_TARGETS
+            if n.lower() not in ("crypto", "googlemaps")
+            and n.lower() not in dyn_lower
+            and n.lower() not in locked_locals
+        ]
         with ThreadPoolExecutor(max_workers=8) as pool:
-            futures = {pool.submit(_fetch_single_target, name): name for name in targets}
-            for fut in as_completed(futures):
-                orig_name = futures[fut]
+            dyn_futures = {
+                pool.submit(_fetch_dynamic_upstream, stem, url, fp): stem
+                for stem, (url, fp) in dynamic_upstreams.items()
+            }
+            leg_futures = {pool.submit(_fetch_single_target, name): name for name in legacy_targets}
+
+            for fut in as_completed(dyn_futures):
+                stem = dyn_futures[fut]
+                _, fp, merged = fut.result()
+                if merged and count_valid_rules(merged) > 0:
+                    st = safe_update_rule_file(fp, merged)
+                    if st == "updated":
+                        report["updated_rules"].append(stem)
+                    elif st == "blocked":
+                        report["downgrade_blocked"].append(stem)
+                else:
+                    print(f"⚠️ [动态抓取失败] {stem}")
+                    report["fetch_failures"].append(stem)
+
+            for fut in as_completed(leg_futures):
+                orig_name = leg_futures[fut]
                 fname, qx_content = fut.result()
                 if qx_content and count_valid_rules(qx_content) > 0:
-                    st = safe_update_rule_file(f"rule/QuantumultX/{fname}.list", qx_content)
+                    fp_leg = f"rule/QuantumultX/{fname}.list"
+                    st = safe_update_rule_file(fp_leg, preserve_header_meta(fp_leg, qx_content))
                     if st == "updated":
                         report["updated_rules"].append(fname)
                     elif st == "blocked":
@@ -586,23 +729,28 @@ def compile_rules(skip_network=False):
             if safe_update_rule_file(g_path, enhanced) == "updated":
                 report["updated_rules"].append("google")
 
-    maps_rules = [
-        "HOST-SUFFIX,maps.google.com,GoogleMaps",
-        "HOST-SUFFIX,maps.googleapis.com,GoogleMaps",
-        "HOST-SUFFIX,lh3.googleusercontent.com,GoogleMaps",
-        "HOST-SUFFIX,lh4.googleusercontent.com,GoogleMaps",
-        "HOST-SUFFIX,lh5.googleusercontent.com,GoogleMaps",
-        "HOST-SUFFIX,lh6.googleusercontent.com,GoogleMaps",
-        "HOST-SUFFIX,ggpht.com,GoogleMaps",
-        "HOST-SUFFIX,photos.l.google.com,GoogleMaps",
-        "HOST-KEYWORD,mapcontent,GoogleMaps",
-        "HOST-KEYWORD,maps.gstatic.com,GoogleMaps"
-    ]
-    if safe_update_rule_file(
-        "rule/QuantumultX/googlemaps.list",
-        "\n".join(["# Google Maps 专用规则", "# tag: 🗺️ 谷歌地图与瓦片切片", "# policy: google", ""] + maps_rules)
-    ) == "updated":
-        report["updated_rules"].append("googlemaps")
+    if "googlemaps" not in {k.lower() for k in dynamic_upstreams} and "googlemaps" not in locked_locals:
+        maps_rules = [
+            "HOST-SUFFIX,maps.google.com,GoogleMaps",
+            "HOST-SUFFIX,maps.googleapis.com,GoogleMaps",
+            "HOST-SUFFIX,lh3.googleusercontent.com,GoogleMaps",
+            "HOST-SUFFIX,lh4.googleusercontent.com,GoogleMaps",
+            "HOST-SUFFIX,lh5.googleusercontent.com,GoogleMaps",
+            "HOST-SUFFIX,lh6.googleusercontent.com,GoogleMaps",
+            "HOST-SUFFIX,ggpht.com,GoogleMaps",
+            "HOST-SUFFIX,photos.l.google.com,GoogleMaps",
+            "HOST-KEYWORD,mapcontent,GoogleMaps",
+            "HOST-KEYWORD,maps.gstatic.com,GoogleMaps"
+        ]
+        fp_maps = "rule/QuantumultX/googlemaps.list"
+        if safe_update_rule_file(
+            fp_maps,
+            preserve_header_meta(
+                fp_maps,
+                "\n".join(["# Google Maps 专用规则", "# tag: 🗺️ 谷歌地图与瓦片切片", "# policy: google", ""] + maps_rules)
+            )
+        ) == "updated":
+            report["updated_rules"].append("googlemaps")
 
     total_all, all_changed = build_all_list()
     report["total_rules"] = total_all
@@ -1143,9 +1291,10 @@ def validate_deliverables(conf_path="QuantumultX.conf", all_list_path="rule/Quan
             stem = fn[:-5]
             if stem.lower() in DEPRECATED_RULES:
                 continue
-            if stem.lower() not in RULE_META:
-                errors.append(f"{qx_rule_dir}/{fn} 未在 RULE_META 注册优先级顺位")
             fp = os.path.join(qx_rule_dir, fn)
+            hmeta = extract_header_meta(fp)
+            if stem.lower() not in RULE_META and "priority" not in hmeta:
+                errors.append(f"{qx_rule_dir}/{fn} 未在文件头声明 # priority: 且未在 RULE_META 注册顺位")
             with open(fp, "r", encoding="utf-8", errors="ignore") as rf:
                 for idx, raw_line in enumerate(rf, 1):
                     s = raw_line.strip()
@@ -1272,7 +1421,16 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
                 file_map_ci[stem.lower()] = stem
 
         cat_sections = []
-        for cat_title, items in RULES_MAP.items():
+        placed_stems = set()
+        dynamic_cats = {k: list(v) for k, v in RULES_MAP.items()}
+        for low_stem, real_stem in sorted(file_map_ci.items(), key=lambda kv: get_rule_meta(kv[1])[2]):
+            already = any(low_stem == it.lower() for items in dynamic_cats.values() for it in items)
+            if not already:
+                fp = os.path.join(qx_rule_dir, f"{real_stem}.list")
+                cat_name = extract_header_meta(fp).get("category", "🌐 扩展动态分流")
+                dynamic_cats.setdefault(cat_name, []).append(real_stem)
+
+        for cat_title, items in dynamic_cats.items():
             cat_rows = [
                 f"#### {cat_title}",
                 "",
@@ -1282,12 +1440,13 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
             has_item = False
             for item_name in items:
                 real_stem = file_map_ci.get(item_name.lower())
-                if not real_stem:
+                if not real_stem or real_stem.lower() in placed_stems:
                     continue
+                placed_stems.add(real_stem.lower())
                 fp = os.path.join(qx_rule_dir, f"{real_stem}.list")
                 cnt = count_valid_rules(open(fp, "r", encoding="utf-8", errors="ignore").read())
                 header_meta = extract_header_meta(fp)
-                meta_tag, meta_pol, _ = get_rule_meta(real_stem)
+                meta_tag, meta_pol, _ = get_rule_meta(real_stem, fp)
                 tag = header_meta.get("tag", meta_tag)
                 pol = header_meta.get("policy", meta_pol)
                 qx_url = f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/QuantumultX/{real_stem}.list"
