@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-14 18:04:11 (UTC+8)
+# 更新时间: 2026-12-14 18:05:09 (UTC+8)
 
 HOST-SUFFIX,antigravity.google,AI-Auto
 HOST-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -1211,10 +1211,28 @@ HOST-SUFFIX,saasexch.com,binance
 HOST-SUFFIX,saasexch.info,binance
 HOST-SUFFIX,saasexch.io,binance
 HOST-KEYWORD,binance,binance
-HOST-SUFFIX,bybit.com,bybit
+HOST,bybit-exchange.github.io,bybit
+HOST,bybit.ada.support,bybit
+HOST-SUFFIX,byabcde.com,bybit
+HOST-SUFFIX,byapis.com,bybit
+HOST-SUFFIX,byapps.net,bybit
+HOST-SUFFIX,bybdc6.com,bybit
 HOST-SUFFIX,bybit-global.com,bybit
+HOST-SUFFIX,bybit.biz,bybit
+HOST-SUFFIX,bybit.cloud,bybit
+HOST-SUFFIX,bybit.com,bybit
+HOST-SUFFIX,bybit.eu,bybit
+HOST-SUFFIX,bybit.kz,bybit
+HOST-SUFFIX,bybit.org,bybit
+HOST-SUFFIX,bybitglobal.com,bybit
+HOST-SUFFIX,bycbe.com,bybit
+HOST-SUFFIX,bycsi.com,bybit
+HOST-SUFFIX,byd3c3.com,bybit
+HOST-SUFFIX,bymj.io,bybit
 HOST-SUFFIX,bytick.com,bybit
-HOST-KEYWORD,bybit,bybit
+HOST-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com,bybit
+HOST-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de,bybit
+HOST-SUFFIX,wsot2022.com,bybit
 HOST-SUFFIX,bitget.com,bitget
 HOST-SUFFIX,bitget.site,bitget
 HOST-SUFFIX,bgstatic.com,bitget

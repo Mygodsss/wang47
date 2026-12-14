@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-14 18:04:11 (UTC+8)
+# 更新时间: 2026-12-14 18:05:09 (UTC+8)
 
 DOMAIN-SUFFIX,antigravity.google,AI-Auto
 DOMAIN-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -1211,10 +1211,28 @@ DOMAIN-SUFFIX,saasexch.com,binance
 DOMAIN-SUFFIX,saasexch.info,binance
 DOMAIN-SUFFIX,saasexch.io,binance
 DOMAIN-KEYWORD,binance,binance
-DOMAIN-SUFFIX,bybit.com,bybit
+DOMAIN,bybit-exchange.github.io,bybit
+DOMAIN,bybit.ada.support,bybit
+DOMAIN-SUFFIX,byabcde.com,bybit
+DOMAIN-SUFFIX,byapis.com,bybit
+DOMAIN-SUFFIX,byapps.net,bybit
+DOMAIN-SUFFIX,bybdc6.com,bybit
 DOMAIN-SUFFIX,bybit-global.com,bybit
+DOMAIN-SUFFIX,bybit.biz,bybit
+DOMAIN-SUFFIX,bybit.cloud,bybit
+DOMAIN-SUFFIX,bybit.com,bybit
+DOMAIN-SUFFIX,bybit.eu,bybit
+DOMAIN-SUFFIX,bybit.kz,bybit
+DOMAIN-SUFFIX,bybit.org,bybit
+DOMAIN-SUFFIX,bybitglobal.com,bybit
+DOMAIN-SUFFIX,bycbe.com,bybit
+DOMAIN-SUFFIX,bycsi.com,bybit
+DOMAIN-SUFFIX,byd3c3.com,bybit
+DOMAIN-SUFFIX,bymj.io,bybit
 DOMAIN-SUFFIX,bytick.com,bybit
-DOMAIN-KEYWORD,bybit,bybit
+DOMAIN-SUFFIX,ffbbbdc6d3c353211fe2ba39c9f744cd.com,bybit
+DOMAIN-SUFFIX,ffe390afd658c19dcbf707e0597b846d.de,bybit
+DOMAIN-SUFFIX,wsot2022.com,bybit
 DOMAIN-SUFFIX,bitget.com,bitget
 DOMAIN-SUFFIX,bitget.site,bitget
 DOMAIN-SUFFIX,bgstatic.com,bitget
