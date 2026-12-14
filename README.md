@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 15:13:29 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`302,225` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 15:28:22 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`302,225` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -220,8 +220,56 @@
 | **🎬 YouTube 去广告与视频流优化 (Maasea)** | `CONF` | ✅ 默认启用 | [`YoutubeAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/YoutubeAds.conf) |
 | **📦 BoxJS 脚本与数据管理面板** | `CONF` | ✅ 默认启用 | [`boxjs.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/boxjs.conf) |
 | **👻 Soul 社交开屏与动态广告拦截** | `CONF` | ✅ 默认启用 | [`soul.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/soul.conf) |
-| **📍 虚拟定位与位置信息修正模块** | `CONF` | ⏸️ 按需开启 | [`wloc.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/wloc.conf) |
 <!-- REWRITE_TABLE_END -->
+
+</details>
+
+---
+
+## ⚙️ 自动化同步原理与维护速查
+
+<details>
+<summary><b>🧭 点击展开：仓库流向框架图与日常修改对照表</b></summary>
+<br>
+
+```mermaid
+flowchart LR
+    subgraph IN["1. 触发入口与人工源头（只改这里）"]
+        T["定时 / 推代码 / TG 遥控\n(auto_sync.yml)"]
+        UP["上游规则库\n(blackmatrix7 / ACL4SSR)"]
+        QX_SRC["Profiles/QuantumultX.conf\n(策略组 / DNS / 本地兜底)"]
+        RULE_SRC["rule/QuantumultX/*.list\n(分流规则唯一源头)"]
+        RW_SRC["rewrite/QuantumultX/\n(去广告重写与 JS)"]
+    end
+
+    subgraph ENGINE["2. 自动化处理引擎"]
+        CTL["Scripts/controller.py\n(本地快捷重编 build-all)"]
+        SYNC["Scripts/sync_all.py\n① 并发抓规则 + 防缩水熔断\n② 排顺位去重 + 强校验\n③ 转译小火箭 + 刷文档"]
+    end
+
+    subgraph OUT["3. 自动生成成品（勿手动修改）"]
+        QX_OUT["QuantumultX.conf\n+ rule/QuantumultX/all.list"]
+        SR_OUT["Profiles/Shadowrocket.conf\n+ Shadowrocket.conf\n+ rule/Shadowrocket/"]
+        DOC_OUT["README.md 数据表格\n+ Telegram 状态汇报"]
+    end
+
+    T --> SYNC
+    CTL --> SYNC
+    UP --> SYNC
+    QX_SRC --> SYNC
+    RULE_SRC --> SYNC
+    RW_SRC --> SYNC
+    SYNC --> QX_OUT
+    SYNC --> SR_OUT
+    SYNC --> DOC_OUT
+```
+
+| 你想改什么 | 去改哪个文件 | 说明 |
+| :--- | :--- | :--- |
+| 改策略组、节点正则、DNS、兜底规则 | `Profiles/QuantumultX.conf` | 修改后引擎会自动同步给小火箭 |
+| 改规则前后顺序、增减上游同步源 | `Scripts/sync_all.py` | 改 `RULE_META` 与 `UPSTREAM_SYNC_TARGETS` |
+| 增删某项具体分流域名或 IP | `rule/QuantumultX/*.list` | 直接编辑对应业务列表后跑 `controller.py --action build-all` |
+| 根目录 `.conf`、`all.list`、小火箭目录 | **不要手动改** | 每次跑脚本都会被自动覆盖 |
 
 </details>
 

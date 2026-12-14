@@ -15,7 +15,12 @@ const $ = {
         if (typeof $task !== "undefined") {
             $task.fetch(opt).then(r => cb(null, r, r.body), e => cb(e, null, null));
         } else if (typeof $httpClient !== "undefined") {
-            $httpClient.get({ url: url, timeout: 6 }, cb);
+            const hcOpt = { url: url, timeout: 6 };
+            if (targetPolicy) hcOpt.policy = targetPolicy;
+            if (extraOpts.redirection === false) hcOpt["auto-redirect"] = false;
+            $httpClient.get(hcOpt, cb);
+        } else {
+            cb("Unsupported environment", null, null);
         }
     },
     done: (obj) => $done(obj)
@@ -80,7 +85,7 @@ $.get("https://www.google.com/search?q=114514", (err, resp, body) => {
         }
     }
     finish();
-});
+}, { redirection: false });
 
 $.get("https://www.youtube.com/premium", (err, resp, body) => {
     if (!err && resp) {

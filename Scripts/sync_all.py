@@ -294,7 +294,6 @@ REWRITE_META = {
     "qishuimusicads": ("🎵 汽水音乐去广告与收听净化", True),
     "soul": ("👻 Soul 社交开屏与动态广告拦截", True),
     "startupads": ("🚫 全局 App 开屏广告通用拦截", False),
-    "wloc": ("📍 虚拟定位与位置信息修正模块", False),
 }
 
 
@@ -885,6 +884,46 @@ def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir
     return total_valid, any_sr_changed
 
 
+def _extract_url_host_regex(url_pattern):
+    """提取 URL 正则中的 scheme+host 部分（截至协议后的第一个路径斜杠）"""
+    sep = r":\/\/" if r":\/\/" in url_pattern else ("://" if "://" in url_pattern else None)
+    if not sep:
+        return None
+    prefix, rest = url_pattern.split(sep, 1)
+    # 截断到第一个路径斜杠 / 或 \/
+    m_path = re.search(r"(?:\\/|/)", rest)
+    host_part = rest[:m_path.start()] if m_path else rest
+    return f"{prefix}{sep}{host_part}"
+
+
+def _host_needed_by_sr_rewrites(host, url_patterns):
+    """判断 hostname 是否真的被已迁入小火箭的 URL 重写规则命中，避免多余 MitM 解密"""
+    if not host or not url_patterns:
+        return False
+    clean_host = host.lstrip("-").strip()
+    if not clean_host:
+        return False
+
+    for pat in url_patterns:
+        host_re = _extract_url_host_regex(pat)
+        if not host_re:
+            continue
+        if "*" not in clean_host:
+            try:
+                if re.match(host_re + r"$", f"https://{clean_host}", re.I) or re.match(host_re + r"$", f"http://{clean_host}", re.I):
+                    return True
+            except re.error:
+                pass
+        else:
+            # 通配 hostname（如 *.uve.weibo.com / *.api.weibo.* / tnc*-*.zijieapi.com）
+            # 检查其非通配主干段是否出现在规则主机正则中
+            host_unescaped = host_re.replace(r"\.", ".")
+            core_tokens = [t for t in clean_host.split("*") if len(t.strip(".")) >= 4]
+            if core_tokens and all(t.strip(".") in host_unescaped for t in core_tokens):
+                return True
+    return False
+
+
 def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
     """从 Profiles/QuantumultX.conf 自动解析策略组与规则绑定，生成 100% 对齐的 Shadowrocket.conf"""
     qx_conf_path = "Profiles/QuantumultX.conf"
@@ -986,7 +1025,7 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
                 continue
             with open(os.path.join(qx_rw_dir, fname), "r", encoding="utf-8", errors="ignore") as rf:
                 content_lines = rf.read().splitlines()
-            file_rw_count = 0
+            file_patterns = []
             for line in content_lines:
                 s = line.strip()
                 if not s or s.startswith(("#", ";", "//")):
@@ -994,19 +1033,20 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
                 m_rw = re.match(r"^(\S+)\s+url\s+(reject-200|reject-img|reject-dict|reject)\s*$", s)
                 if m_rw:
                     sr_rewrites.append(f"{m_rw.group(1)} - {m_rw.group(2)}")
-                    file_rw_count += 1
+                    file_patterns.append(m_rw.group(1))
                     continue
                 m_302 = re.match(r"^(\S+)\s+url\s+(302|307)\s+(\S+)\s*$", s)
                 if m_302:
                     sr_rewrites.append(f"{m_302.group(1)} {m_302.group(3)} {m_302.group(2)}")
-                    file_rw_count += 1
-            if file_rw_count > 0:
+                    file_patterns.append(m_302.group(1))
+            if file_patterns:
                 for line in content_lines:
                     if line.strip().startswith("hostname") and "=" in line:
                         for h in line.split("=", 1)[1].split(","):
                             h = h.strip().replace("%append%", "").strip()
                             if h and "(" not in h and ")" not in h and "|" not in h:
-                                sr_mitm_hosts.add(h)
+                                if _host_needed_by_sr_rewrites(h, file_patterns):
+                                    sr_mitm_hosts.add(h)
 
     sr_conf_lines = [
         f"# Wang47 Shadowrocket 动态配置 (与 Quantumult X 实时同步) - 构建时间: {now_str} (UTC+8)",
