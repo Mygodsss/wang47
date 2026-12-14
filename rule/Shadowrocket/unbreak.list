@@ -2,8 +2,6 @@
 # 同步源: rule/QuantumultX/unbreak.list
 
 DOMAIN-SUFFIX,umiwi.com
-DOMAIN,app.adjust.com
-DOMAIN,app.appsflyer.com
 DOMAIN,bdtj.tagtic.cn
 DOMAIN,log.mmstat.com
 DOMAIN,sycm.mmstat.com
@@ -14,6 +12,4 @@ DOMAIN,livew.l.qq.com
 DOMAIN,vd.l.qq.com
 DOMAIN,vi.l.qq.com
 DOMAIN,analytics.strava.com
-DOMAIN,msg.umeng.com
-DOMAIN,msg.umengcloud.com
 DOMAIN-SUFFIX,stats.qiumibao.com

@@ -89,13 +89,26 @@ jobs:
             SUCCESS=false
             for i in 1 2 3; do
               echo "🔄 尝试推送到远程仓库 (第 $i 次)..."
-              git pull --rebase -X theirs origin main || git rebase --abort || true
               if git push origin main; then
                 SUCCESS=true
                 break
               fi
-              echo "⚠️ 远程分支存在竞争，等待 3 秒后重试..."
-              sleep 3
+              echo "⚠️ 远端存在新提交，拉取远端最新基准并重新本地编译..."
+              git fetch origin main
+              if ! git rebase origin/main; then
+                git rebase --abort || true
+                echo "⚠️ 变基存在冲突，重置为远端最新 main 并重新编译..."
+                git reset --hard origin/main
+                python3 Scripts/sync_all.py --local-only --report-json "$SYNC_REPORT_PATH"
+                if [ -n "$(git status --porcelain)" ]; then
+                  git add -A
+                  git commit -m "chore(auto): sync upstream rules and update Quantumult X profile [skip ci]"
+                else
+                  SUCCESS=true
+                  break
+                fi
+              fi
+              sleep 2
             done
 
             if [ "$SUCCESS" = "true" ]; then
@@ -122,7 +135,7 @@ jobs:
           SYNC_REPORT_PATH: /tmp/sync_report.json
         run: |
           python3 - << 'PY_TG'
-          import os, json, urllib.request
+          import html, os, json, urllib.request
           from datetime import datetime, timezone, timedelta
 
           token = os.environ.get('TG_BOT_TOKEN', '').strip()
@@ -142,6 +155,8 @@ jobs:
 
           fetch_failures = report.get('fetch_failures', [])
           downgrade_blocked = report.get('downgrade_blocked', [])
+          surge_blocked = report.get('surge_blocked', [])
+          policy_warnings = report.get('policy_warnings', [])
           updated_rules = report.get('updated_rules', [])
           local_locked = report.get('local_locked', [])
           total_rules = report.get('total_rules', 0)
@@ -149,12 +164,17 @@ jobs:
           if summary_path:
               try:
                   with open(summary_path, 'a', encoding='utf-8') as sf:
-                      sf.write(f"### Wang47 自动同步报告\n")
+                      sf.write("### Wang47 自动同步报告\n")
                       sf.write(f"- 状态: `{status}` | 实质提交: `{has_changes or 'false'}` | 聚合规则: `{total_rules}`\n")
                       sf.write(f"- 本次更新规则: `{', '.join(updated_rules) if updated_rules else '无'}`\n")
                       sf.write(f"- 未抓取(本地锁定): `{', '.join(local_locked) if local_locked else '无'}`\n")
                       sf.write(f"- 拉取失败源: `{', '.join(fetch_failures) if fetch_failures else '无'}`\n")
                       sf.write(f"- 防降级拦截: `{', '.join(downgrade_blocked) if downgrade_blocked else '无'}`\n")
+                      sf.write(f"- 防暴涨拦截: `{', '.join(surge_blocked) if surge_blocked else '无'}`\n")
+                      if policy_warnings:
+                          sf.write("- 策略回退告警:\n")
+                          for pw in policy_warnings:
+                              sf.write(f"  - {pw}\n")
               except Exception:
                   pass
 
@@ -164,27 +184,41 @@ jobs:
           tz = timezone(timedelta(hours=8))
           now_str = datetime.now(tz).strftime('%Y-%m-%d %H:%M:%S')
           repo = os.environ.get('GITHUB_REPOSITORY', 'Mygodsss/wang47')
+          esc = lambda s: html.escape(str(s), quote=False)
 
           warnings = []
           if fetch_failures:
-              warnings.append(f"⚠️ *拉取失败源:* `{', '.join(fetch_failures)}`")
+              warnings.append(f"⚠️ <b>拉取失败源:</b> <code>{esc(', '.join(fetch_failures))}</code>")
           if downgrade_blocked:
-              warnings.append(f"🛡️ *防降级拦截:* `{', '.join(downgrade_blocked)}`")
+              warnings.append(f"🛡️ <b>防降级拦截:</b> <code>{esc(', '.join(downgrade_blocked))}</code>")
+          if surge_blocked:
+              warnings.append(f"🚨 <b>防暴涨拦截:</b> <code>{esc(', '.join(surge_blocked))}</code>")
+          if policy_warnings:
+              warnings.append(f"⚠️ <b>策略回退告警:</b> <code>{esc('; '.join(policy_warnings))}</code>")
           if local_locked:
-              warnings.append(f"📌 *未抓取(本地锁定):* `{', '.join(local_locked)}`")
+              warnings.append(f"📌 <b>未抓取(本地锁定):</b> <code>{esc(', '.join(local_locked))}</code>")
           warn_block = ("\n" + "\n".join(warnings)) if warnings else ""
 
           if status == 'success':
               if has_changes == 'true':
-                  updated_info = f"\n*更新模块:* `{', '.join(updated_rules)}`" if updated_rules else ""
-                  text = f"🚀 *Wang47 自动同步完成*\n\n*状态:* 规则与双端配置已刷新并通过自检{updated_info}{warn_block}\n*时间:* {now_str} (UTC+8)\n*仓库:* [{repo}](https://github.com/{repo})"
+                  updated_info = f"\n<b>更新模块:</b> <code>{esc(', '.join(updated_rules))}</code>" if updated_rules else ""
+                  text = (
+                      f"🚀 <b>Wang47 自动同步完成</b>\n\n"
+                      f"<b>状态:</b> 规则与双端配置已刷新并通过自检{updated_info}{warn_block}\n"
+                      f"<b>时间:</b> {esc(now_str)} (UTC+8)\n"
+                      f"<b>仓库:</b> <a href=\"https://github.com/{esc(repo)}\">{esc(repo)}</a>"
+                  )
               else:
-                  text = f"ℹ️ *Wang47 日常巡检*\n\n*状态:* 上游规则与主配置无实质变动，跳过提交{warn_block}\n*时间:* {now_str} (UTC+8)"
+                  text = (
+                      f"ℹ️ <b>Wang47 日常巡检</b>\n\n"
+                      f"<b>状态:</b> 上游规则与主配置无实质变动，跳过提交{warn_block}\n"
+                      f"<b>时间:</b> {esc(now_str)} (UTC+8)"
+                  )
           else:
-              text = f"❌ *流水线运行或自检报错*{warn_block}\n\n*排查链接:* https://github.com/{repo}/actions"
+              text = f"❌ <b>流水线运行或自检报错</b>{warn_block}\n\n<b>排查链接:</b> https://github.com/{esc(repo)}/actions"
 
           url = f'https://api.telegram.org/bot{token}/sendMessage'
-          payload = {'chat_id': chat_id, 'text': text, 'parse_mode': 'Markdown', 'disable_web_page_preview': True}
+          payload = {'chat_id': chat_id, 'text': text, 'parse_mode': 'HTML', 'disable_web_page_preview': True}
           req = urllib.request.Request(url, data=json.dumps(payload).encode('utf-8'), headers={'Content-Type': 'application/json'})
           try:
               urllib.request.urlopen(req, timeout=15)

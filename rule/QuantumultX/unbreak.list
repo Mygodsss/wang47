@@ -9,8 +9,6 @@
 # > dedao
 HOST-SUFFIX,umiwi.com,direct
 # > general
-HOST,app.adjust.com,direct
-HOST,app.appsflyer.com,direct
 HOST,bdtj.tagtic.cn,direct
 # > alibaba
 HOST,log.mmstat.com,direct
@@ -25,8 +23,5 @@ HOST,vd.l.qq.com,direct
 HOST,vi.l.qq.com,direct
 # > Strava
 HOST,analytics.strava.com,direct
-# > umeng
-HOST,msg.umeng.com,direct
-HOST,msg.umengcloud.com,direct
 # > zhiboba
 HOST-SUFFIX,stats.qiumibao.com,direct

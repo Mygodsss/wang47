@@ -109,6 +109,8 @@ def normalize_rule_line(raw_line):
     if rtype not in VALID_RULE_TYPES:
         return None
     target = parts[1]
+    if not target or any(ch.isspace() for ch in target):
+        return None
     lower_rest = [p.lower() for p in parts[2:]]
     has_no_resolve = "no-resolve" in lower_rest
     explicit_pol = None
@@ -125,9 +127,9 @@ def count_valid_rules(text):
     return sum(1 for l in text.splitlines() if normalize_rule_line(l) is not None)
 
 
-def safe_update_rule_file(path, new_content, min_ratio=0.5):
-    """防降级写入保护：禁止空数据覆盖，禁止上游异常缩水(>50%)降级覆盖本地高质量规则库。
-    返回状态: 'updated' | 'unchanged' | 'blocked' | 'empty'
+def safe_update_rule_file(path, new_content, min_ratio=0.5, max_ratio=3.0, min_surge_delta=500, old_baseline_cnt=None):
+    """防降级与防暴涨写入保护：禁止空数据覆盖，禁止上游异常缩水(>50%)或异常暴涨(>300%且增量>500)。
+    返回状态: 'updated' | 'unchanged' | 'blocked' | 'surge_blocked' | 'empty'
     """
     new_cnt = count_valid_rules(new_content)
     if new_cnt == 0:
@@ -139,10 +141,13 @@ def safe_update_rule_file(path, new_content, min_ratio=0.5):
                 old_content = f.read()
             if old_content == normalized_new:
                 return "unchanged"
-            old_cnt = count_valid_rules(old_content)
+            old_cnt = old_baseline_cnt if old_baseline_cnt is not None else count_valid_rules(old_content)
             if old_cnt >= 10 and new_cnt < int(old_cnt * min_ratio):
                 print(f"⚠️ [防降级拦截] {path} 上游条数异常缩水 ({old_cnt} -> {new_cnt})，已保留本地高质量版本！")
                 return "blocked"
+            if old_cnt >= 10 and new_cnt > int(old_cnt * max_ratio) and (new_cnt - old_cnt) > min_surge_delta:
+                print(f"🚨 [防暴涨拦截] {path} 上游条数异常暴涨 ({old_cnt} -> {new_cnt})，疑似上游污染，已保留本地版本！")
+                return "surge_blocked"
         except Exception:
             pass
     write_file(path, normalized_new)
@@ -156,11 +161,13 @@ def extract_header_meta(file_path):
         return meta
     try:
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
-            for _ in range(15):
+            for _ in range(40):
                 line = f.readline()
                 if not line:
                     break
                 line = line.strip()
+                if line and not line.startswith(("#", ";", "//")):
+                    break
                 if line.startswith(("#", ";")):
                     m_tag = re.search(r"(?:tag|标签)\s*[:=]\s*(.+)", line, re.IGNORECASE)
                     if m_tag and "tag" not in meta:
@@ -195,11 +202,13 @@ def preserve_header_meta(file_path, new_content):
     saved_headers = []
     try:
         with open(file_path, "r", encoding="utf-8", errors="ignore") as f:
-            for _ in range(15):
+            for _ in range(40):
                 line = f.readline()
                 if not line:
                     break
                 s = line.strip()
+                if s and not s.startswith(("#", ";", "//")):
+                    break
                 if HEADER_META_KEY_RE.match(s):
                     saved_headers.append(s)
     except Exception:
@@ -211,7 +220,7 @@ def preserve_header_meta(file_path, new_content):
     body_lines = new_content.splitlines()
     filtered_body = []
     for idx, line in enumerate(body_lines):
-        if idx < 15 and HEADER_META_KEY_RE.match(line.strip()):
+        if idx < 40 and HEADER_META_KEY_RE.match(line.strip()):
             continue
         filtered_body.append(line)
     while filtered_body and not filtered_body[0].strip():
@@ -259,16 +268,15 @@ RULES_MAP = {
     "🚫 隐私与广告追踪过滤": ["Advertising"]
 }
 
-# 上游自动同步列表（Gemini 与 OpenAI 已升级为本地精选组合库，严禁被停更旧库覆盖降级）
+# 上游自动同步列表（Gemini/OpenAI/交易所/Wise 已本地锁定，Advertising 已迁至文件头动态驱动）
 UPSTREAM_SYNC_TARGETS = [
     "GoogleVoice", "YouTube", "GoogleDrive", "GoogleMaps", "Google",
-    "OKX", "Binance", "Bybit", "Bitget", "Gate", "Crypto",
-    "Wise", "Stripe", "PayPal",
+    "Stripe", "PayPal",
     "Telegram", "Twitter", "Discord", "Reddit", "WeChat",
     "Netflix", "TikTok", "GlobalMedia",
     "GitHub", "Docker", "Microsoft",
     "AppleProxy", "Apple",
-    "China", "Advertising"
+    "China"
 ]
 
 # 已清除退役的冗余文件名黑名单（防止误残留）
@@ -280,43 +288,6 @@ NAME_ALIAS = {
     "appleproxy": "AppleProxy", "apple": "Apple",
     "tiktok": "TikTok", "globalmedia": "GlobalMedia", "wechat": "WeChat", "china": "China",
     "youtube": "YouTube", "github": "GitHub", "paypal": "PayPal", "okx": "OKX"
-}
-
-POLICY_MAPPING = {
-    "unbreak": "direct",
-    "advertising": "reject",
-    "gemini": "AI-Auto",
-    "openai": "AI-Auto",
-    "muse": "AI-Auto",
-    "okx": "okx",
-    "binance": "binance",
-    "bybit": "bybit",
-    "bitget": "bitget",
-    "gate": "gate",
-    "crypto": "crypto",
-    "youtube": "海外视频",
-    "netflix": "海外视频",
-    "globalmedia": "海外视频",
-    "tiktok": "TikTok",
-    "telegram": "telegram",
-    "twitter": "全球代理",
-    "discord": "全球代理",
-    "reddit": "全球代理",
-    "google": "google",
-    "googlemaps": "google",
-    "googledrive": "google",
-    "googlevoice": "google",
-    "github": "全球代理",
-    "docker": "全球代理",
-    "microsoft": "全球代理",
-    "wise": "全球代理",
-    "paypal": "全球代理",
-    "stripe": "全球代理",
-    "hkbanks": "direct",
-    "appleproxy": "全球代理",
-    "apple": "苹果服务",
-    "wechat": "direct",
-    "china": "direct",
 }
 
 RULE_META = {
@@ -383,13 +354,117 @@ def get_rule_meta(rule_stem, file_path=None):
             file_path = candidate
     hmeta = extract_header_meta(file_path) if file_path else {}
     base_tag, base_pol, base_prio = RULE_META.get(
-        key, (f"🌐 {rule_stem}", POLICY_MAPPING.get(key, "全球代理"), 999)
+        key, (f"🌐 {rule_stem}", "全球代理", 999)
     )
     return (
         hmeta.get("tag", base_tag),
         hmeta.get("policy", base_pol),
         hmeta.get("priority", base_prio),
     )
+
+
+def resolve_rule_policy(stem, file_path, defined_policies, warnings_list=None):
+    """统一校验规则绑定策略：未定义策略在双端配置、全量表、README 中一致回退至 '全球代理' 并输出告警"""
+    policy_lookup = {p.lower(): p for p in defined_policies}
+    header_meta = extract_header_meta(file_path) if file_path else {}
+    _, meta_pol, _ = get_rule_meta(stem, file_path)
+    raw_pol = (header_meta.get("policy") or meta_pol or "全球代理").strip()
+    if raw_pol in defined_policies:
+        return raw_pol
+    if raw_pol.lower() in policy_lookup:
+        return policy_lookup[raw_pol.lower()]
+    fallback = "全球代理" if "全球代理" in defined_policies else ("proxy" if "proxy" in defined_policies else "direct")
+    msg = f"{stem}.list 声明了未定义策略 '{raw_pol}'，已统一回退至 '{fallback}'"
+    print(f"⚠️ [策略回退告警] {msg}")
+    if warnings_list is not None and msg not in warnings_list:
+        warnings_list.append(msg)
+    return fallback
+
+
+def load_exclude_config(exclude_path="rule/exclude.json"):
+    """读取独立黑名单与跨文件去重配置"""
+    if not os.path.exists(exclude_path):
+        return {"global": [], "by_rule": {}, "dedup_against": {}}
+    try:
+        with open(exclude_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return {
+            "global": data.get("global", []) or [],
+            "by_rule": {k.lower(): v for k, v in (data.get("by_rule") or {}).items()},
+            "dedup_against": {k.lower(): v for k, v in (data.get("dedup_against") or {}).items()},
+        }
+    except Exception as e:
+        print(f"⚠️ [黑名单配置读取失败] {exclude_path}: {e}")
+        return {"global": [], "by_rule": {}, "dedup_against": {}}
+
+
+def apply_exclude_rules(raw_text, stem, qx_rule_dir="rule/QuantumultX", exclude_path="rule/exclude.json"):
+    """按独立黑名单与前序规则重叠表清洗规则行，保留注释与文件头元数据"""
+    if not raw_text:
+        return raw_text, 0
+    cfg = load_exclude_config(exclude_path)
+    key = stem.lower()
+    raw_excludes = list(cfg["global"]) + list(cfg["by_rule"].get(key, []))
+    against_stems = cfg["dedup_against"].get(key, [])
+
+    exact_pairs = set()
+    bare_targets = set()
+    for item in raw_excludes:
+        s = str(item).strip()
+        if not s:
+            continue
+        if "," in s:
+            parts = [p.strip() for p in s.split(",")]
+            if len(parts) >= 2:
+                rt = TYPE_NORMALIZE.get(parts[0].upper(), parts[0].upper())
+                exact_pairs.add((rt, parts[1].lower()))
+        else:
+            bare_targets.add(s.lower())
+
+    ref_exact = set()
+    ref_suffixes = set()
+    for ref_stem in against_stems:
+        ref_fp = os.path.join(qx_rule_dir, f"{ref_stem}.list")
+        if not os.path.exists(ref_fp):
+            continue
+        with open(ref_fp, "r", encoding="utf-8", errors="ignore") as rf:
+            for rl in rf:
+                parsed = normalize_rule_line(rl)
+                if not parsed:
+                    continue
+                rt, tgt, _, _ = parsed
+                tlow = tgt.lower()
+                ref_exact.add((rt, tlow))
+                if rt == "HOST-SUFFIX":
+                    ref_suffixes.add(tlow)
+
+    out = []
+    removed = 0
+    for line in raw_text.splitlines():
+        parsed = normalize_rule_line(line)
+        if not parsed:
+            out.append(line)
+            continue
+        rt, tgt, _, _ = parsed
+        tlow = tgt.lower()
+        is_excluded = (
+            tlow in bare_targets
+            or (rt, tlow) in exact_pairs
+            or (rt, tlow) in ref_exact
+            or (rt in ("HOST", "HOST-SUFFIX") and any(tlow == sd or tlow.endswith("." + sd) for sd in ref_suffixes))
+        )
+        if is_excluded:
+            removed += 1
+            continue
+        out.append(line)
+
+    if removed > 0:
+        out = [
+            re.sub(r"^(#\s*规则统计:\s*)\d+", lambda m: f"{m.group(1)}{count_valid_rules(chr(10).join(out))}", l)
+            if l.strip().startswith("# 规则统计:") else l
+            for l in out
+        ]
+    return "\n".join(out) + ("\n" if raw_text.endswith("\n") or out else ""), removed
 
 
 def parse_defined_qx_policies(conf_path="Profiles/QuantumultX.conf"):
@@ -506,18 +581,17 @@ def enhance_google_rules(raw_text):
     return "\n".join(out) + "\n"
 
 
-def build_all_list(qx_rule_dir="rule/QuantumultX", conf_path="Profiles/QuantumultX.conf"):
+def build_all_list(qx_rule_dir="rule/QuantumultX", conf_path="Profiles/QuantumultX.conf", policy_warnings=None):
     """编译标准三段式 Quantumult X 全量懒人规则包 all.list（含优先级排序与全局去重）"""
     if not os.path.exists(qx_rule_dir):
         return 0, False
     defined_policies = parse_defined_qx_policies(conf_path)
-    policy_lookup = {p.lower(): p for p in defined_policies}
 
     all_stems = [
         f[:-5] for f in os.listdir(qx_rule_dir)
         if f.endswith(".list") and f.lower() != "all.list" and f[:-5].lower() not in DEPRECATED_RULES
     ]
-    sorted_stems = sorted(all_stems, key=lambda s: get_rule_meta(s)[2])
+    sorted_stems = sorted(all_stems, key=lambda s: (get_rule_meta(s)[2], s.lower()))
 
     tz = timezone(timedelta(hours=8))
     now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
@@ -532,15 +606,7 @@ def build_all_list(qx_rule_dir="rule/QuantumultX", conf_path="Profiles/Quantumul
 
     for stem in sorted_stems:
         qx_path = os.path.join(qx_rule_dir, f"{stem}.list")
-        header_meta = extract_header_meta(qx_path)
-        _, default_pol, _ = get_rule_meta(stem)
-        file_policy = header_meta.get("policy", default_pol)
-        if file_policy in defined_policies:
-            pass
-        elif file_policy.lower() in policy_lookup:
-            file_policy = policy_lookup[file_policy.lower()]
-        else:
-            file_policy = default_pol
+        file_policy = resolve_rule_policy(stem, qx_path, defined_policies, policy_warnings)
 
         with open(qx_path, "r", encoding="utf-8", errors="ignore") as f:
             for raw_line in f:
@@ -630,14 +696,24 @@ def _fetch_dynamic_upstream(stem, url, fp):
     normalized = normalize_dynamic_upstream_content(raw, stem)
     if stem.lower() == "google":
         normalized = enhance_google_rules(normalized)
+    normalized, removed = apply_exclude_rules(normalized, stem)
+    if removed:
+        print(f"🧹 [黑名单清洗] {stem}.list 已过滤 {removed} 条排除/重叠规则")
     merged = preserve_header_meta(fp, normalized)
-    return stem, fp, merged
+    baseline_cnt = None
+    if removed and os.path.exists(fp):
+        with open(fp, "r", encoding="utf-8", errors="ignore") as ef:
+            old_cleaned, _ = apply_exclude_rules(ef.read(), stem)
+            baseline_cnt = count_valid_rules(old_cleaned)
+    return stem, fp, merged, baseline_cnt
 
 
 def compile_rules(skip_network=False):
     report = {
         "fetch_failures": [],
         "downgrade_blocked": [],
+        "surge_blocked": [],
+        "policy_warnings": [],
         "updated_rules": [],
         "local_locked": [],
         "all_list_changed": False,
@@ -697,13 +773,15 @@ def compile_rules(skip_network=False):
 
             for fut in as_completed(dyn_futures):
                 stem = dyn_futures[fut]
-                _, fp, merged = fut.result()
+                _, fp, merged, baseline_cnt = fut.result()
                 if merged and count_valid_rules(merged) > 0:
-                    st = safe_update_rule_file(fp, merged)
+                    st = safe_update_rule_file(fp, merged, old_baseline_cnt=baseline_cnt)
                     if st == "updated":
                         report["updated_rules"].append(stem)
                     elif st == "blocked":
                         report["downgrade_blocked"].append(stem)
+                    elif st == "surge_blocked":
+                        report["surge_blocked"].append(stem)
                 else:
                     print(f"⚠️ [动态抓取失败] {stem}")
                     report["fetch_failures"].append(stem)
@@ -718,6 +796,8 @@ def compile_rules(skip_network=False):
                         report["updated_rules"].append(fname)
                     elif st == "blocked":
                         report["downgrade_blocked"].append(fname)
+                    elif st == "surge_blocked":
+                        report["surge_blocked"].append(fname)
                 else:
                     print(f"⚠️ [抓取失败] {orig_name}")
                     report["fetch_failures"].append(fname)
@@ -753,7 +833,28 @@ def compile_rules(skip_network=False):
         ) == "updated":
             report["updated_rules"].append("googlemaps")
 
-    total_all, all_changed = build_all_list()
+    # 无论在线或离线编译，均按独立黑名单与前序去重配置清洗本地对应规则文件
+    excl_cfg = load_exclude_config()
+    excl_targets = set(excl_cfg["by_rule"].keys()) | set(excl_cfg["dedup_against"].keys())
+    if os.path.exists(qx_rule_dir):
+        for fn in sorted(os.listdir(qx_rule_dir)):
+            if not fn.endswith(".list") or fn.lower() == "all.list":
+                continue
+            stem = fn[:-5]
+            if stem.lower() not in excl_targets and not excl_cfg["global"]:
+                continue
+            fp_excl = os.path.join(qx_rule_dir, fn)
+            with open(fp_excl, "r", encoding="utf-8", errors="ignore") as ef:
+                orig_txt = ef.read()
+            cleaned_txt, removed_cnt = apply_exclude_rules(orig_txt, stem, qx_rule_dir=qx_rule_dir)
+            if removed_cnt > 0:
+                st = safe_update_rule_file(fp_excl, cleaned_txt, min_ratio=0.0)
+                if st == "updated":
+                    print(f"🧹 [黑名单清洗] {fn} 已过滤 {removed_cnt} 条排除/重叠规则")
+                    if stem not in report["updated_rules"]:
+                        report["updated_rules"].append(stem)
+
+    total_all, all_changed = build_all_list(policy_warnings=report["policy_warnings"])
     # 统计所有未参与联网抓取的本地锁定/固定规则，供 CI 与 TG 汇报
     if os.path.exists(qx_rule_dir):
         dyn_lower = {k.lower() for k in dynamic_upstreams}
@@ -781,7 +882,7 @@ def host_used_by_rule(host, rules_text):
     return host in rules_text or host.replace(".", r"\.") in rules_text
 
 
-def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47"):
+def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_warnings=None):
     qx_conf_path = "Profiles/QuantumultX.conf"
     if not os.path.exists(qx_conf_path):
         return
@@ -800,18 +901,16 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47"):
             f[:-5] for f in os.listdir(qx_rule_dir)
             if f.endswith(".list") and f.lower() != "all.list" and f[:-5].lower() not in DEPRECATED_RULES
         ]
-        sorted_rules = sorted(all_rules, key=lambda x: get_rule_meta(x)[2])
+        sorted_rules = sorted(all_rules, key=lambda x: (get_rule_meta(x)[2], x.lower()))
         for r in sorted_rules:
             file_path = os.path.join(qx_rule_dir, f"{r}.list")
             valid_cnt = count_valid_rules(open(file_path, "r", encoding="utf-8", errors="ignore").read())
             if valid_cnt == 0:
                 continue
-            meta_tag, meta_pol, _ = get_rule_meta(r)
+            meta_tag, _, _ = get_rule_meta(r)
             header_meta = extract_header_meta(file_path)
             chinese_tag = header_meta.get("tag", meta_tag)
-            target_policy = header_meta.get("policy", meta_pol)
-            if target_policy not in defined_policies:
-                target_policy = meta_pol if meta_pol in defined_policies else "全球代理"
+            target_policy = resolve_rule_policy(r, file_path, defined_policies, policy_warnings)
             filter_remotes.append(
                 f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/QuantumultX/{r}.list, "
                 f"tag={chinese_tag}, force-policy={target_policy}, update-interval=172800, opt-parser=true, enabled=true"
@@ -960,13 +1059,12 @@ QX_TO_SR_TYPE = {
 }
 
 
-def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir="rule/Shadowrocket", conf_path="Profiles/QuantumultX.conf"):
+def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir="rule/Shadowrocket", conf_path="Profiles/QuantumultX.conf", policy_warnings=None):
     """以 QX 规则为唯一源头，自动编译生成 Shadowrocket 独立规则集与全量规则包"""
     if not os.path.exists(qx_rule_dir):
         return 0, False
     os.makedirs(sr_rule_dir, exist_ok=True)
     defined_policies = parse_defined_qx_policies(conf_path)
-    policy_lookup = {p.lower(): p for p in defined_policies}
 
     def map_sr_pol(pol):
         if pol.lower() == "direct":
@@ -979,7 +1077,7 @@ def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir
         f[:-5] for f in os.listdir(qx_rule_dir)
         if f.endswith(".list") and f.lower() != "all.list" and f[:-5].lower() not in DEPRECATED_RULES
     ]
-    sorted_stems = sorted(all_stems, key=lambda s: get_rule_meta(s)[2])
+    sorted_stems = sorted(all_stems, key=lambda s: (get_rule_meta(s)[2], s.lower()))
 
     tz = timezone(timedelta(hours=8))
     now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
@@ -990,16 +1088,15 @@ def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir
     ]
     seen_rules = set()
     total_valid = 0
+    skipped_wildcards = []
 
     any_sr_changed = False
     for stem in sorted_stems:
         qx_path = os.path.join(qx_rule_dir, f"{stem}.list")
         sr_path = os.path.join(sr_rule_dir, f"{stem}.list")
         header_meta = extract_header_meta(qx_path)
-        meta_tag, default_pol, _ = get_rule_meta(stem)
-        file_policy = header_meta.get("policy", default_pol)
-        if file_policy not in defined_policies:
-            file_policy = policy_lookup.get(file_policy.lower(), default_pol)
+        meta_tag, _, _ = get_rule_meta(stem)
+        file_policy = resolve_rule_policy(stem, qx_path, defined_policies, policy_warnings)
         sr_policy = map_sr_pol(file_policy)
 
         sr_lines = [
@@ -1015,6 +1112,8 @@ def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir
                 rtype, target, has_no_resolve, _ = parsed
                 sr_type = QX_TO_SR_TYPE.get(rtype)
                 if not sr_type or sr_type not in VALID_SR_TYPES:
+                    if rtype == "HOST-WILDCARD":
+                        skipped_wildcards.append(f"{stem}.list:{target}")
                     continue
                 if sr_type in ("IP-CIDR", "IP-CIDR6") and has_no_resolve:
                     sr_lines.append(f"{sr_type},{target},no-resolve")
@@ -1043,6 +1142,8 @@ def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir
         normalize_fn=_strip_update_time
     )
     any_sr_changed = any_sr_changed or master_changed
+    if skipped_wildcards:
+        print(f"ℹ️ [跨端提示] Shadowrocket 不支持 HOST-WILDCARD，已跳过 {len(skipped_wildcards)} 条（如 {', '.join(skipped_wildcards[:3])}）")
     print(f"✅ Shadowrocket 规则集校验完成（共 {len(sorted_stems)} 份独立规则 + all.list {total_valid} 条，{'有更新' if any_sr_changed else '无实质变动'}）！")
     return total_valid, any_sr_changed
 
@@ -1087,7 +1188,7 @@ def _host_needed_by_sr_rewrites(host, url_patterns):
     return False
 
 
-def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
+def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47", policy_warnings=None):
     """从 Profiles/QuantumultX.conf 自动解析策略组与规则绑定，生成 100% 对齐的 Shadowrocket.conf"""
     qx_conf_path = "Profiles/QuantumultX.conf"
     sr_conf_path = "Profiles/Shadowrocket.conf"
@@ -1153,21 +1254,61 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
             f[:-5] for f in os.listdir(qx_rule_dir)
             if f.endswith(".list") and f.lower() != "all.list" and f[:-5].lower() not in DEPRECATED_RULES
         ]
-        sorted_rules = sorted(all_rules, key=lambda x: get_rule_meta(x)[2])
+        sorted_rules = sorted(all_rules, key=lambda x: (get_rule_meta(x)[2], x.lower()))
         for r in sorted_rules:
             file_path = os.path.join(qx_rule_dir, f"{r}.list")
             if count_valid_rules(open(file_path, "r", encoding="utf-8", errors="ignore").read()) == 0:
                 continue
-            _, meta_pol, _ = get_rule_meta(r)
-            header_meta = extract_header_meta(file_path)
-            pol = header_meta.get("policy", meta_pol)
-            if pol not in defined_policies:
-                pol = meta_pol if meta_pol in defined_policies else "全球代理"
+            pol = resolve_rule_policy(r, file_path, defined_policies, policy_warnings)
             if pol.lower() == "direct":
                 pol = "DIRECT"
             elif pol.lower() == "reject":
                 pol = "REJECT"
             sr_rules.append(f"RULE-SET,https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/Shadowrocket/{r}.list,{pol}")
+
+    # 从 QX [filter_local] 动态同步本地兜底规则到 Shadowrocket [Rule] 尾部
+    sr_local_rules = []
+    local_match = re.search(r"\[filter_local\]\n([\s\S]*?)(?=\n\[|\Z)", qx_text)
+    if local_match:
+        for raw_line in local_match.group(1).splitlines():
+            s = raw_line.strip()
+            if not s or s.startswith(("#", ";")):
+                continue
+            if s.upper().startswith("FINAL,"):
+                final_pol = s.split(",", 1)[1].strip()
+                if final_pol.lower() == "direct":
+                    final_pol = "DIRECT"
+                elif final_pol.lower() == "reject":
+                    final_pol = "REJECT"
+                sr_local_rules.append(f"FINAL,{final_pol}")
+                continue
+            parsed = normalize_rule_line(s)
+            if not parsed:
+                continue
+            rtype, target, has_no_resolve, exp_pol = parsed
+            sr_type = QX_TO_SR_TYPE.get(rtype)
+            if not sr_type or sr_type not in VALID_SR_TYPES:
+                continue
+            pol = exp_pol or "全球代理"
+            if pol.lower() == "direct":
+                pol = "DIRECT"
+            elif pol.lower() == "reject":
+                pol = "REJECT"
+            if sr_type in ("IP-CIDR", "IP-CIDR6") and has_no_resolve:
+                sr_local_rules.append(f"{sr_type},{target},{pol},no-resolve")
+            else:
+                sr_local_rules.append(f"{sr_type},{target},{pol}")
+    if not sr_local_rules:
+        sr_local_rules = [
+            "DOMAIN-SUFFIX,githubusercontent.com,全球代理",
+            "DOMAIN-SUFFIX,jsdelivr.net,全球代理",
+            "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
+            "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
+            "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
+            "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
+            "GEOIP,CN,DIRECT",
+            "FINAL,兜底分流",
+        ]
 
     # 从 rewrite/QuantumultX 自动提取纯 URL 去广告拦截与跳转规则（100% 与 QX 联动，零 JS 报错风险）
     sr_rewrites = [
@@ -1250,15 +1391,8 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
         "# 远程精细分流规则集 (与 QX 同步并按优先级排列)",
         *sr_rules,
         "",
-        "# 本地兜底与规则更新源保障",
-        "DOMAIN-SUFFIX,githubusercontent.com,全球代理",
-        "DOMAIN-SUFFIX,jsdelivr.net,全球代理",
-        "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
-        "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
-        "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",
-        "IP-CIDR,192.168.0.0/16,DIRECT,no-resolve",
-        "GEOIP,CN,DIRECT",
-        "FINAL,兜底分流",
+        "# 本地兜底与规则更新源保障 (与 QX [filter_local] 实时同步)",
+        *sr_local_rules,
         "",
         "[Host]",
         "localhost = 127.0.0.1",
@@ -1270,7 +1404,7 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
     if sr_mitm_hosts:
         sr_conf_lines.extend([
             "[MITM]",
-            "skip-server-cert-verify = true",
+            "skip-server-cert-verify = false",
             f"hostname = {', '.join(sorted(sr_mitm_hosts))}",
             ""
         ])
@@ -1438,13 +1572,14 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
         cat_sections = []
         placed_stems = set()
         dynamic_cats = {k: list(v) for k, v in RULES_MAP.items()}
-        for low_stem, real_stem in sorted(file_map_ci.items(), key=lambda kv: get_rule_meta(kv[1])[2]):
+        for low_stem, real_stem in sorted(file_map_ci.items(), key=lambda kv: (get_rule_meta(kv[1])[2], kv[1].lower())):
             already = any(low_stem == it.lower() for items in dynamic_cats.values() for it in items)
             if not already:
                 fp = os.path.join(qx_rule_dir, f"{real_stem}.list")
                 cat_name = extract_header_meta(fp).get("category", "🌐 扩展动态分流")
                 dynamic_cats.setdefault(cat_name, []).append(real_stem)
 
+        defined_policies = parse_defined_qx_policies("Profiles/QuantumultX.conf")
         for cat_title, items in dynamic_cats.items():
             cat_rows = [
                 f"#### {cat_title}",
@@ -1461,9 +1596,9 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
                 fp = os.path.join(qx_rule_dir, f"{real_stem}.list")
                 cnt = count_valid_rules(open(fp, "r", encoding="utf-8", errors="ignore").read())
                 header_meta = extract_header_meta(fp)
-                meta_tag, meta_pol, _ = get_rule_meta(real_stem, fp)
+                meta_tag, _, _ = get_rule_meta(real_stem, fp)
                 tag = header_meta.get("tag", meta_tag)
-                pol = header_meta.get("policy", meta_pol)
+                pol = resolve_rule_policy(real_stem, fp, defined_policies)
                 qx_url = f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/QuantumultX/{real_stem}.list"
                 sr_url = f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/Shadowrocket/{real_stem}.list"
                 cat_rows.append(f"| {tag} | `{cnt:,}` 条 | `{pol}` | [`QX`]({qx_url}) | [`Shadowrocket`]({sr_url}) |")
@@ -1478,15 +1613,15 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
                 text
             )
 
-        sorted_stems = sorted(file_map_ci.values(), key=lambda x: get_rule_meta(x)[2])
+        sorted_stems = sorted(file_map_ci.values(), key=lambda x: (get_rule_meta(x)[2], x.lower()))
         all_rows = []
         for idx, stem in enumerate(sorted_stems, 1):
             fp = os.path.join(qx_rule_dir, f"{stem}.list")
             cnt = count_valid_rules(open(fp, "r", encoding="utf-8", errors="ignore").read())
             header_meta = extract_header_meta(fp)
-            meta_tag, meta_pol, _ = get_rule_meta(stem)
+            meta_tag, _, _ = get_rule_meta(stem)
             tag = header_meta.get("tag", meta_tag)
-            pol = header_meta.get("policy", meta_pol)
+            pol = resolve_rule_policy(stem, fp, defined_policies)
             all_rows.append(f"| `{idx:02d}` | {tag} | `{cnt:,}` 条 | `{pol}` | [查看文件](rule/QuantumultX/{stem}.list) |")
 
         text = re.sub(
@@ -1545,9 +1680,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     compile_report = compile_rules(skip_network=args.local_only)
-    qx_changed = assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47")
-    _, sr_rules_changed = convert_qx_rules_to_shadowrocket()
-    sr_conf_changed = assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47")
+    qx_changed = assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_warnings=compile_report["policy_warnings"])
+    _, sr_rules_changed = convert_qx_rules_to_shadowrocket(policy_warnings=compile_report["policy_warnings"])
+    sr_conf_changed = assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47", policy_warnings=compile_report["policy_warnings"])
     validate_deliverables()
 
     substantive_changed = bool(
@@ -1557,7 +1692,11 @@ if __name__ == "__main__":
         or sr_rules_changed
         or sr_conf_changed
     )
-    readme_changed = update_readme_markdown(force_time_update=substantive_changed)
+    readme_changed = False
+    try:
+        readme_changed = update_readme_markdown(force_time_update=substantive_changed)
+    except Exception as e:
+        print(f"⚠️ [文档渲染告警] README.md 更新失败（已隔离，不影响规则与配置交付）: {e}")
     substantive_changed = substantive_changed or readme_changed
 
     compile_report["substantive_changed"] = substantive_changed

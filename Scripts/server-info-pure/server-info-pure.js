@@ -26,6 +26,12 @@ function fetchRaw(url, headers = {}) {
                 resp => resolve(resp && resp.body ? resp.body : null),
                 () => resolve(null)
             );
+        } else if (typeof $httpClient !== "undefined") {
+            const srReq = { url: url, timeout: 5, headers: req.headers };
+            if (targetPolicy) srReq.policy = targetPolicy;
+            $httpClient.get(srReq, (err, resp, body) => {
+                resolve(!err && resp && body ? body : null);
+            });
         } else {
             resolve(null);
         }

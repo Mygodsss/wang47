@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 18:50:13 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,329` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 19:28:36 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,317` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -72,7 +72,7 @@
 | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gemini.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gemini.list) |
 | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/openai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/openai.list) |
 | 🎨 Muse AI & Meta | `17` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/muse.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/muse.list) |
-| ⚡ Other AI (Grok/Cursor/Poe) | `60` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/otherai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/otherai.list) |
+| ⚡ Other AI (Grok/Cursor/Poe) | `25` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/otherai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/otherai.list) |
 
 #### 🪙 Web3 与加密货币
 
@@ -83,7 +83,7 @@
 | 🪙 Bybit 交易所 | `22` 条 | `bybit` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/bybit.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/bybit.list) |
 | 🪙 Bitget 交易所 | `5` 条 | `bitget` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/bitget.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/bitget.list) |
 | 🪙 Gate.io 交易所 | `12` 条 | `gate` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gate.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gate.list) |
-| Crypto | `161` 条 | `crypto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/crypto.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/crypto.list) |
+| ⛓️ Web3 钱包与基础设施 | `161` 条 | `crypto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/crypto.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/crypto.list) |
 
 #### 🎬 海外流媒体与短视频
 
@@ -131,7 +131,7 @@
 | 🍎 苹果官方生态服务 | `1,880` 条 | `苹果服务` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/apple.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/apple.list) |
 | 🏦 香港银行与金融直连 | `39` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/hkbanks.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/hkbanks.list) |
 | 💬 微信与腾讯直连通信 | `43` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/wechat.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/wechat.list) |
-| 🛡️ 节点防断流与系统修正 | `16` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/unbreak.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/unbreak.list) |
+| 🛡️ 节点防断流与系统修正 | `12` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/unbreak.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/unbreak.list) |
 | 🇨🇳 大陆直连域名大合集 | `3,753` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/china.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/china.list) |
 
 #### 🚫 隐私与广告追踪过滤
@@ -152,16 +152,16 @@
 | :---: | :--- | :---: | :---: | :---: |
 | `01` | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/gemini.list) |
 | `02` | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/openai.list) |
-| `03` | ⚡ Other AI (Grok/Cursor/Poe) | `60` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
-| `04` | 🛡️ 节点防断流与系统修正 | `16` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
-| `05` | 🎨 Muse AI & Meta | `17` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/muse.list) |
+| `03` | 🎨 Muse AI & Meta | `17` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/muse.list) |
+| `04` | ⚡ Other AI (Grok/Cursor/Poe) | `25` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
+| `05` | 🛡️ 节点防断流与系统修正 | `12` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
 | `06` | 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
 | `07` | 🪙 欧易 OKX 交易所 | `12` 条 | `okx` | [查看文件](rule/QuantumultX/okx.list) |
 | `08` | 🪙 币安 Binance 交易所 | `50` 条 | `binance` | [查看文件](rule/QuantumultX/binance.list) |
 | `09` | 🪙 Bybit 交易所 | `22` 条 | `bybit` | [查看文件](rule/QuantumultX/bybit.list) |
 | `10` | 🪙 Bitget 交易所 | `5` 条 | `bitget` | [查看文件](rule/QuantumultX/bitget.list) |
 | `11` | 🪙 Gate.io 交易所 | `12` 条 | `gate` | [查看文件](rule/QuantumultX/gate.list) |
-| `12` | Crypto | `161` 条 | `crypto` | [查看文件](rule/QuantumultX/crypto.list) |
+| `12` | ⛓️ Web3 钱包与基础设施 | `161` 条 | `crypto` | [查看文件](rule/QuantumultX/crypto.list) |
 | `13` | 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [查看文件](rule/QuantumultX/youtube.list) |
 | `14` | 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [查看文件](rule/QuantumultX/netflix.list) |
 | `15` | 🎵 TikTok 国际版短视频 | `35` 条 | `TikTok` | [查看文件](rule/QuantumultX/tiktok.list) |

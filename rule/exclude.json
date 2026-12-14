@@ -1,0 +1,13 @@
+{
+  "global": [],
+  "by_rule": {
+    "otherai": [
+      "api.github.com",
+      "HOST-KEYWORD,openai",
+      "HOST-KEYWORD,alkalimakersuite-pa.clients6.google.com"
+    ]
+  },
+  "dedup_against": {
+    "otherai": ["gemini", "openai", "muse"]
+  }
+}
