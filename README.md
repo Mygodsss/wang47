@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 18:27:33 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,329` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 18:50:13 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,329` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -83,7 +83,7 @@
 | 🪙 Bybit 交易所 | `22` 条 | `bybit` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/bybit.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/bybit.list) |
 | 🪙 Bitget 交易所 | `5` 条 | `bitget` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/bitget.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/bitget.list) |
 | 🪙 Gate.io 交易所 | `12` 条 | `gate` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gate.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gate.list) |
-| ⛓️ Web3 钱包与基础设施 | `161` 条 | `crypto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/crypto.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/crypto.list) |
+| Crypto | `161` 条 | `crypto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/crypto.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/crypto.list) |
 
 #### 🎬 海外流媒体与短视频
 
@@ -161,7 +161,7 @@
 | `09` | 🪙 Bybit 交易所 | `22` 条 | `bybit` | [查看文件](rule/QuantumultX/bybit.list) |
 | `10` | 🪙 Bitget 交易所 | `5` 条 | `bitget` | [查看文件](rule/QuantumultX/bitget.list) |
 | `11` | 🪙 Gate.io 交易所 | `12` 条 | `gate` | [查看文件](rule/QuantumultX/gate.list) |
-| `12` | ⛓️ Web3 钱包与基础设施 | `161` 条 | `crypto` | [查看文件](rule/QuantumultX/crypto.list) |
+| `12` | Crypto | `161` 条 | `crypto` | [查看文件](rule/QuantumultX/crypto.list) |
 | `13` | 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [查看文件](rule/QuantumultX/youtube.list) |
 | `14` | 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [查看文件](rule/QuantumultX/netflix.list) |
 | `15` | 🎵 TikTok 国际版短视频 | `35` 条 | `TikTok` | [查看文件](rule/QuantumultX/tiktok.list) |
