@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-13 16:26:01 (UTC+8)
+# 更新时间: 2026-12-14 15:13:27 (UTC+8)
 
 DOMAIN-SUFFIX,umiwi.com,DIRECT
 DOMAIN,app.adjust.com,DIRECT
@@ -291274,6 +291274,18 @@ DOMAIN-SUFFIX,prodregistryv2.org,AI
 DOMAIN-SUFFIX,intercom.io,AI
 DOMAIN-SUFFIX,intercomcdn.com,AI
 DOMAIN-SUFFIX,browser-intake-us5-datadoghq.com,AI
+DOMAIN-SUFFIX,meta.ai,AI
+DOMAIN-SUFFIX,meta.com,AI
+DOMAIN-SUFFIX,muse.ai,AI
+DOMAIN-SUFFIX,museai.studio,AI
+DOMAIN-SUFFIX,facebook.com,AI
+DOMAIN-SUFFIX,facebook.net,AI
+DOMAIN-SUFFIX,fb.com,AI
+DOMAIN-SUFFIX,fbcdn.net,AI
+DOMAIN-SUFFIX,fbsbx.com,AI
+DOMAIN-SUFFIX,messenger.com,AI
+DOMAIN-SUFFIX,m.me,AI
+DOMAIN-KEYWORD,facebook,AI
 DOMAIN-SUFFIX,okex.com,okx
 DOMAIN-SUFFIX,oklink.com,okx
 DOMAIN-SUFFIX,okx.com,okx
@@ -293548,7 +293560,6 @@ DOMAIN-SUFFIX,max.com,海外视频
 DOMAIN-SUFFIX,maxgo.com,海外视频
 DOMAIN-SUFFIX,media-amazon.com,海外视频
 DOMAIN-SUFFIX,meridian.net,海外视频
-DOMAIN-SUFFIX,meta.ai,海外视频
 DOMAIN-SUFFIX,mewatch.sg,海外视频
 DOMAIN-SUFFIX,mickey.tv,海外视频
 DOMAIN-SUFFIX,mistral.ai,海外视频
@@ -302188,16 +302199,5 @@ IP-CIDR6,2a0b:b580::/48,DIRECT
 IP-CIDR6,2a0b:b581::/48,DIRECT
 IP-CIDR6,2a0b:b582::/48,DIRECT
 IP-CIDR6,2a0b:b583::/48,DIRECT
-DOMAIN-SUFFIX,meta.com,AI
-DOMAIN-SUFFIX,muse.ai,AI
-DOMAIN-SUFFIX,museai.studio,AI
-DOMAIN-SUFFIX,facebook.com,AI
-DOMAIN-SUFFIX,facebook.net,AI
-DOMAIN-SUFFIX,fb.com,AI
-DOMAIN-SUFFIX,fbcdn.net,AI
-DOMAIN-SUFFIX,fbsbx.com,AI
-DOMAIN-SUFFIX,messenger.com,AI
-DOMAIN-SUFFIX,m.me,AI
-DOMAIN-KEYWORD,facebook,AI
 GEOIP,CN,DIRECT
 FINAL,兜底分流

@@ -9,6 +9,7 @@ Wang47 Quantumult X 全动态规则编译与自检交付引擎 (Pro 旗舰精简
 4. 全量集成包 all.list 标准三段式转译与按优先级全局去重 + 交付前强校验
 """
 
+import json
 import os
 import re
 import shutil
@@ -26,7 +27,7 @@ HTTP_HEADERS = {
 
 VALID_RULE_TYPES = {
     "HOST", "HOST-SUFFIX", "HOST-KEYWORD", "HOST-WILDCARD",
-    "IP-CIDR", "IP-CIDR6", "IP-ASN", "GEOIP", "USER-AGENT"
+    "IP-CIDR", "IP-CIDR6", "IP6-CIDR", "IP-ASN", "GEOIP", "USER-AGENT"
 }
 
 TYPE_NORMALIZE = {
@@ -35,7 +36,8 @@ TYPE_NORMALIZE = {
     "DOMAIN-KEYWORD": "HOST-KEYWORD",
     "HOST_SUFFIX": "HOST-SUFFIX",
     "HOST_KEYWORD": "HOST-KEYWORD",
-    "IP6-CIDR": "IP-CIDR6",
+    "IP-CIDR6": "IP6-CIDR",
+    "IP6-CIDR": "IP6-CIDR",
 }
 
 
@@ -58,6 +60,40 @@ def write_file(path, content):
         os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         f.write(content)
+
+
+def write_if_substantive_changed(path, new_content, normalize_fn=None):
+    """仅当实质内容发生变更（忽略动态时间戳/缓存版本号）时才写入，避免产生空提交"""
+    normalized_new = new_content.rstrip() + "\n"
+    if os.path.exists(path):
+        try:
+            with open(path, "r", encoding="utf-8", errors="ignore") as f:
+                old_content = f.read()
+            cmp_old = normalize_fn(old_content) if normalize_fn else old_content
+            cmp_new = normalize_fn(normalized_new) if normalize_fn else normalized_new
+            if cmp_old == cmp_new:
+                return False
+        except Exception:
+            pass
+    write_file(path, normalized_new)
+    return True
+
+
+def _strip_update_time(text):
+    return re.sub(r"^# 更新时间:.*$", "# 更新时间: <TIMESTAMP>", text, flags=re.M)
+
+
+def _strip_qx_dynamic_tokens(text):
+    text = re.sub(r"^# Wang47 Quantumult X 动态配置.*$", "# Wang47 Quantumult X 动态配置", text, flags=re.M)
+    return re.sub(r"\?v=\d+", "?v=0", text)
+
+
+def _strip_sr_dynamic_tokens(text):
+    return re.sub(r"^# Wang47 Shadowrocket 动态配置.*$", "# Wang47 Shadowrocket 动态配置", text, flags=re.M)
+
+
+def _strip_readme_sync_time(text):
+    return re.sub(r"(<!-- SYNC_TIME_START -->).*?(<!-- SYNC_TIME_END -->)", r"\g<1><TIMESTAMP>\g<2>", text)
 
 
 def normalize_rule_line(raw_line):
@@ -90,21 +126,27 @@ def count_valid_rules(text):
 
 
 def safe_update_rule_file(path, new_content, min_ratio=0.5):
-    """防降级写入保护：禁止空数据覆盖，禁止上游异常缩水(>50%)降级覆盖本地高质量规则库"""
+    """防降级写入保护：禁止空数据覆盖，禁止上游异常缩水(>50%)降级覆盖本地高质量规则库。
+    返回状态: 'updated' | 'unchanged' | 'blocked' | 'empty'
+    """
     new_cnt = count_valid_rules(new_content)
     if new_cnt == 0:
-        return False
+        return "empty"
+    normalized_new = new_content.rstrip() + "\n"
     if os.path.exists(path):
         try:
             with open(path, "r", encoding="utf-8", errors="ignore") as f:
-                old_cnt = count_valid_rules(f.read())
+                old_content = f.read()
+            if old_content == normalized_new:
+                return "unchanged"
+            old_cnt = count_valid_rules(old_content)
             if old_cnt >= 10 and new_cnt < int(old_cnt * min_ratio):
                 print(f"⚠️ [防降级拦截] {path} 上游条数异常缩水 ({old_cnt} -> {new_cnt})，已保留本地高质量版本！")
-                return False
+                return "blocked"
         except Exception:
             pass
-    write_file(path, new_content.rstrip() + "\n")
-    return True
+    write_file(path, normalized_new)
+    return "updated"
 
 
 def extract_header_meta(file_path):
@@ -202,8 +244,9 @@ POLICY_MAPPING = {
 RULE_META = {
     "unbreak": ("🛡️ 节点防断流与系统修正", "direct", 1),
     "advertising": ("🚫 广告与行为追踪拦截", "reject", 2),
-    "gemini": ("✨ Gemini & Antigravity", "AI-Auto", 10),
-    "openai": ("🤖 OpenAI & Claude", "AI-Auto", 11),
+    "gemini": ("✨ Gemini & Antigravity", "AI", 10),
+    "openai": ("🤖 OpenAI & Claude", "AI", 11),
+    "muse": ("🎨 Muse AI & Meta", "AI", 12),
     "okx": ("🪙 欧易 OKX 交易所", "okx", 20),
     "binance": ("🪙 币安 Binance 交易所", "binance", 21),
     "bybit": ("🪙 Bybit 交易所", "bybit", 22),
@@ -358,7 +401,7 @@ def enhance_google_rules(raw_text):
         if s and not s.startswith(("#", ";")):
             parts = [p.strip() for p in s.split(",")]
             if len(parts) >= 2 and parts[0].upper() in ("IP-CIDR", "IP-CIDR6", "IP6-CIDR"):
-                rtype = "IP-CIDR6" if parts[0].upper() in ("IP-CIDR6", "IP6-CIDR") else "IP-CIDR"
+                rtype = "IP6-CIDR" if parts[0].upper() in ("IP-CIDR6", "IP6-CIDR") else "IP-CIDR"
                 pol = parts[2] if len(parts) >= 3 and parts[2].lower() != "no-resolve" else "Google"
                 out.append(f"{rtype},{parts[1]},{pol},no-resolve")
                 continue
@@ -379,7 +422,7 @@ def enhance_google_rules(raw_text):
 def build_all_list(qx_rule_dir="rule/QuantumultX", conf_path="Profiles/QuantumultX.conf"):
     """编译标准三段式 Quantumult X 全量懒人规则包 all.list（含优先级排序与全局去重）"""
     if not os.path.exists(qx_rule_dir):
-        return 0
+        return 0, False
     defined_policies = parse_defined_qx_policies(conf_path)
     policy_lookup = {p.lower(): p for p in defined_policies}
 
@@ -423,14 +466,18 @@ def build_all_list(qx_rule_dir="rule/QuantumultX", conf_path="Profiles/Quantumul
                     continue
                 seen_rules.add(dedup_key)
 
-                if rtype in ("IP-CIDR", "IP-CIDR6") and has_no_resolve:
+                if rtype in ("IP-CIDR", "IP-CIDR6", "IP6-CIDR") and has_no_resolve:
                     qx_master.append(f"{rtype},{target},{file_policy},no-resolve")
                 else:
                     qx_master.append(f"{rtype},{target},{file_policy}")
                 total_valid += 1
 
-    write_file(os.path.join(qx_rule_dir, "all.list"), "\n".join(qx_master) + "\n")
-    return total_valid
+    changed = write_if_substantive_changed(
+        os.path.join(qx_rule_dir, "all.list"),
+        "\n".join(qx_master) + "\n",
+        normalize_fn=_strip_update_time
+    )
+    return total_valid, changed
 
 
 def _fetch_single_target(name):
@@ -490,6 +537,13 @@ def _fetch_single_target(name):
 
 
 def compile_rules(skip_network=False):
+    report = {
+        "fetch_failures": [],
+        "downgrade_blocked": [],
+        "updated_rules": [],
+        "all_list_changed": False,
+        "total_rules": 0,
+    }
     if not skip_network:
         print("🚀 正在并发抓取并编译 Quantumult X 分流规则 (防降级保护已开启)...")
         acl4ssr_raw = fetch_data("https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/Cryptocurrency.list")
@@ -500,22 +554,38 @@ def compile_rules(skip_network=False):
                 if parsed:
                     rtype, target, _, _ = parsed
                     qx_lines.append(f"{rtype},{target},Crypto")
-            safe_update_rule_file("rule/QuantumultX/crypto.list", "\n".join(qx_lines))
+            st = safe_update_rule_file("rule/QuantumultX/crypto.list", "\n".join(qx_lines))
+            if st == "updated":
+                report["updated_rules"].append("crypto")
+            elif st == "blocked":
+                report["downgrade_blocked"].append("crypto")
+        else:
+            print("⚠️ [抓取失败] crypto (ACL4SSR)")
+            report["fetch_failures"].append("crypto")
 
         targets = [n for n in UPSTREAM_SYNC_TARGETS if n.lower() not in ("crypto", "googlemaps")]
         with ThreadPoolExecutor(max_workers=8) as pool:
             futures = {pool.submit(_fetch_single_target, name): name for name in targets}
             for fut in as_completed(futures):
+                orig_name = futures[fut]
                 fname, qx_content = fut.result()
-                if qx_content:
-                    safe_update_rule_file(f"rule/QuantumultX/{fname}.list", qx_content)
+                if qx_content and count_valid_rules(qx_content) > 0:
+                    st = safe_update_rule_file(f"rule/QuantumultX/{fname}.list", qx_content)
+                    if st == "updated":
+                        report["updated_rules"].append(fname)
+                    elif st == "blocked":
+                        report["downgrade_blocked"].append(fname)
+                else:
+                    print(f"⚠️ [抓取失败] {orig_name}")
+                    report["fetch_failures"].append(fname)
     else:
         # 即使离线编译也确保现有 google.list 完成新顶级域与 no-resolve 增强
         g_path = "rule/QuantumultX/google.list"
         if os.path.exists(g_path):
             with open(g_path, "r", encoding="utf-8", errors="ignore") as gf:
                 enhanced = enhance_google_rules(gf.read())
-            safe_update_rule_file(g_path, enhanced)
+            if safe_update_rule_file(g_path, enhanced) == "updated":
+                report["updated_rules"].append("google")
 
     maps_rules = [
         "HOST-SUFFIX,maps.google.com,GoogleMaps",
@@ -529,13 +599,17 @@ def compile_rules(skip_network=False):
         "HOST-KEYWORD,mapcontent,GoogleMaps",
         "HOST-KEYWORD,maps.gstatic.com,GoogleMaps"
     ]
-    safe_update_rule_file(
+    if safe_update_rule_file(
         "rule/QuantumultX/googlemaps.list",
         "\n".join(["# Google Maps 专用规则", "# tag: 🗺️ 谷歌地图与瓦片切片", "# policy: google", ""] + maps_rules)
-    )
+    ) == "updated":
+        report["updated_rules"].append("googlemaps")
 
-    total_all = build_all_list()
-    print(f"✅ 聚合规则 all.list 已生成并完成优先级去重（共 {total_all} 条标准规则）！")
+    total_all, all_changed = build_all_list()
+    report["total_rules"] = total_all
+    report["all_list_changed"] = all_changed
+    print(f"✅ 聚合规则 all.list 已校验（共 {total_all} 条标准规则，{'有更新' if all_changed else '无实质变动'}）！")
+    return report
 
 
 def host_used_by_rule(host, rules_text):
@@ -689,9 +763,21 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47"):
     else:
         conf_text = header_stamp + conf_text
 
-    write_file(qx_conf_path, conf_text.rstrip() + "\n")
-    shutil.copy(qx_conf_path, "QuantumultX.conf")
-    print(f"✅ Profiles/QuantumultX.conf 动态装配完成，共同步 {len(dynamic_tasks)} 项检测组件！")
+    changed = write_if_substantive_changed(
+        qx_conf_path,
+        conf_text.rstrip() + "\n",
+        normalize_fn=_strip_qx_dynamic_tokens
+    )
+    if changed or not os.path.exists("QuantumultX.conf"):
+        shutil.copy(qx_conf_path, "QuantumultX.conf")
+        print(f"✅ Profiles/QuantumultX.conf 动态装配完成，共同步 {len(dynamic_tasks)} 项检测组件！")
+    else:
+        with open(qx_conf_path, "r", encoding="utf-8") as f1, open("QuantumultX.conf", "r", encoding="utf-8") as f2:
+            if f1.read() != f2.read():
+                shutil.copy(qx_conf_path, "QuantumultX.conf")
+                changed = True
+        print("ℹ️ Profiles/QuantumultX.conf 无实质变动，跳过时间戳刷新。")
+    return changed
 
 
 VALID_SR_TYPES = {
@@ -705,6 +791,7 @@ QX_TO_SR_TYPE = {
     "HOST-KEYWORD": "DOMAIN-KEYWORD",
     "IP-CIDR": "IP-CIDR",
     "IP-CIDR6": "IP-CIDR6",
+    "IP6-CIDR": "IP-CIDR6",
     "IP-ASN": "IP-ASN",
     "GEOIP": "GEOIP",
     "USER-AGENT": "USER-AGENT",
@@ -714,7 +801,7 @@ QX_TO_SR_TYPE = {
 def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir="rule/Shadowrocket", conf_path="Profiles/QuantumultX.conf"):
     """以 QX 规则为唯一源头，自动编译生成 Shadowrocket 独立规则集与全量规则包"""
     if not os.path.exists(qx_rule_dir):
-        return 0
+        return 0, False
     os.makedirs(sr_rule_dir, exist_ok=True)
     defined_policies = parse_defined_qx_policies(conf_path)
     policy_lookup = {p.lower(): p for p in defined_policies}
@@ -742,6 +829,7 @@ def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir
     seen_rules = set()
     total_valid = 0
 
+    any_sr_changed = False
     for stem in sorted_stems:
         qx_path = os.path.join(qx_rule_dir, f"{stem}.list")
         sr_path = os.path.join(sr_rule_dir, f"{stem}.list")
@@ -780,15 +868,21 @@ def convert_qx_rules_to_shadowrocket(qx_rule_dir="rule/QuantumultX", sr_rule_dir
                         sr_master.append(f"{sr_type},{target},{sr_policy}")
                     total_valid += 1
 
-        write_file(sr_path, "\n".join(sr_lines) + "\n")
+        if write_if_substantive_changed(sr_path, "\n".join(sr_lines) + "\n"):
+            any_sr_changed = True
 
     sr_master.extend([
         "GEOIP,CN,DIRECT",
         "FINAL,兜底分流"
     ])
-    write_file(os.path.join(sr_rule_dir, "all.list"), "\n".join(sr_master) + "\n")
-    print(f"✅ Shadowrocket 规则集同步完成（共 {len(sorted_stems)} 份独立规则 + all.list {total_valid} 条）！")
-    return total_valid
+    master_changed = write_if_substantive_changed(
+        os.path.join(sr_rule_dir, "all.list"),
+        "\n".join(sr_master) + "\n",
+        normalize_fn=_strip_update_time
+    )
+    any_sr_changed = any_sr_changed or master_changed
+    print(f"✅ Shadowrocket 规则集校验完成（共 {len(sorted_stems)} 份独立规则 + all.list {total_valid} 条，{'有更新' if any_sr_changed else '无实质变动'}）！")
+    return total_valid, any_sr_changed
 
 
 def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
@@ -978,15 +1072,51 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47"):
             ""
         ])
 
-    write_file(sr_conf_path, "\n".join(sr_conf_lines))
-    shutil.copy(sr_conf_path, "Shadowrocket.conf")
-    print(f"✅ Profiles/Shadowrocket.conf 自动装配完成（同步 {len(sr_biz_groups)} 个业务组 + {len(sr_region_groups)} 个地区池）！")
+    changed = write_if_substantive_changed(
+        sr_conf_path,
+        "\n".join(sr_conf_lines),
+        normalize_fn=_strip_sr_dynamic_tokens
+    )
+    if changed or not os.path.exists("Shadowrocket.conf"):
+        shutil.copy(sr_conf_path, "Shadowrocket.conf")
+        print(f"✅ Profiles/Shadowrocket.conf 自动装配完成（同步 {len(sr_biz_groups)} 个业务组 + {len(sr_region_groups)} 个地区池）！")
+    else:
+        with open(sr_conf_path, "r", encoding="utf-8") as f1, open("Shadowrocket.conf", "r", encoding="utf-8") as f2:
+            if f1.read() != f2.read():
+                shutil.copy(sr_conf_path, "Shadowrocket.conf")
+                changed = True
+        print("ℹ️ Profiles/Shadowrocket.conf 无实质变动，跳过时间戳刷新。")
+    return changed
 
 
 def validate_deliverables(conf_path="QuantumultX.conf", all_list_path="rule/QuantumultX/all.list"):
-    """交付前强校验：确保主配置与全量规则包不存在任何未定义策略引用"""
+    """交付前强校验：确保主配置、优先级元数据、单规则文件与全量包无悬空/遗漏/语法错误"""
     defined = parse_defined_qx_policies(conf_path)
     errors = []
+
+    # 校验所有生效中的规则文件均已登记 RULE_META 顺位，且无不可解析的非法行
+    qx_rule_dir = os.path.dirname(all_list_path) or "rule/QuantumultX"
+    if os.path.exists(qx_rule_dir):
+        for fn in sorted(os.listdir(qx_rule_dir)):
+            if not fn.endswith(".list") or fn.lower() == "all.list":
+                continue
+            stem = fn[:-5]
+            if stem.lower() in DEPRECATED_RULES:
+                continue
+            if stem.lower() not in RULE_META:
+                errors.append(f"{qx_rule_dir}/{fn} 未在 RULE_META 注册优先级顺位")
+            fp = os.path.join(qx_rule_dir, fn)
+            with open(fp, "r", encoding="utf-8", errors="ignore") as rf:
+                for idx, raw_line in enumerate(rf, 1):
+                    s = raw_line.strip()
+                    if not s or s.startswith(("#", ";", "//")):
+                        continue
+                    if normalize_rule_line(s) is None:
+                        errors.append(f"{fp}:L{idx} 规则语法无法解析: {s}")
+                        if len(errors) > 10:
+                            break
+            if len(errors) > 10:
+                break
 
     with open(conf_path, "r", encoding="utf-8") as f:
         for idx, line in enumerate(f, 1):
@@ -1059,13 +1189,14 @@ def validate_deliverables(conf_path="QuantumultX.conf", all_list_path="rule/Quan
     print("🛡️ 双端交付前完整性强校验 100% 通过（QX + Shadowrocket 零悬空策略组、零残缺规则）！")
 
 
-def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.md", repo_user="Mygodsss", repo_name="wang47"):
+def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.md", repo_user="Mygodsss", repo_name="wang47", force_time_update=False):
     if not os.path.exists(readme_path):
-        return
+        return False
     tz = timezone(timedelta(hours=8))
     now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
     with open(readme_path, "r", encoding="utf-8") as f:
-        text = f.read()
+        old_text = f.read()
+    text = old_text
 
     all_cnt = 0
     all_list_file = os.path.join(qx_rule_dir, "all.list")
@@ -1183,17 +1314,45 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
     if "tracker.png" not in text:
         text = text.rstrip() + '\n\n<img src="https://tg-bot-controller.mygods.workers.dev/tracker.png" width="0" height="0" style="display:none;" />\n'
 
+    if not force_time_update and _strip_readme_sync_time(old_text) == _strip_readme_sync_time(text):
+        print("ℹ️ README.md 数据与表格无实质变动，跳过时间戳刷新。")
+        return False
+
     write_file(readme_path, text)
     print(f"🎉 README.md 旗舰门面动态渲染完成，实时聚合 {all_cnt:,} 条规则与 {len(tools)} 项体检组件！")
+    return True
 
 
 if __name__ == "__main__":
-    import sys as _sys
-    skip_net = "--local-only" in _sys.argv
-    compile_rules(skip_network=skip_net)
-    assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47")
-    convert_qx_rules_to_shadowrocket()
-    assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47")
+    import argparse as _argparse
+    parser = _argparse.ArgumentParser()
+    parser.add_argument("--local-only", action="store_true", help="跳过远程抓包，仅做本地编译与校验")
+    parser.add_argument("--report-json", default=os.environ.get("SYNC_REPORT_PATH", ""), help="输出执行报告 JSON 路径")
+    args = parser.parse_args()
+
+    compile_report = compile_rules(skip_network=args.local_only)
+    qx_changed = assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47")
+    _, sr_rules_changed = convert_qx_rules_to_shadowrocket()
+    sr_conf_changed = assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47")
     validate_deliverables()
-    update_readme_markdown()
+
+    substantive_changed = bool(
+        compile_report["updated_rules"]
+        or compile_report["all_list_changed"]
+        or qx_changed
+        or sr_rules_changed
+        or sr_conf_changed
+    )
+    readme_changed = update_readme_markdown(force_time_update=substantive_changed)
+    substantive_changed = substantive_changed or readme_changed
+
+    compile_report["substantive_changed"] = substantive_changed
+    compile_report["qx_conf_changed"] = qx_changed
+    compile_report["sr_rules_changed"] = sr_rules_changed
+    compile_report["sr_conf_changed"] = sr_conf_changed
+    compile_report["readme_changed"] = readme_changed
+
+    if args.report_json:
+        write_file(args.report_json, json.dumps(compile_report, ensure_ascii=False, indent=2) + "\n")
+
     print("\n🚀 [All Done] Wang47 双端全动态规则与自检引擎执行完毕！")
