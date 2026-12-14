@@ -226,31 +226,29 @@
 
 ---
 
-## ⚙️ 自动化同步原理与维护速查
+## ⚙️ 流向框架图与维护原理
 
-<details>
-<summary><b>🧭 点击展开：仓库流向框架图与日常修改对照表</b></summary>
-<br>
+**一句话看懂：** 平时只管改 **Quantumult X 的源头配置、规则和重写模块**，剩下的全由脚本自动抓取、检查、翻译成小火箭格式并更新本页，千万不要直接改自动生成的成品文件。
 
 ```mermaid
 flowchart LR
-    subgraph IN["1. 触发入口与人工源头（只改这里）"]
-        T["定时 / 推代码 / TG 遥控\n(auto_sync.yml)"]
-        UP["上游规则库\n(blackmatrix7 / ACL4SSR)"]
-        QX_SRC["Profiles/QuantumultX.conf\n(策略组 / DNS / 本地兜底)"]
-        RULE_SRC["rule/QuantumultX/*.list\n(分流规则唯一源头)"]
-        RW_SRC["rewrite/QuantumultX/\n(去广告重写与 JS)"]
+    subgraph IN["1. 谁来触发 & 从哪拿内容"]
+        T["每天凌晨4点自动跑\n或改代码后自动触发"]
+        UP["网上公开规则库\n(每天自动拉最新)"]
+        QX_SRC["主配置底板\nProfiles/QuantumultX.conf"]
+        RULE_SRC["分流规则源头\nrule/QuantumultX/*.list"]
+        RW_SRC["去广告重写模块\nrewrite/QuantumultX/"]
     end
 
-    subgraph ENGINE["2. 自动化处理引擎"]
-        CTL["Scripts/controller.py\n(本地快捷重编 build-all)"]
-        SYNC["Scripts/sync_all.py\n① 并发抓规则 + 防缩水熔断\n② 排顺位去重 + 强校验\n③ 转译小火箭 + 刷文档"]
+    subgraph ENGINE["2. 自动加工中心"]
+        CTL["手动快捷重编\nScripts/controller.py"]
+        SYNC["自动总管 Scripts/sync_all.py\n① 拉规则(防缩水)\n② 排顺位 + 查错\n③ 转小火箭 + 刷文档"]
     end
 
-    subgraph OUT["3. 自动生成成品（勿手动修改）"]
-        QX_OUT["QuantumultX.conf\n+ rule/QuantumultX/all.list"]
-        SR_OUT["Profiles/Shadowrocket.conf\n+ Shadowrocket.conf\n+ rule/Shadowrocket/"]
-        DOC_OUT["README.md 数据表格\n+ Telegram 状态汇报"]
+    subgraph OUT["3. 自动生成的成品（别手改）"]
+        QX_OUT["QX 成品配置与总表\nQuantumultX.conf\n+ rule/QuantumultX/all.list"]
+        SR_OUT["小火箭全家桶\nShadowrocket.conf\n+ rule/Shadowrocket/"]
+        DOC_OUT["刷新本页数据表\n+ TG 状态汇报"]
     end
 
     T --> SYNC
@@ -264,14 +262,15 @@ flowchart LR
     SYNC --> DOC_OUT
 ```
 
-| 你想改什么 | 去改哪个文件 | 说明 |
-| :--- | :--- | :--- |
-| 改策略组、节点正则、DNS、兜底规则 | `Profiles/QuantumultX.conf` | 修改后引擎会自动同步给小火箭 |
-| 改规则前后顺序、增减上游同步源 | `Scripts/sync_all.py` | 改 `RULE_META` 与 `UPSTREAM_SYNC_TARGETS` |
-| 增删某项具体分流域名或 IP | `rule/QuantumultX/*.list` | 直接编辑对应业务列表后跑 `controller.py --action build-all` |
-| 根目录 `.conf`、`all.list`、小火箭目录 | **不要手动改** | 每次跑脚本都会被自动覆盖 |
+**以后要改东西，对照下面这张表找文件：**
 
-</details>
+| 你想做什么 | 去改哪个地方 | 注意事项 |
+| :--- | :--- | :--- |
+| 改代理分组、测速、DNS、兜底规则 | `Profiles/QuantumultX.conf` | 只改这里，小火箭配置会自动跟着变 |
+| 给某个 App 或网站加减分流规则 | `rule/QuantumultX/*.list` | 改完提交就会自动重编（本地改才需跑 `controller.py`） |
+| 增删某个 App 去广告或重写模块 | `rewrite/QuantumultX/` | 增删后在 `sync_all.py` 的 `REWRITE_META` 登记名称和开关 |
+| 调整规则先后顺序、增减网上同步源 | `Scripts/sync_all.py` | 改顺位表 `RULE_META` 或抓取名单 `UPSTREAM_SYNC_TARGETS` |
+| 根目录 `.conf`、`all.list`、小火箭目录 | **全部不要手动改** | 每次运行都会被脚本自动覆盖 |
 
 ---
 
