@@ -1,22 +1,28 @@
 # ==========================================================
-# Quantumult X 精选分流规则：Muse AI & Meta (含 Facebook 登录鉴权)
 # tag: 🎨 Muse AI & Meta
-# policy: AI-Auto
-# 涵盖：Meta Muse (meta.ai / meta.com) · Muse AI 创作平台 · Facebook 账号生态
+# policy: Muse
+# priority: 15
+# upstream: local
+# 涵盖：Meta Muse (含沙盒 VM 与产物预览) · Meta AI · Facebook 账号鉴权
 # ==========================================================
 
 # 1. Muse & Meta AI 核心域名
 HOST-SUFFIX,meta.ai,Muse
 HOST-SUFFIX,meta.com,Muse
 HOST-SUFFIX,muse.ai,Muse
-HOST-SUFFIX,museai.studio,Muse
+HOST-SUFFIX,metaaivm.com,Muse
+HOST-SUFFIX,metaaiusercontent.com,Muse
+HOST-SUFFIX,atmeta.com,Muse
+HOST-SUFFIX,vibes.ai,Muse
+HOST-SUFFIX,llama.com,Muse
+HOST-SUFFIX,llamameta.net,Muse
 
 # 2. Facebook 登录验证与静态资源 CDN
 HOST-SUFFIX,facebook.com,Muse
 HOST-SUFFIX,facebook.net,Muse
 HOST-SUFFIX,fb.com,Muse
+HOST-SUFFIX,fb.me,Muse
 HOST-SUFFIX,fbcdn.net,Muse
 HOST-SUFFIX,fbsbx.com,Muse
 HOST-SUFFIX,messenger.com,Muse
 HOST-SUFFIX,m.me,Muse
-HOST-KEYWORD,facebook,Muse
