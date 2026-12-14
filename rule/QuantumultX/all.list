@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-14 18:01:44 (UTC+8)
+# 更新时间: 2026-12-14 18:04:11 (UTC+8)
 
 HOST-SUFFIX,antigravity.google,AI-Auto
 HOST-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -1161,18 +1161,56 @@ HOST-SUFFIX,okx.com,okx
 HOST-SUFFIX,okx.com.cdn.cloudflare.net,okx
 HOST-SUFFIX,xlayer.tech,okx
 HOST-KEYWORD,okx,okx
-HOST-SUFFIX,appsflayer.com,binance
+HOST,zftksc.cdn-settings.appsflyersdk.com,binance
+HOST,zftksc.launches.appsflyersdk.com,binance
+HOST-SUFFIX,binance.cc,binance
+HOST-SUFFIX,binance.charity,binance
 HOST-SUFFIX,binance.cloud,binance
+HOST-SUFFIX,binance.co,binance
 HOST-SUFFIX,binance.com,binance
+HOST-SUFFIX,binance.im,binance
+HOST-SUFFIX,binance.info,binance
 HOST-SUFFIX,binance.me,binance
+HOST-SUFFIX,binance.net,binance
+HOST-SUFFIX,binance.org,binance
+HOST-SUFFIX,binance.us,binance
+HOST-SUFFIX,binance.vision,binance
+HOST-SUFFIX,binanceapi.com,binance
 HOST-SUFFIX,binancecnt.com,binance
-HOST-SUFFIX,binancefuture.com,binance
+HOST-SUFFIX,binanceru.net,binance
+HOST-SUFFIX,binancezh.be,binance
+HOST-SUFFIX,binancezh.biz,binance
+HOST-SUFFIX,binancezh.cc,binance
+HOST-SUFFIX,binancezh.co,binance
+HOST-SUFFIX,binancezh.com,binance
+HOST-SUFFIX,binancezh.info,binance
+HOST-SUFFIX,binancezh.ink,binance
+HOST-SUFFIX,binancezh.kim,binance
+HOST-SUFFIX,binancezh.link,binance
+HOST-SUFFIX,binancezh.live,binance
+HOST-SUFFIX,binancezh.mobi,binance
+HOST-SUFFIX,binancezh.net,binance
+HOST-SUFFIX,binancezh.pro,binance
+HOST-SUFFIX,binancezh.sh,binance
+HOST-SUFFIX,binancezh.top,binance
+HOST-SUFFIX,bmwweb.solutions,binance
+HOST-SUFFIX,bnappweb.academy,binance
+HOST-SUFFIX,bnappweb.black,binance
 HOST-SUFFIX,bnappzh.co,binance
+HOST-SUFFIX,bnappzh.com,binance
+HOST-SUFFIX,bnappzh.mobi,binance
 HOST-SUFFIX,bnbstatic.com,binance
-HOST-SUFFIX,bnbzh.ac,binance
 HOST-SUFFIX,bntrace.com,binance
+HOST-SUFFIX,bsappapi.cc,binance
+HOST-SUFFIX,bsappapi.com,binance
+HOST-SUFFIX,bscdnweb.com,binance
+HOST-SUFFIX,nftstatic.com,binance
 HOST-SUFFIX,saasexch.cc,binance
+HOST-SUFFIX,saasexch.co,binance
 HOST-SUFFIX,saasexch.com,binance
+HOST-SUFFIX,saasexch.info,binance
+HOST-SUFFIX,saasexch.io,binance
+HOST-KEYWORD,binance,binance
 HOST-SUFFIX,bybit.com,bybit
 HOST-SUFFIX,bybit-global.com,bybit
 HOST-SUFFIX,bytick.com,bybit

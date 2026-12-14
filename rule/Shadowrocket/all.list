@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-14 18:01:44 (UTC+8)
+# 更新时间: 2026-12-14 18:04:11 (UTC+8)
 
 DOMAIN-SUFFIX,antigravity.google,AI-Auto
 DOMAIN-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -1161,18 +1161,56 @@ DOMAIN-SUFFIX,okx.com,okx
 DOMAIN-SUFFIX,okx.com.cdn.cloudflare.net,okx
 DOMAIN-SUFFIX,xlayer.tech,okx
 DOMAIN-KEYWORD,okx,okx
-DOMAIN-SUFFIX,appsflayer.com,binance
+DOMAIN,zftksc.cdn-settings.appsflyersdk.com,binance
+DOMAIN,zftksc.launches.appsflyersdk.com,binance
+DOMAIN-SUFFIX,binance.cc,binance
+DOMAIN-SUFFIX,binance.charity,binance
 DOMAIN-SUFFIX,binance.cloud,binance
+DOMAIN-SUFFIX,binance.co,binance
 DOMAIN-SUFFIX,binance.com,binance
+DOMAIN-SUFFIX,binance.im,binance
+DOMAIN-SUFFIX,binance.info,binance
 DOMAIN-SUFFIX,binance.me,binance
+DOMAIN-SUFFIX,binance.net,binance
+DOMAIN-SUFFIX,binance.org,binance
+DOMAIN-SUFFIX,binance.us,binance
+DOMAIN-SUFFIX,binance.vision,binance
+DOMAIN-SUFFIX,binanceapi.com,binance
 DOMAIN-SUFFIX,binancecnt.com,binance
-DOMAIN-SUFFIX,binancefuture.com,binance
+DOMAIN-SUFFIX,binanceru.net,binance
+DOMAIN-SUFFIX,binancezh.be,binance
+DOMAIN-SUFFIX,binancezh.biz,binance
+DOMAIN-SUFFIX,binancezh.cc,binance
+DOMAIN-SUFFIX,binancezh.co,binance
+DOMAIN-SUFFIX,binancezh.com,binance
+DOMAIN-SUFFIX,binancezh.info,binance
+DOMAIN-SUFFIX,binancezh.ink,binance
+DOMAIN-SUFFIX,binancezh.kim,binance
+DOMAIN-SUFFIX,binancezh.link,binance
+DOMAIN-SUFFIX,binancezh.live,binance
+DOMAIN-SUFFIX,binancezh.mobi,binance
+DOMAIN-SUFFIX,binancezh.net,binance
+DOMAIN-SUFFIX,binancezh.pro,binance
+DOMAIN-SUFFIX,binancezh.sh,binance
+DOMAIN-SUFFIX,binancezh.top,binance
+DOMAIN-SUFFIX,bmwweb.solutions,binance
+DOMAIN-SUFFIX,bnappweb.academy,binance
+DOMAIN-SUFFIX,bnappweb.black,binance
 DOMAIN-SUFFIX,bnappzh.co,binance
+DOMAIN-SUFFIX,bnappzh.com,binance
+DOMAIN-SUFFIX,bnappzh.mobi,binance
 DOMAIN-SUFFIX,bnbstatic.com,binance
-DOMAIN-SUFFIX,bnbzh.ac,binance
 DOMAIN-SUFFIX,bntrace.com,binance
+DOMAIN-SUFFIX,bsappapi.cc,binance
+DOMAIN-SUFFIX,bsappapi.com,binance
+DOMAIN-SUFFIX,bscdnweb.com,binance
+DOMAIN-SUFFIX,nftstatic.com,binance
 DOMAIN-SUFFIX,saasexch.cc,binance
+DOMAIN-SUFFIX,saasexch.co,binance
 DOMAIN-SUFFIX,saasexch.com,binance
+DOMAIN-SUFFIX,saasexch.info,binance
+DOMAIN-SUFFIX,saasexch.io,binance
+DOMAIN-KEYWORD,binance,binance
 DOMAIN-SUFFIX,bybit.com,bybit
 DOMAIN-SUFFIX,bybit-global.com,bybit
 DOMAIN-SUFFIX,bytick.com,bybit
