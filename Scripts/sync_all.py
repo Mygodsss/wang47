@@ -320,11 +320,11 @@ POLICY_MAPPING = {
 }
 
 RULE_META = {
-    "unbreak": ("🛡️ 节点防断流与系统修正", "direct", 1),
-    "advertising": ("🚫 广告与行为追踪拦截", "reject", 2),
     "gemini": ("✨ Gemini & Antigravity", "AI-Auto", 10),
     "openai": ("🤖 OpenAI & Claude", "AI-Auto", 11),
     "muse": ("🎨 Muse AI & Meta", "AI-Auto", 12),
+    "unbreak": ("🛡️ 节点防断流与系统修正", "direct", 14),
+    "advertising": ("🚫 广告与行为追踪拦截 (秋风轻量)", "reject", 15),
     "okx": ("🪙 欧易 OKX 交易所", "okx", 20),
     "binance": ("🪙 币安 Binance 交易所", "binance", 21),
     "bybit": ("🪙 Bybit 交易所", "bybit", 22),
@@ -639,6 +639,7 @@ def compile_rules(skip_network=False):
         "fetch_failures": [],
         "downgrade_blocked": [],
         "updated_rules": [],
+        "local_locked": [],
         "all_list_changed": False,
         "total_rules": 0,
     }
@@ -753,6 +754,20 @@ def compile_rules(skip_network=False):
             report["updated_rules"].append("googlemaps")
 
     total_all, all_changed = build_all_list()
+    # 统计所有未参与联网抓取的本地锁定/固定规则，供 CI 与 TG 汇报
+    if os.path.exists(qx_rule_dir):
+        dyn_lower = {k.lower() for k in dynamic_upstreams}
+        up_lower = {x.lower() for x in UPSTREAM_SYNC_TARGETS}
+        for fn in sorted(os.listdir(qx_rule_dir)):
+            if not fn.endswith(".list") or fn.lower() == "all.list":
+                continue
+            stem = fn[:-5]
+            low = stem.lower()
+            if low in DEPRECATED_RULES:
+                continue
+            if low in locked_locals or low == "googlemaps" or (low not in dyn_lower and low not in up_lower):
+                report["local_locked"].append(stem)
+
     report["total_rules"] = total_all
     report["all_list_changed"] = all_changed
     print(f"✅ 聚合规则 all.list 已校验（共 {total_all} 条标准规则，{'有更新' if all_changed else '无实质变动'}）！")

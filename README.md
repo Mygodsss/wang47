@@ -8,46 +8,37 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 16:47:04 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`302,254` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-14 17:24:02 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,252` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
 ---
 
-## 🚀 三步极速上手（懒人开箱即用）
+## 🚀 极速上手
 
-> ⚠️ **温馨提示**：导入全套配置会覆盖客户端当前配置，首次使用前建议先备份您原有的本地配置。
+> ⚠️ 导入全套配置会覆盖客户端当前配置，首次使用建议先备份。
 
-### 1️⃣ 一键导入全套主配置（按客户端二选一）
-
-- **Quantumult X 全套旗舰配置**（含交互体检面板 + 去广告重写）：
+- **Quantumult X 全套配置**（含交互体检 + 去广告重写）：
   ```text
   https://raw.githubusercontent.com/Mygodsss/wang47/main/Profiles/QuantumultX.conf
   ```
-- **Shadowrocket（小火箭）同款配置**（与 QX 策略组与分流规则实时同步）：
+- **Shadowrocket（小火箭）同款配置**（策略组与分流实时同步）：
   ```text
   https://raw.githubusercontent.com/Mygodsss/wang47/main/Profiles/Shadowrocket.conf
   ```
 
 <details>
-<summary><b>📦 仅需单文件全量分流规则？点此展开（需本机配置含同名策略组）</b></summary>
+<summary><b>📦 仅需单文件全量规则？点此展开（需本机含同名策略组）</b></summary>
 <br>
 
-- **Quantumult X 全量规则包**：`https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/all.list`
-- **Shadowrocket 全量规则包**：`https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/all.list`
-
-*(⚠️ 注意：全量包内已绑定 `AI-Auto`、`海外视频`、`全球代理` 等策略组名，建议优先直接使用上方完整主配置。)*
+- **Quantumult X**：`https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/all.list`
+- **Shadowrocket**：`https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/all.list`
 
 </details>
 
-### 2️⃣ 接入您的节点订阅
-在 Quantumult X **「节点资源」** 中添加您自用的机场订阅链接，配置会自动按地区正则完成智能归类、测速优选，并自动剔除“剩余流量 / 到期说明”等无效占位节点。
-
-### 3️⃣ 按需切换策略与开启净化
-所有业务策略组均内置 **`direct`（直连）** 与多地区选项：
-- **国内常用生态**（`苹果服务`、`兜底分流`）默认优先走 `direct` 直连保障速度，需跨区时在首页点一下即可秒切；
-- **海外刚需服务**（`AI-Auto`、五大交易所、`海外视频`、`telegram`、`google`）默认走对应优选通道，开箱即连；
-- 如需应用去广告净化，生成并信任 **MitM CA 证书** 后开启「重写」与「MitM」总开关即可。
+**导入后只需 2 步：**
+1. 在 **「节点资源」** 添加机场订阅，配置会自动按地区归类测速并剔除流量/到期提示节点；
+2. 首页所有策略组均可一键切 `direct` 或指定地区；如需去广告，安装并信任 **MitM CA 证书** 后开启「重写」与「MitM」总开关即可。
 
 ---
 
@@ -67,9 +58,11 @@
 
 ---
 
-## 🌐 精细化业务分流矩阵
+## 🌐 业务分流与优先级清单
 
-所有分流规则严格遵循 **「规则统一归队业务组、绝不跨级绑死底层节点池」** 的三层架构，您也可按需单独挑取任意模块的直链订阅：
+<details>
+<summary><b>🗂️ 点击展开：查看 35 项分流规则分类订阅直链（QX / 小火箭）</b></summary>
+<br>
 
 <!-- ROUTING_CATS_START -->
 #### 🤖 前沿 AI 与智能体
@@ -79,7 +72,7 @@
 | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gemini.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gemini.list) |
 | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/openai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/openai.list) |
 | 🎨 Muse AI & Meta | `12` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/muse.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/muse.list) |
-| ⚡ 其他海外 AI (Grok · Cursor · Perplexity · Poe · OpenRouter 等) | `60` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/otherai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/otherai.list) |
+| ⚡ Other AI (Grok/Cursor/Poe) | `60` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/otherai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/otherai.list) |
 
 #### 🪙 Web3 与加密货币
 
@@ -138,15 +131,17 @@
 | 🍎 苹果官方生态服务 | `1,880` 条 | `苹果服务` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/apple.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/apple.list) |
 | 🏦 香港银行与金融直连 | `39` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/hkbanks.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/hkbanks.list) |
 | 💬 微信与腾讯直连通信 | `43` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/wechat.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/wechat.list) |
-| 🛡️ 节点防断流与系统修正 | `32` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/unbreak.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/unbreak.list) |
+| 🛡️ 节点防断流与系统修正 | `16` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/unbreak.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/unbreak.list) |
 | 🇨🇳 大陆直连域名大合集 | `3,753` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/china.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/china.list) |
 
 #### 🚫 隐私与广告追踪过滤
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| 🚫 广告与行为追踪拦截 | `291,159` 条 | `reject` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/advertising.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/advertising.list) |
+| 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/advertising.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/advertising.list) |
 <!-- ROUTING_CATS_END -->
+
+</details>
 
 <details>
 <summary><b>📋 点击展开：查看全量 35 项规则执行优先级顺序总表</b></summary>
@@ -155,12 +150,12 @@
 <!-- RULE_TABLE_START -->
 | 匹配顺位 | 分流业务标签 | 规则行数 | 默认绑定策略 | 仓库路径 |
 | :---: | :--- | :---: | :---: | :---: |
-| `01` | 🛡️ 节点防断流与系统修正 | `32` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
-| `02` | 🚫 广告与行为追踪拦截 | `291,159` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
-| `03` | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/gemini.list) |
-| `04` | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/openai.list) |
-| `05` | 🎨 Muse AI & Meta | `12` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/muse.list) |
-| `06` | ⚡ 其他海外 AI (Grok · Cursor · Perplexity · Poe · OpenRouter 等) | `60` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
+| `01` | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/gemini.list) |
+| `02` | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/openai.list) |
+| `03` | 🎨 Muse AI & Meta | `12` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/muse.list) |
+| `04` | ⚡ Other AI (Grok/Cursor/Poe) | `60` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
+| `05` | 🛡️ 节点防断流与系统修正 | `16` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
+| `06` | 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
 | `07` | 🪙 欧易 OKX 交易所 | `3` 条 | `okx` | [查看文件](rule/QuantumultX/okx.list) |
 | `08` | 🪙 币安 Binance 交易所 | `12` 条 | `binance` | [查看文件](rule/QuantumultX/binance.list) |
 | `09` | 🪙 Bybit 交易所 | `4` 条 | `bybit` | [查看文件](rule/QuantumultX/bybit.list) |
@@ -196,12 +191,10 @@
 
 ---
 
-## 🧹 应用净化与功能扩展模块 (`[rewrite_remote]`)
+## 🧹 应用净化与重写模块 (`[rewrite_remote]`)
 
-引擎自动聚合默认启用模块的 `hostname` 并过滤无效垃圾域名；高敏或重度拦截模块默认设为按需手动开启，避免误伤日常使用：
-
-<details open>
-<summary><b>✨ 点击折叠 / 展开：Quantumult X 专属重写订阅清单</b></summary>
+<details>
+<summary><b>✨ 点击展开：15 项 Quantumult X 专属重写订阅清单</b></summary>
 <br>
 
 <!-- REWRITE_TABLE_START -->

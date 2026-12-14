@@ -143,6 +143,7 @@ jobs:
           fetch_failures = report.get('fetch_failures', [])
           downgrade_blocked = report.get('downgrade_blocked', [])
           updated_rules = report.get('updated_rules', [])
+          local_locked = report.get('local_locked', [])
           total_rules = report.get('total_rules', 0)
 
           if summary_path:
@@ -151,6 +152,7 @@ jobs:
                       sf.write(f"### Wang47 自动同步报告\n")
                       sf.write(f"- 状态: `{status}` | 实质提交: `{has_changes or 'false'}` | 聚合规则: `{total_rules}`\n")
                       sf.write(f"- 本次更新规则: `{', '.join(updated_rules) if updated_rules else '无'}`\n")
+                      sf.write(f"- 未抓取(本地锁定): `{', '.join(local_locked) if local_locked else '无'}`\n")
                       sf.write(f"- 拉取失败源: `{', '.join(fetch_failures) if fetch_failures else '无'}`\n")
                       sf.write(f"- 防降级拦截: `{', '.join(downgrade_blocked) if downgrade_blocked else '无'}`\n")
               except Exception:
@@ -168,6 +170,8 @@ jobs:
               warnings.append(f"⚠️ *拉取失败源:* `{', '.join(fetch_failures)}`")
           if downgrade_blocked:
               warnings.append(f"🛡️ *防降级拦截:* `{', '.join(downgrade_blocked)}`")
+          if local_locked:
+              warnings.append(f"📌 *未抓取(本地锁定):* `{', '.join(local_locked)}`")
           warn_block = ("\n" + "\n".join(warnings)) if warnings else ""
 
           if status == 'success':

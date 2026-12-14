@@ -1,4 +1,4 @@
-# Shadowrocket 规则集: ⚡ 其他海外 AI (Grok · Cursor · Perplexity · Poe · OpenRouter 等)
+# Shadowrocket 规则集: ⚡ Other AI (Grok/Cursor/Poe)
 # 同步源: rule/QuantumultX/otherai.list
 
 DOMAIN,ai.google.dev
