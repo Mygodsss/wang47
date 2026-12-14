@@ -1,11 +1,11 @@
-# ==========================================================
-# Quantumult X 动态分流规则：其他海外 AI 生态 (上游同步: Repcz/Tool)
 # tag: ⚡ 其他海外 AI (Grok · Cursor · Perplexity · Poe · OpenRouter 等)
 # policy: AI
 # priority: 13
 # category: 🤖 前沿 AI 与智能体
 # upstream: https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/AI.list
-# ==========================================================
+
+# 规则名称: AI
+# 规则统计: 60
 
 HOST,ai.google.dev,AI
 HOST,aicode.googleapis.com,AI
