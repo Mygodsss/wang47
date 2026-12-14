@@ -1,6 +1,6 @@
 <div align="center">
 
-# ⚡ Wang47 旗舰分流配置仓 (QX · Shadowrocket 双端同步)
+# ⚡ QX · Shadowrocket 双端同步配置仓 (纯个人自用，请自行承担风险)
 
 **专为 Web3 交易合规 · 前沿 AI 助手 · 全球流媒体解锁 · 纯净去广告 深度调优**
 
