@@ -4,6 +4,7 @@
 # upstream: local
 # ==========================================================
 
-# === Wise (原 TransferWise，2条) ===
-HOST-SUFFIX,wise.com,Wise
-HOST-SUFFIX,transferwise.com,Wise
+host-suffix, wise.com, 马来节点
+host-suffix, wiseassets.com, 马来节点
+host-suffix, transferwise.com, 马来节点
+host-suffix, wise-card.com, 马来节点
