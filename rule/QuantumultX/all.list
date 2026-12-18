@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-14 19:28:36 (UTC+8)
+# 更新时间: 2026-12-18 16:30:33 (UTC+8)
 
 HOST-SUFFIX,antigravity.google,AI-Auto
 HOST-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -6402,7 +6402,9 @@ USER-AGENT,Microsoft*,全球代理
 USER-AGENT,OneDrive*,全球代理
 USER-AGENT,OneDriveiOSApp*,全球代理
 HOST-SUFFIX,wise.com,全球代理
+HOST-SUFFIX,wiseassets.com,全球代理
 HOST-SUFFIX,transferwise.com,全球代理
+HOST-SUFFIX,wise-card.com,全球代理
 HOST-SUFFIX,account-paypal.info,全球代理
 HOST-SUFFIX,account-paypal.net,全球代理
 HOST-SUFFIX,account-paypal.org,全球代理

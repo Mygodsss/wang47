@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-14 19:28:36 (UTC+8)
+# 更新时间: 2026-12-18 16:30:33 (UTC+8)
 
 DOMAIN-SUFFIX,antigravity.google,AI-Auto
 DOMAIN-SUFFIX,antigravity-unleash.goog,AI-Auto
@@ -6391,7 +6391,9 @@ USER-AGENT,Microsoft*,全球代理
 USER-AGENT,OneDrive*,全球代理
 USER-AGENT,OneDriveiOSApp*,全球代理
 DOMAIN-SUFFIX,wise.com,全球代理
+DOMAIN-SUFFIX,wiseassets.com,全球代理
 DOMAIN-SUFFIX,transferwise.com,全球代理
+DOMAIN-SUFFIX,wise-card.com,全球代理
 DOMAIN-SUFFIX,account-paypal.info,全球代理
 DOMAIN-SUFFIX,account-paypal.net,全球代理
 DOMAIN-SUFFIX,account-paypal.org,全球代理
