@@ -79,9 +79,9 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
 
-          # 精准识别实质变更：排除动态时间戳、?v= 版本号与 README SYNC_TIME 噪声
+          # 精准识别实质变更：排除动态时间戳与 README SYNC_TIME 噪声
           RULE_OR_SCRIPT_DIFF=$(git status --porcelain -- rule rewrite Scripts .github)
-          CONF_OR_DOC_DIFF=$(git diff -U0 HEAD -- Profiles/QuantumultX.conf Profiles/Shadowrocket.conf QuantumultX.conf Shadowrocket.conf README.md | grep -E '^[+-][^+-]' | grep -vE '^[+-]# Wang47 (Quantumult X|Shadowrocket) 动态配置' | grep -vE 'event-interaction https://.*\?v=[0-9]+' | grep -vE 'SYNC_TIME_START' || true)
+          CONF_OR_DOC_DIFF=$(git diff -U0 HEAD -- Profiles/QuantumultX.conf Profiles/Shadowrocket.conf QuantumultX.conf Shadowrocket.conf README.md | grep -E '^[+-][^+-]' | grep -vE '^[+-]# Wang47 (Quantumult X|Shadowrocket) 动态配置' | grep -vE 'SYNC_TIME_START' || true)
 
           if [ -n "$RULE_OR_SCRIPT_DIFF" ] || [ -n "$CONF_OR_DOC_DIFF" ]; then
             git add -A

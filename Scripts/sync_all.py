@@ -9,6 +9,7 @@ Wang47 Quantumult X 全动态规则编译与自检交付引擎 (Pro 旗舰精简
 4. 全量集成包 all.list 标准三段式转译与按优先级全局去重 + 交付前强校验
 """
 
+import hashlib
 import json
 import os
 import re
@@ -84,8 +85,7 @@ def _strip_update_time(text):
 
 
 def _strip_qx_dynamic_tokens(text):
-    text = re.sub(r"^# Wang47 Quantumult X 动态配置.*$", "# Wang47 Quantumult X 动态配置", text, flags=re.M)
-    return re.sub(r"\?v=\d+", "?v=0", text)
+    return re.sub(r"^# Wang47 Quantumult X 动态配置.*$", "# Wang47 Quantumult X 动态配置", text, flags=re.M)
 
 
 def _strip_sr_dynamic_tokens(text):
@@ -522,11 +522,14 @@ def scan_detection_scripts(scripts_dir="Scripts"):
                 pass
 
         png_name = f"{item}.png" if os.path.exists(os.path.join(dir_path, f"{item}.png")) else "icon.png"
+        with open(js_file, "rb") as jf:
+            js_hash = hashlib.sha256(jf.read()).hexdigest()[:8]
         scanned.append({
             "name": item,
             "tag": tag,
             "icon": icon,
             "desc": desc,
+            "js_hash": js_hash,
             "js_rel": f"Scripts/{item}/{item}.js",
             "png_rel": f"Scripts/{item}/{png_name}"
         })
@@ -892,7 +895,6 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_w
     defined_policies = parse_defined_qx_policies(qx_conf_path)
     tz = timezone(timedelta(hours=8))
     now_str = datetime.now(tz).strftime("%Y-%m-%d %H:%M:%S")
-    v_stamp = int(time.time())
 
     filter_remotes = []
     qx_rule_dir = "rule/QuantumultX"
@@ -955,7 +957,7 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_w
 
     for it in scanned_items:
         dynamic_tasks.append(
-            f"event-interaction https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/{it['js_rel']}?v={v_stamp}, "
+            f"event-interaction https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/{it['js_rel']}?v={it['js_hash']}, "
             f"tag={it['tag']}, "
             f"img-url=https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/{it['png_rel']}, "
             f"enabled=true"
