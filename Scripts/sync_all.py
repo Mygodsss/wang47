@@ -318,7 +318,7 @@ RULE_META = {
     "docker": ("🐳 Docker 容器与镜像源", "全球代理", 61),
     "microsoft": ("💻 微软服务与 Office", "全球代理", 62),
     "wise": ("💱 Wise 跨国跨境汇款", "全球代理", 63),
-    "paypal": ("💳 贝宝 PayPal 国际支付", "全球代理", 64),
+    "paypal": ("💳 贝宝 PayPal 国际支付", "AI-Auto", 64),
     "stripe": ("💳 Stripe 跨境支付网关", "全球代理", 65),
     "hkbanks": ("🏦 香港银行与金融直连", "direct", 66),
     "appleproxy": ("🍎 Apple 海外受限服务", "全球代理", 78),
