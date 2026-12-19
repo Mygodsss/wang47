@@ -15,7 +15,9 @@ const $ = {
         if (typeof $task !== "undefined") {
             $task.fetch(opt).then(r => cb(null, r, r.body), e => cb(e, null, null));
         } else if (typeof $httpClient !== "undefined") {
-            $httpClient.get({ url: url, timeout: 4.5 }, cb);
+            const hcOpt = { url: url, timeout: 4.5 };
+            if (targetPolicy) hcOpt.policy = targetPolicy;
+            $httpClient.get(hcOpt, cb);
         }
     },
     done: (obj) => $done(obj)
@@ -42,12 +44,13 @@ exchanges.forEach((item, index) => {
     $.get(item.url, (err, resp) => {
         const label = item.name.trim();
         if (!err && resp) {
-            if (resp.statusCode === 200) {
+            const code = resp.statusCode || resp.status || 0;
+            if (code === 200) {
                 results[index] = `🪙 ${label}：🟢 畅通`;
-            } else if (resp.statusCode === 451 || resp.statusCode === 403) {
-                results[index] = `🪙 ${label}：🔴 地区限制 (${resp.statusCode})`;
+            } else if (code === 451 || code === 403) {
+                results[index] = `🪙 ${label}：🔴 地区限制 (${code})`;
             } else {
-                results[index] = `🪙 ${label}：⚠️ 状态异常 (${resp.statusCode})`;
+                results[index] = `🪙 ${label}：⚠️ 状态异常 (${code})`;
             }
         } else {
             results[index] = `🪙 ${label}：⚠️ 连接超时`;

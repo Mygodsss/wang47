@@ -55,22 +55,28 @@ async function checkTraceService(label, traceUrl, apiUrl) {
 async function checkGemini() {
     const r = await fetchUrl("https://gemini.google.com/", { redirection: false });
     if (!r.ok) return "✨ Google Gemini ：⚠️ 超时未响应";
-    const locHeader = String(r.headers["location"] || r.headers["Location"] || "");
-    if (r.status === 403 || r.status === 451 || locHeader.includes("unsupported") || r.body.includes("unsupported")) {
+    const locHeader = String(r.headers["location"] || r.headers["Location"] || "").toLowerCase();
+    if (r.status === 403 || r.status === 451 || locHeader.includes("unsupported") || locHeader.includes("sorry") || r.body.includes("unsupported")) {
         return "✨ Google Gemini ：🔴 地区不支持";
     }
     if (r.status >= 200 && r.status < 400) {
-        return "✨ Google Gemini ：🟢 可用";
+        return "✨ Google Gemini ：🟢 页面可达";
     }
     return `✨ Google Gemini ：⚠️ 异常 (${r.status})`;
 }
 
 async function checkStandard(label, url) {
-    const r = await fetchUrl(url);
+    const r = await fetchUrl(url, { redirection: false });
     if (!r.ok) return `${label}：⚠️ 超时未响应`;
-    if (r.status === 451) return `${label}：🔴 地区受限 (451)`;
-    if (r.status === 403) return `${label}：🟡 拦截/需人机验证 (403)`;
-    if (r.status >= 200 && r.status < 400) return `${label}：🟢 畅通`;
+    const locHeader = String(r.headers["location"] || r.headers["Location"] || "").toLowerCase();
+    if (r.status === 451 || locHeader.includes("unsupported") || locHeader.includes("blocked") || locHeader.includes("unavailable")) {
+        return `${label}：🔴 地区受限 (${r.status})`;
+    }
+    if (r.status === 403 || /cf-mitigated/i.test(JSON.stringify(r.headers)) || r.body.includes("Just a moment") || r.body.includes("Attention Required")) {
+        return `${label}：🟡 拦截/需人机验证 (${r.status})`;
+    }
+    if (r.status >= 200 && r.status < 300) return `${label}：🟢 畅通`;
+    if (r.status >= 300 && r.status < 400) return `${label}：🟢 可达 (跳转 ${r.status})`;
     return `${label}：⚠️ 状态异常 (${r.status})`;
 }
 
