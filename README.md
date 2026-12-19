@@ -230,22 +230,23 @@
 ```mermaid
 flowchart LR
     subgraph IN["1. 谁来触发 & 从哪拿内容"]
-        T["每天凌晨4点自动跑\n或改代码后自动触发"]
+        T["每天凌晨4点自动跑\n或改动 Profiles / rule / rewrite / Scripts 自动触发"]
         UP["网上公开规则库\n(每天自动拉最新)"]
         QX_SRC["主配置底板\nProfiles/QuantumultX.conf"]
         RULE_SRC["分流规则源头\nrule/QuantumultX/*.list"]
+        EXCL_SRC["黑名单与去重配置\nrule/exclude.json"]
         RW_SRC["去广告重写模块\nrewrite/QuantumultX/"]
     end
 
     subgraph ENGINE["2. 自动加工中心"]
         CTL["手动快捷重编\nScripts/controller.py"]
-        SYNC["自动总管 Scripts/sync_all.py\n① 拉规则(防缩水)\n② 排顺位 + 查错\n③ 转小火箭 + 刷文档"]
+        SYNC["自动总管 Scripts/sync_all.py\n① 拉规则(防缩水 + 防暴涨 + 黑名单清洗)\n② 排顺位 + 查错(未知策略自动回退)\n③ 同步双端配置(含本地兜底与 MITM 清洗)\n④ 刷本页文档 + TG HTML 状态汇报"]
     end
 
     subgraph OUT["3. 自动生成的成品（别手改）"]
         QX_OUT["QX 成品配置与总表\nQuantumultX.conf\n+ rule/QuantumultX/all.list"]
-        SR_OUT["小火箭全家桶\nShadowrocket.conf\n+ rule/Shadowrocket/"]
-        DOC_OUT["刷新本页数据表\n+ TG 状态汇报"]
+        SR_OUT["小火箭全家桶\nProfiles/Shadowrocket.conf\n+ Shadowrocket.conf + rule/Shadowrocket/"]
+        DOC_OUT["刷新本页数据表\n+ Actions & TG 告警汇报"]
     end
 
     T --> SYNC
@@ -253,6 +254,7 @@ flowchart LR
     UP --> SYNC
     QX_SRC --> SYNC
     RULE_SRC --> SYNC
+    EXCL_SRC --> SYNC
     RW_SRC --> SYNC
     SYNC --> QX_OUT
     SYNC --> SR_OUT
@@ -263,11 +265,12 @@ flowchart LR
 
 | 你想做什么 | 去改哪个地方 | 注意事项 |
 | :--- | :--- | :--- |
-| 改代理分组、测速、DNS、兜底规则 | `Profiles/QuantumultX.conf` | 只改这里，小火箭配置会自动跟着变 |
+| 改代理分组、测速、DNS、兜底规则 | `Profiles/QuantumultX.conf` | **只能改 `Profiles/` 里的**；策略/规则/兜底会自动同步给小火箭 |
 | 给某个 App 或网站加减分流规则 | `rule/QuantumultX/*.list` | 改完提交就会自动重编（本地改才需跑 `controller.py`） |
+| 踢掉上游误伤域名或跨文件去重 | `rule/exclude.json` | 填入域名或 `by_rule` / `dedup_against` 即可自动过滤 |
 | 增删某个 App 去广告或重写模块 | `rewrite/QuantumultX/` | 增删后在 `sync_all.py` 的 `REWRITE_META` 登记名称和开关 |
-| 新增动态规则、调顺序或换同步源 | `rule/QuantumultX/*.list` 文件头 | 顶部写 `# priority:`、`# upstream:`、`# category:` 即可自动识别（老规则也可在 `sync_all.py` 调） |
-| 根目录 `.conf`、`all.list`、小火箭目录 | **全部不要手动改** | 每次运行都会被脚本自动覆盖 |
+| 新增动态规则、调顺序或换同步源 | `rule/QuantumultX/*.list` 文件头 | 顶部写 `# priority:`、`# upstream:`、`# category:` 即可自动识别 |
+| 根目录 `.conf`、`all.list`、小火箭目录 | **全部不要手动改** | 每次运行都会被脚本自动覆盖，且修改根目录不触发流水线 |
 
 ---
 
