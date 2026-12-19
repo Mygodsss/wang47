@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-18 16:30:33 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,319` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-19 14:39:14 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,319` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -108,7 +108,7 @@
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
 | ✈️ 电报 Telegram 通讯 | `40` 条 | `telegram` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/telegram.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/telegram.list) |
-| 🐦 推特 Twitter / X | `33` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/twitter.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/twitter.list) |
+| 🐦 推特 Twitter / X | `33` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/twitter.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/twitter.list) |
 | 💬 Discord 语音社区 | `29` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/discord.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/discord.list) |
 | 🤖 红迪 Reddit 社区 | `8` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/reddit.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/reddit.list) |
 
@@ -119,7 +119,7 @@
 | 🐙 GitHub 开发者代码仓 | `31` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/github.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/github.list) |
 | 🐳 Docker 容器与镜像源 | `7` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/docker.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/docker.list) |
 | 💻 微软服务与 Office | `712` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/microsoft.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/microsoft.list) |
-| 🏦 Wise 跨境汇款 | `4` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/wise.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/wise.list) |
+| 🏦 Wise 跨境汇款 | `4` 条 | `马来节点` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/wise.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/wise.list) |
 | 💳 Stripe 跨境支付网关 | `4` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/stripe.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/stripe.list) |
 | 💳 贝宝 PayPal 国际支付 | `248` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/paypal.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/paypal.list) |
 | 🍎 Apple 海外受限服务 | `44` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/appleproxy.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/appleproxy.list) |
@@ -167,7 +167,7 @@
 | `15` | 🎵 TikTok 国际版短视频 | `35` 条 | `TikTok` | [查看文件](rule/QuantumultX/tiktok.list) |
 | `16` | 📺 海外主流流媒体合集 | `2,341` 条 | `海外视频` | [查看文件](rule/QuantumultX/globalmedia.list) |
 | `17` | ✈️ 电报 Telegram 通讯 | `40` 条 | `telegram` | [查看文件](rule/QuantumultX/telegram.list) |
-| `18` | 🐦 推特 Twitter / X | `33` 条 | `全球代理` | [查看文件](rule/QuantumultX/twitter.list) |
+| `18` | 🐦 推特 Twitter / X | `33` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/twitter.list) |
 | `19` | 💬 Discord 语音社区 | `29` 条 | `全球代理` | [查看文件](rule/QuantumultX/discord.list) |
 | `20` | 🤖 红迪 Reddit 社区 | `8` 条 | `全球代理` | [查看文件](rule/QuantumultX/reddit.list) |
 | `21` | 🗺️ 谷歌地图与瓦片切片 | `10` 条 | `google` | [查看文件](rule/QuantumultX/googlemaps.list) |
@@ -177,7 +177,7 @@
 | `25` | 🐙 GitHub 开发者代码仓 | `31` 条 | `全球代理` | [查看文件](rule/QuantumultX/github.list) |
 | `26` | 🐳 Docker 容器与镜像源 | `7` 条 | `全球代理` | [查看文件](rule/QuantumultX/docker.list) |
 | `27` | 💻 微软服务与 Office | `712` 条 | `全球代理` | [查看文件](rule/QuantumultX/microsoft.list) |
-| `28` | 🏦 Wise 跨境汇款 | `4` 条 | `全球代理` | [查看文件](rule/QuantumultX/wise.list) |
+| `28` | 🏦 Wise 跨境汇款 | `4` 条 | `马来节点` | [查看文件](rule/QuantumultX/wise.list) |
 | `29` | 💳 贝宝 PayPal 国际支付 | `248` 条 | `全球代理` | [查看文件](rule/QuantumultX/paypal.list) |
 | `30` | 💳 Stripe 跨境支付网关 | `4` 条 | `全球代理` | [查看文件](rule/QuantumultX/stripe.list) |
 | `31` | 🏦 香港银行与金融直连 | `39` 条 | `direct` | [查看文件](rule/QuantumultX/hkbanks.list) |
@@ -204,7 +204,7 @@
 | **📱 微信小程序去广告与纯净体验** | `CONF` | ✅ 默认启用 | [`Applet.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/Applet.conf) |
 | **🌤️ 彩云天气去广告与免打扰** | `CONF` | ✅ 默认启用 | [`CaiYunAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/CaiYunAds.conf) |
 | **🐟 闲鱼去广告与推荐流净化** | `CONF` | ✅ 默认启用 | [`GoofishAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/GoofishAds.conf) |
-| **🛡️ 谷歌人机验证自动放行** | `SNIPPET` | ✅ 默认启用 | [`GoogleCAPTCHA.snippet`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/GoogleCAPTCHA.snippet) |
+| **🛡️ 谷歌人机验证自动放行** | `SNIPPET` | ⏸️ 按需开启 | [`GoogleCAPTCHA.snippet`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/GoogleCAPTCHA.snippet) |
 | **🔍 Q-Search 浏览器快捷搜索增强** | `CONF` | ✅ 默认启用 | [`Q-Search.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/Q-Search.conf) |
 | **🎵 汽水音乐去广告与收听净化** | `CONF` | ✅ 默认启用 | [`QiShuiMusicAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/QiShuiMusicAds.conf) |
 | **🚫 全局 App 开屏广告通用拦截** | `CONF` | ⏸️ 按需开启 | [`StartUpAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/StartUpAds.conf) |
