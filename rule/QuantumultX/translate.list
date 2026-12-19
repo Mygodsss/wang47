@@ -1,0 +1,13 @@
+# ==========================================================
+# tag: 🌐 Google 翻译 (内置与邮箱翻译专用)
+# policy: 台湾节点
+# priority: 9
+# upstream: local
+# category: 🔍 Google 全家桶生态
+# ==========================================================
+
+HOST-SUFFIX,translate.googleapis.com,台湾节点
+HOST-SUFFIX,translate-pa.googleapis.com,台湾节点
+HOST-SUFFIX,translate.google.com,台湾节点
+HOST-SUFFIX,translate.google.cn,台湾节点
+HOST-SUFFIX,translate.googleusercontent.com,台湾节点

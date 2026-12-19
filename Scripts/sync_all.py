@@ -1294,7 +1294,9 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47", policy_
                 pol = "DIRECT"
             elif pol.lower() == "reject":
                 pol = "REJECT"
-            if sr_type in ("IP-CIDR", "IP-CIDR6") and has_no_resolve:
+            if sr_type == "GEOIP":
+                target = target.upper()
+            if sr_type in ("IP-CIDR", "IP-CIDR6"):
                 sr_local_rules.append(f"{sr_type},{target},{pol},no-resolve")
             else:
                 sr_local_rules.append(f"{sr_type},{target},{pol}")

@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-19 14:50:55 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,319` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-19 15:06:30 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,324` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -102,6 +102,7 @@
 | 🗺️ 谷歌地图与瓦片切片 | `10` 条 | `google` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/googlemaps.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/googlemaps.list) |
 | 💾 Google 云端硬盘 Drive | `8` 条 | `google` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/googledrive.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/googledrive.list) |
 | 📞 Google Voice 虚拟号码 | `5` 条 | `google` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/googlevoice.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/googlevoice.list) |
+| 🌐 Google 翻译 (内置与邮箱翻译专用) | `5` 条 | `台湾节点` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/translate.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/translate.list) |
 
 #### ✈️ 社交通讯与社区
 
@@ -144,47 +145,48 @@
 </details>
 
 <details>
-<summary><b>📋 点击展开：查看全量 35 项规则执行优先级顺序总表</b></summary>
+<summary><b>📋 点击展开：查看全量 36 项规则执行优先级顺序总表</b></summary>
 <br>
 
 <!-- RULE_TABLE_START -->
 | 匹配顺位 | 分流业务标签 | 规则行数 | 默认绑定策略 | 仓库路径 |
 | :---: | :--- | :---: | :---: | :---: |
-| `01` | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/gemini.list) |
-| `02` | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/openai.list) |
-| `03` | 🎨 Muse AI & Meta | `17` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/muse.list) |
-| `04` | ⚡ Other AI (Grok/Cursor/Poe) | `25` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
-| `05` | 🛡️ 节点防断流与系统修正 | `12` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
-| `06` | 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
-| `07` | 🪙 欧易 OKX 交易所 | `12` 条 | `okx` | [查看文件](rule/QuantumultX/okx.list) |
-| `08` | 🪙 币安 Binance 交易所 | `50` 条 | `binance` | [查看文件](rule/QuantumultX/binance.list) |
-| `09` | 🪙 Bybit 交易所 | `22` 条 | `bybit` | [查看文件](rule/QuantumultX/bybit.list) |
-| `10` | 🪙 Bitget 交易所 | `5` 条 | `bitget` | [查看文件](rule/QuantumultX/bitget.list) |
-| `11` | 🪙 Gate.io 交易所 | `12` 条 | `gate` | [查看文件](rule/QuantumultX/gate.list) |
-| `12` | ⛓️ Web3 钱包与基础设施 | `161` 条 | `crypto` | [查看文件](rule/QuantumultX/crypto.list) |
-| `13` | 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [查看文件](rule/QuantumultX/youtube.list) |
-| `14` | 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [查看文件](rule/QuantumultX/netflix.list) |
-| `15` | 🎵 TikTok 国际版短视频 | `35` 条 | `TikTok` | [查看文件](rule/QuantumultX/tiktok.list) |
-| `16` | 📺 海外主流流媒体合集 | `2,341` 条 | `海外视频` | [查看文件](rule/QuantumultX/globalmedia.list) |
-| `17` | ✈️ 电报 Telegram 通讯 | `40` 条 | `telegram` | [查看文件](rule/QuantumultX/telegram.list) |
-| `18` | 🐦 推特 Twitter / X | `33` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/twitter.list) |
-| `19` | 💬 Discord 语音社区 | `29` 条 | `全球代理` | [查看文件](rule/QuantumultX/discord.list) |
-| `20` | 🤖 红迪 Reddit 社区 | `8` 条 | `全球代理` | [查看文件](rule/QuantumultX/reddit.list) |
-| `21` | 🗺️ 谷歌地图与瓦片切片 | `10` 条 | `google` | [查看文件](rule/QuantumultX/googlemaps.list) |
-| `22` | 📞 Google Voice 虚拟号码 | `5` 条 | `google` | [查看文件](rule/QuantumultX/googlevoice.list) |
-| `23` | 💾 Google 云端硬盘 Drive | `8` 条 | `google` | [查看文件](rule/QuantumultX/googledrive.list) |
-| `24` | 🔍 Google 搜索与基础生态 | `719` 条 | `google` | [查看文件](rule/QuantumultX/google.list) |
-| `25` | 🐙 GitHub 开发者代码仓 | `31` 条 | `全球代理` | [查看文件](rule/QuantumultX/github.list) |
-| `26` | 🐳 Docker 容器与镜像源 | `7` 条 | `全球代理` | [查看文件](rule/QuantumultX/docker.list) |
-| `27` | 💻 微软服务与 Office | `712` 条 | `全球代理` | [查看文件](rule/QuantumultX/microsoft.list) |
-| `28` | 🏦 Wise 跨境汇款 | `4` 条 | `马来节点` | [查看文件](rule/QuantumultX/wise.list) |
-| `29` | 💳 贝宝 PayPal 国际支付 | `248` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/paypal.list) |
-| `30` | 💳 Stripe 跨境支付网关 | `4` 条 | `全球代理` | [查看文件](rule/QuantumultX/stripe.list) |
-| `31` | 🏦 香港银行与金融直连 | `39` 条 | `direct` | [查看文件](rule/QuantumultX/hkbanks.list) |
-| `32` | 🍎 Apple 海外受限服务 | `44` 条 | `全球代理` | [查看文件](rule/QuantumultX/appleproxy.list) |
-| `33` | 🍎 苹果官方生态服务 | `1,880` 条 | `苹果服务` | [查看文件](rule/QuantumultX/apple.list) |
-| `34` | 💬 微信与腾讯直连通信 | `43` 条 | `direct` | [查看文件](rule/QuantumultX/wechat.list) |
-| `35` | 🇨🇳 大陆直连域名大合集 | `3,753` 条 | `direct` | [查看文件](rule/QuantumultX/china.list) |
+| `01` | 🌐 Google 翻译 (内置与邮箱翻译专用) | `5` 条 | `台湾节点` | [查看文件](rule/QuantumultX/translate.list) |
+| `02` | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/gemini.list) |
+| `03` | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/openai.list) |
+| `04` | 🎨 Muse AI & Meta | `17` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/muse.list) |
+| `05` | ⚡ Other AI (Grok/Cursor/Poe) | `25` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
+| `06` | 🛡️ 节点防断流与系统修正 | `12` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
+| `07` | 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
+| `08` | 🪙 欧易 OKX 交易所 | `12` 条 | `okx` | [查看文件](rule/QuantumultX/okx.list) |
+| `09` | 🪙 币安 Binance 交易所 | `50` 条 | `binance` | [查看文件](rule/QuantumultX/binance.list) |
+| `10` | 🪙 Bybit 交易所 | `22` 条 | `bybit` | [查看文件](rule/QuantumultX/bybit.list) |
+| `11` | 🪙 Bitget 交易所 | `5` 条 | `bitget` | [查看文件](rule/QuantumultX/bitget.list) |
+| `12` | 🪙 Gate.io 交易所 | `12` 条 | `gate` | [查看文件](rule/QuantumultX/gate.list) |
+| `13` | ⛓️ Web3 钱包与基础设施 | `161` 条 | `crypto` | [查看文件](rule/QuantumultX/crypto.list) |
+| `14` | 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [查看文件](rule/QuantumultX/youtube.list) |
+| `15` | 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [查看文件](rule/QuantumultX/netflix.list) |
+| `16` | 🎵 TikTok 国际版短视频 | `35` 条 | `TikTok` | [查看文件](rule/QuantumultX/tiktok.list) |
+| `17` | 📺 海外主流流媒体合集 | `2,341` 条 | `海外视频` | [查看文件](rule/QuantumultX/globalmedia.list) |
+| `18` | ✈️ 电报 Telegram 通讯 | `40` 条 | `telegram` | [查看文件](rule/QuantumultX/telegram.list) |
+| `19` | 🐦 推特 Twitter / X | `33` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/twitter.list) |
+| `20` | 💬 Discord 语音社区 | `29` 条 | `全球代理` | [查看文件](rule/QuantumultX/discord.list) |
+| `21` | 🤖 红迪 Reddit 社区 | `8` 条 | `全球代理` | [查看文件](rule/QuantumultX/reddit.list) |
+| `22` | 🗺️ 谷歌地图与瓦片切片 | `10` 条 | `google` | [查看文件](rule/QuantumultX/googlemaps.list) |
+| `23` | 📞 Google Voice 虚拟号码 | `5` 条 | `google` | [查看文件](rule/QuantumultX/googlevoice.list) |
+| `24` | 💾 Google 云端硬盘 Drive | `8` 条 | `google` | [查看文件](rule/QuantumultX/googledrive.list) |
+| `25` | 🔍 Google 搜索与基础生态 | `719` 条 | `google` | [查看文件](rule/QuantumultX/google.list) |
+| `26` | 🐙 GitHub 开发者代码仓 | `31` 条 | `全球代理` | [查看文件](rule/QuantumultX/github.list) |
+| `27` | 🐳 Docker 容器与镜像源 | `7` 条 | `全球代理` | [查看文件](rule/QuantumultX/docker.list) |
+| `28` | 💻 微软服务与 Office | `712` 条 | `全球代理` | [查看文件](rule/QuantumultX/microsoft.list) |
+| `29` | 🏦 Wise 跨境汇款 | `4` 条 | `马来节点` | [查看文件](rule/QuantumultX/wise.list) |
+| `30` | 💳 贝宝 PayPal 国际支付 | `248` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/paypal.list) |
+| `31` | 💳 Stripe 跨境支付网关 | `4` 条 | `全球代理` | [查看文件](rule/QuantumultX/stripe.list) |
+| `32` | 🏦 香港银行与金融直连 | `39` 条 | `direct` | [查看文件](rule/QuantumultX/hkbanks.list) |
+| `33` | 🍎 Apple 海外受限服务 | `44` 条 | `全球代理` | [查看文件](rule/QuantumultX/appleproxy.list) |
+| `34` | 🍎 苹果官方生态服务 | `1,880` 条 | `苹果服务` | [查看文件](rule/QuantumultX/apple.list) |
+| `35` | 💬 微信与腾讯直连通信 | `43` 条 | `direct` | [查看文件](rule/QuantumultX/wechat.list) |
+| `36` | 🇨🇳 大陆直连域名大合集 | `3,753` 条 | `direct` | [查看文件](rule/QuantumultX/china.list) |
 <!-- RULE_TABLE_END -->
 
 </details>

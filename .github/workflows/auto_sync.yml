@@ -73,6 +73,8 @@ jobs:
 
       - name: Commit & Push Changes
         id: commit_step
+        env:
+          SYNC_REPORT_PATH: /tmp/sync_report.json
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"

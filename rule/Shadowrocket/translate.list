@@ -1,0 +1,8 @@
+# Shadowrocket 规则集: 🌐 Google 翻译 (内置与邮箱翻译专用)
+# 同步源: rule/QuantumultX/translate.list
+
+DOMAIN-SUFFIX,translate.googleapis.com
+DOMAIN-SUFFIX,translate-pa.googleapis.com
+DOMAIN-SUFFIX,translate.google.com
+DOMAIN-SUFFIX,translate.google.cn
+DOMAIN-SUFFIX,translate.googleusercontent.com
