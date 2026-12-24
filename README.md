@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-19 15:22:45 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,324` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-24 08:03:33 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,325` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -72,7 +72,7 @@
 | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gemini.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gemini.list) |
 | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/openai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/openai.list) |
 | 🎨 Muse AI & Meta | `17` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/muse.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/muse.list) |
-| ⚡ Other AI (Grok/Cursor/Poe) | `25` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/otherai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/otherai.list) |
+| ⚡ Other AI (Grok/Cursor/Poe) | `26` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/otherai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/otherai.list) |
 
 #### 🪙 Web3 与加密货币
 
@@ -155,7 +155,7 @@
 | `02` | ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/gemini.list) |
 | `03` | 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/openai.list) |
 | `04` | 🎨 Muse AI & Meta | `17` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/muse.list) |
-| `05` | ⚡ Other AI (Grok/Cursor/Poe) | `25` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
+| `05` | ⚡ Other AI (Grok/Cursor/Poe) | `26` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
 | `06` | 🛡️ 节点防断流与系统修正 | `12` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
 | `07` | 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
 | `08` | 🪙 欧易 OKX 交易所 | `12` 条 | `okx` | [查看文件](rule/QuantumultX/okx.list) |

@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-19 15:06:29 (UTC+8)
+# 更新时间: 2026-12-24 08:03:33 (UTC+8)
 
 HOST-SUFFIX,translate.googleapis.com,台湾节点
 HOST-SUFFIX,translate-pa.googleapis.com,台湾节点
@@ -117,6 +117,7 @@ HOST,api.jetbrains.ai,AI-Auto
 HOST,claude.site,AI-Auto
 HOST,cloud.zed.dev,AI-Auto
 HOST,gateway.ai.cloudflare.com,AI-Auto
+HOST,geminiweb-pa.clients6.google.com,AI-Auto
 HOST,openrouter.ai,AI-Auto
 HOST,server.codeium.com,AI-Auto
 HOST,server.self-serve.windsurf.com,AI-Auto

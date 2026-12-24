@@ -5,12 +5,13 @@
 # upstream: https://raw.githubusercontent.com/Repcz/Tool/X/QuantumultX/Rules/AI.list
 
 # 规则名称: AI
-# 规则统计: 25
+# 规则统计: 26
 
 HOST,api.jetbrains.ai,AI
 HOST,claude.site,AI
 HOST,cloud.zed.dev,AI
 HOST,gateway.ai.cloudflare.com,AI
+HOST,geminiweb-pa.clients6.google.com,AI
 HOST,openrouter.ai,AI
 HOST,server.codeium.com,AI
 HOST,server.self-serve.windsurf.com,AI
