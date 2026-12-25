@@ -914,7 +914,7 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_w
             chinese_tag = header_meta.get("tag", meta_tag)
             target_policy = resolve_rule_policy(r, file_path, defined_policies, policy_warnings)
             filter_remotes.append(
-                f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/QuantumultX/{r}.list, "
+                f"https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/rule/QuantumultX/{r}.list, "
                 f"tag={chinese_tag}, force-policy={target_policy}, update-interval=172800, opt-parser=true, enabled=true"
             )
 
@@ -936,7 +936,7 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_w
             chinese_tag = REWRITE_META.get(base.lower(), (f"🧩 {base}", True))[0]
             is_enabled = "true" if REWRITE_META.get(base.lower(), (None, True))[1] else "false"
             rewrite_remotes.append(
-                f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rewrite/QuantumultX/{f_name}, "
+                f"https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/rewrite/QuantumultX/{f_name}, "
                 f"tag={chinese_tag}, update-interval=86400, opt-parser=true, enabled={is_enabled}"
             )
 
@@ -957,9 +957,9 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_w
 
     for it in scanned_items:
         dynamic_tasks.append(
-            f"event-interaction https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/{it['js_rel']}?v={it['js_hash']}, "
+            f"event-interaction https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/{it['js_rel']}?v={it['js_hash']}, "
             f"tag={it['tag']}, "
-            f"img-url=https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/{it['png_rel']}, "
+            f"img-url=https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/{it['png_rel']}, "
             f"enabled=true"
         )
         task_keys.append(it["name"])
@@ -1266,7 +1266,7 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47", policy_
                 pol = "DIRECT"
             elif pol.lower() == "reject":
                 pol = "REJECT"
-            sr_rules.append(f"RULE-SET,https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/Shadowrocket/{r}.list,{pol}")
+            sr_rules.append(f"RULE-SET,https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/rule/Shadowrocket/{r}.list,{pol}")
 
     # 从 QX [filter_local] 动态同步本地兜底规则到 Shadowrocket [Rule] 尾部
     sr_local_rules = []
@@ -1379,7 +1379,7 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47", policy_
         "hijack-dns = 8.8.8.8:53, 8.8.4.4:53",
         "udp-policy-not-supported-behaviour = REJECT",
         "block-quic = all-proxy",
-        f"update-url = https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/Profiles/Shadowrocket.conf",
+        f"update-url = https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/Profiles/Shadowrocket.conf",
         "",
         "[Proxy]",
         "# 节点由 Shadowrocket 订阅提供，导入配置后添加您的机场订阅即可自动按地区归类。",
@@ -1603,8 +1603,8 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
                 meta_tag, _, _ = get_rule_meta(real_stem, fp)
                 tag = header_meta.get("tag", meta_tag)
                 pol = resolve_rule_policy(real_stem, fp, defined_policies)
-                qx_url = f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/QuantumultX/{real_stem}.list"
-                sr_url = f"https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rule/Shadowrocket/{real_stem}.list"
+                qx_url = f"https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/rule/QuantumultX/{real_stem}.list"
+                sr_url = f"https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/rule/Shadowrocket/{real_stem}.list"
                 cat_rows.append(f"| {tag} | `{cnt:,}` 条 | `{pol}` | [`QX`]({qx_url}) | [`Shadowrocket`]({sr_url}) |")
                 has_item = True
             if has_item:
@@ -1654,7 +1654,7 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
                 state_str = "✅ 默认启用" if enabled else "⏸️ 按需开启"
                 qx_rows.append(
                     f"| **{tag}** | `{rf.split('.')[-1].upper()}` | {state_str} | "
-                    f"[`{rf}`](https://raw.githubusercontent.com/{repo_user}/{repo_name}/main/rewrite/QuantumultX/{rf}) |"
+                    f"[`{rf}`](https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/rewrite/QuantumultX/{rf}) |"
                 )
             rw_table = "\n".join(qx_rows)
             if "<!-- REWRITE_TABLE_START -->" in text and "<!-- REWRITE_TABLE_END -->" in text:

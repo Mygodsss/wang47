@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-24 08:03:33 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,325` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-25 15:31:48 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,325` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -20,19 +20,19 @@
 
 - **Quantumult X 全套配置**（含交互体检 + 去广告重写）：
   ```text
-  https://raw.githubusercontent.com/Mygodsss/wang47/main/Profiles/QuantumultX.conf
+  https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/Profiles/QuantumultX.conf
   ```
 - **Shadowrocket（小火箭）同款配置**（策略组与分流实时同步）：
   ```text
-  https://raw.githubusercontent.com/Mygodsss/wang47/main/Profiles/Shadowrocket.conf
+  https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/Profiles/Shadowrocket.conf
   ```
 
 <details>
 <summary><b>📦 仅需单文件全量规则？点此展开（需本机含同名策略组）</b></summary>
 <br>
 
-- **Quantumult X**：`https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/all.list`
-- **Shadowrocket**：`https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/all.list`
+- **Quantumult X**：`https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/all.list`
+- **Shadowrocket**：`https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/all.list`
 
 </details>
 
@@ -69,77 +69,77 @@
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gemini.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gemini.list) |
-| 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/openai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/openai.list) |
-| 🎨 Muse AI & Meta | `17` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/muse.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/muse.list) |
-| ⚡ Other AI (Grok/Cursor/Poe) | `26` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/otherai.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/otherai.list) |
+| ✨ Gemini & Antigravity | `44` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/gemini.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/gemini.list) |
+| 🤖 OpenAI & Claude | `46` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/openai.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/openai.list) |
+| 🎨 Muse AI & Meta | `17` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/muse.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/muse.list) |
+| ⚡ Other AI (Grok/Cursor/Poe) | `26` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/otherai.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/otherai.list) |
 
 #### 🪙 Web3 与加密货币
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| 🪙 欧易 OKX 交易所 | `12` 条 | `okx` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/okx.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/okx.list) |
-| 🪙 币安 Binance 交易所 | `50` 条 | `binance` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/binance.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/binance.list) |
-| 🪙 Bybit 交易所 | `22` 条 | `bybit` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/bybit.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/bybit.list) |
-| 🪙 Bitget 交易所 | `5` 条 | `bitget` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/bitget.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/bitget.list) |
-| 🪙 Gate.io 交易所 | `12` 条 | `gate` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/gate.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/gate.list) |
-| ⛓️ Web3 钱包与基础设施 | `161` 条 | `crypto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/crypto.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/crypto.list) |
+| 🪙 欧易 OKX 交易所 | `12` 条 | `okx` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/okx.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/okx.list) |
+| 🪙 币安 Binance 交易所 | `50` 条 | `binance` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/binance.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/binance.list) |
+| 🪙 Bybit 交易所 | `22` 条 | `bybit` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/bybit.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/bybit.list) |
+| 🪙 Bitget 交易所 | `5` 条 | `bitget` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/bitget.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/bitget.list) |
+| 🪙 Gate.io 交易所 | `12` 条 | `gate` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/gate.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/gate.list) |
+| ⛓️ Web3 钱包与基础设施 | `161` 条 | `crypto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/crypto.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/crypto.list) |
 
 #### 🎬 海外流媒体与短视频
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/youtube.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/youtube.list) |
-| 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/netflix.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/netflix.list) |
-| 📺 海外主流流媒体合集 | `2,341` 条 | `海外视频` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/globalmedia.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/globalmedia.list) |
-| 🎵 TikTok 国际版短视频 | `35` 条 | `TikTok` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/tiktok.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/tiktok.list) |
+| 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/youtube.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/youtube.list) |
+| 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/netflix.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/netflix.list) |
+| 📺 海外主流流媒体合集 | `2,341` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/globalmedia.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/globalmedia.list) |
+| 🎵 TikTok 国际版短视频 | `35` 条 | `TikTok` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/tiktok.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/tiktok.list) |
 
 #### 🔍 Google 全家桶生态
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| 🔍 Google 搜索与基础生态 | `719` 条 | `google` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/google.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/google.list) |
-| 🗺️ 谷歌地图与瓦片切片 | `10` 条 | `google` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/googlemaps.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/googlemaps.list) |
-| 💾 Google 云端硬盘 Drive | `8` 条 | `google` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/googledrive.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/googledrive.list) |
-| 📞 Google Voice 虚拟号码 | `5` 条 | `google` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/googlevoice.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/googlevoice.list) |
-| 🌐 Google 翻译 (内置与邮箱翻译专用) | `5` 条 | `台湾节点` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/translate.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/translate.list) |
+| 🔍 Google 搜索与基础生态 | `719` 条 | `google` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/google.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/google.list) |
+| 🗺️ 谷歌地图与瓦片切片 | `10` 条 | `google` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/googlemaps.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/googlemaps.list) |
+| 💾 Google 云端硬盘 Drive | `8` 条 | `google` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/googledrive.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/googledrive.list) |
+| 📞 Google Voice 虚拟号码 | `5` 条 | `google` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/googlevoice.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/googlevoice.list) |
+| 🌐 Google 翻译 (内置与邮箱翻译专用) | `5` 条 | `台湾节点` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/translate.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/translate.list) |
 
 #### ✈️ 社交通讯与社区
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| ✈️ 电报 Telegram 通讯 | `40` 条 | `telegram` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/telegram.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/telegram.list) |
-| 🐦 推特 Twitter / X | `33` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/twitter.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/twitter.list) |
-| 💬 Discord 语音社区 | `29` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/discord.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/discord.list) |
-| 🤖 红迪 Reddit 社区 | `8` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/reddit.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/reddit.list) |
+| ✈️ 电报 Telegram 通讯 | `40` 条 | `telegram` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/telegram.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/telegram.list) |
+| 🐦 推特 Twitter / X | `33` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/twitter.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/twitter.list) |
+| 💬 Discord 语音社区 | `29` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/discord.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/discord.list) |
+| 🤖 红迪 Reddit 社区 | `8` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/reddit.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/reddit.list) |
 
 #### 💻 开发者、金融与海外生态
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| 🐙 GitHub 开发者代码仓 | `31` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/github.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/github.list) |
-| 🐳 Docker 容器与镜像源 | `7` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/docker.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/docker.list) |
-| 💻 微软服务与 Office | `712` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/microsoft.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/microsoft.list) |
-| 🏦 Wise 跨境汇款 | `4` 条 | `马来节点` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/wise.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/wise.list) |
-| 💳 Stripe 跨境支付网关 | `4` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/stripe.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/stripe.list) |
-| 💳 贝宝 PayPal 国际支付 | `248` 条 | `AI-Auto` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/paypal.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/paypal.list) |
-| 🍎 Apple 海外受限服务 | `44` 条 | `全球代理` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/appleproxy.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/appleproxy.list) |
+| 🐙 GitHub 开发者代码仓 | `31` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/github.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/github.list) |
+| 🐳 Docker 容器与镜像源 | `7` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/docker.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/docker.list) |
+| 💻 微软服务与 Office | `712` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/microsoft.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/microsoft.list) |
+| 🏦 Wise 跨境汇款 | `4` 条 | `马来节点` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/wise.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/wise.list) |
+| 💳 Stripe 跨境支付网关 | `4` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/stripe.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/stripe.list) |
+| 💳 贝宝 PayPal 国际支付 | `248` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/paypal.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/paypal.list) |
+| 🍎 Apple 海外受限服务 | `44` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/appleproxy.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/appleproxy.list) |
 
 #### 🍎 苹果与境内直连修正
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| 🍎 苹果官方生态服务 | `1,880` 条 | `苹果服务` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/apple.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/apple.list) |
-| 🏦 香港银行与金融直连 | `39` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/hkbanks.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/hkbanks.list) |
-| 💬 微信与腾讯直连通信 | `43` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/wechat.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/wechat.list) |
-| 🛡️ 节点防断流与系统修正 | `12` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/unbreak.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/unbreak.list) |
-| 🇨🇳 大陆直连域名大合集 | `3,753` 条 | `direct` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/china.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/china.list) |
+| 🍎 苹果官方生态服务 | `1,880` 条 | `苹果服务` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/apple.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/apple.list) |
+| 🏦 香港银行与金融直连 | `39` 条 | `direct` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/hkbanks.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/hkbanks.list) |
+| 💬 微信与腾讯直连通信 | `43` 条 | `direct` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/wechat.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/wechat.list) |
+| 🛡️ 节点防断流与系统修正 | `12` 条 | `direct` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/unbreak.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/unbreak.list) |
+| 🇨🇳 大陆直连域名大合集 | `3,753` 条 | `direct` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/china.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/china.list) |
 
 #### 🚫 隐私与广告追踪过滤
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [`QX`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/QuantumultX/advertising.list) | [`Shadowrocket`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rule/Shadowrocket/advertising.list) |
+| 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/advertising.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/advertising.list) |
 <!-- ROUTING_CATS_END -->
 
 </details>
@@ -202,21 +202,21 @@
 <!-- REWRITE_TABLE_START -->
 | 模块功能说明 | 类型 | 默认开关 | 独立远程订阅直链 |
 | :--- | :---: | :---: | :--- |
-| **🗺️ 高德地图去广告与首页精简** | `CONF` | ✅ 默认启用 | [`AmapAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/AmapAds.conf) |
-| **📱 微信小程序去广告与纯净体验** | `CONF` | ✅ 默认启用 | [`Applet.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/Applet.conf) |
-| **🌤️ 彩云天气去广告与免打扰** | `CONF` | ✅ 默认启用 | [`CaiYunAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/CaiYunAds.conf) |
-| **🐟 闲鱼去广告与推荐流净化** | `CONF` | ✅ 默认启用 | [`GoofishAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/GoofishAds.conf) |
-| **🛡️ 谷歌人机验证自动放行** | `SNIPPET` | ⏸️ 按需开启 | [`GoogleCAPTCHA.snippet`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/GoogleCAPTCHA.snippet) |
-| **🔍 Q-Search 浏览器快捷搜索增强** | `CONF` | ✅ 默认启用 | [`Q-Search.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/Q-Search.conf) |
-| **🎵 汽水音乐去广告与收听净化** | `CONF` | ✅ 默认启用 | [`QiShuiMusicAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/QiShuiMusicAds.conf) |
-| **🚫 全局 App 开屏广告通用拦截** | `CONF` | ⏸️ 按需开启 | [`StartUpAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/StartUpAds.conf) |
-| **🧰 Sub-Store 节点订阅转换核心** | `SNIPPET` | ✅ 默认启用 | [`SubStore.snippet`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/SubStore.snippet) |
-| **💬 百度贴吧去广告与帖内净化** | `CONF` | ✅ 默认启用 | [`TieBaAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/TieBaAds.conf) |
-| **🔓 微信外链自动解除拦截直开** | `CONF` | ✅ 默认启用 | [`UnblockURLinWeChat.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/UnblockURLinWeChat.conf) |
-| **👁️ 新浪微博去广告与信息流净化** | `CONF` | ✅ 默认启用 | [`WeiboAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/WeiboAds.conf) |
-| **🎬 YouTube 去广告与视频流优化 (Maasea)** | `CONF` | ✅ 默认启用 | [`YoutubeAds.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/YoutubeAds.conf) |
-| **📦 BoxJS 脚本与数据管理面板** | `CONF` | ✅ 默认启用 | [`boxjs.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/boxjs.conf) |
-| **👻 Soul 社交开屏与动态广告拦截** | `CONF` | ✅ 默认启用 | [`soul.conf`](https://raw.githubusercontent.com/Mygodsss/wang47/main/rewrite/QuantumultX/soul.conf) |
+| **🗺️ 高德地图去广告与首页精简** | `CONF` | ✅ 默认启用 | [`AmapAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/AmapAds.conf) |
+| **📱 微信小程序去广告与纯净体验** | `CONF` | ✅ 默认启用 | [`Applet.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/Applet.conf) |
+| **🌤️ 彩云天气去广告与免打扰** | `CONF` | ✅ 默认启用 | [`CaiYunAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/CaiYunAds.conf) |
+| **🐟 闲鱼去广告与推荐流净化** | `CONF` | ✅ 默认启用 | [`GoofishAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/GoofishAds.conf) |
+| **🛡️ 谷歌人机验证自动放行** | `SNIPPET` | ⏸️ 按需开启 | [`GoogleCAPTCHA.snippet`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/GoogleCAPTCHA.snippet) |
+| **🔍 Q-Search 浏览器快捷搜索增强** | `CONF` | ✅ 默认启用 | [`Q-Search.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/Q-Search.conf) |
+| **🎵 汽水音乐去广告与收听净化** | `CONF` | ✅ 默认启用 | [`QiShuiMusicAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/QiShuiMusicAds.conf) |
+| **🚫 全局 App 开屏广告通用拦截** | `CONF` | ⏸️ 按需开启 | [`StartUpAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/StartUpAds.conf) |
+| **🧰 Sub-Store 节点订阅转换核心** | `SNIPPET` | ✅ 默认启用 | [`SubStore.snippet`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/SubStore.snippet) |
+| **💬 百度贴吧去广告与帖内净化** | `CONF` | ✅ 默认启用 | [`TieBaAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/TieBaAds.conf) |
+| **🔓 微信外链自动解除拦截直开** | `CONF` | ✅ 默认启用 | [`UnblockURLinWeChat.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/UnblockURLinWeChat.conf) |
+| **👁️ 新浪微博去广告与信息流净化** | `CONF` | ✅ 默认启用 | [`WeiboAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/WeiboAds.conf) |
+| **🎬 YouTube 去广告与视频流优化 (Maasea)** | `CONF` | ✅ 默认启用 | [`YoutubeAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/YoutubeAds.conf) |
+| **📦 BoxJS 脚本与数据管理面板** | `CONF` | ✅ 默认启用 | [`boxjs.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/boxjs.conf) |
+| **👻 Soul 社交开屏与动态广告拦截** | `CONF` | ✅ 默认启用 | [`soul.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/soul.conf) |
 <!-- REWRITE_TABLE_END -->
 
 </details>
