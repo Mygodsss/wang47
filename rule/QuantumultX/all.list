@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-25 16:56:48 (UTC+8)
+# 更新时间: 2026-12-25 19:18:56 (UTC+8)
 
 HOST-SUFFIX,translate.googleapis.com,台湾节点
 HOST-SUFFIX,translate-pa.googleapis.com,台湾节点
@@ -2863,7 +2863,6 @@ HOST,lf16-effectcdn.byteeffecttos-g.com,TikTok
 HOST,lf16-pkgcdn.pitaya-clientai.com,TikTok
 HOST,p16-tiktokcdn-com.akamaized.net,TikTok
 HOST,trae-api-sg.mchost.guru,TikTok
-HOST-SUFFIX,bytedapm.com,TikTok
 HOST-SUFFIX,bytegecko-i18n.com,TikTok
 HOST-SUFFIX,byteintlapi.com,TikTok
 HOST-SUFFIX,byteoversea.com,TikTok
@@ -2874,12 +2873,10 @@ HOST-SUFFIX,capcutstatic.com,TikTok
 HOST-SUFFIX,ibytedtos.com,TikTok
 HOST-SUFFIX,ibyteimg.com,TikTok
 HOST-SUFFIX,ipstatp.com,TikTok
-HOST-SUFFIX,isnssdk.com,TikTok
 HOST-SUFFIX,marscode.com,TikTok
 HOST-SUFFIX,muscdn.com,TikTok
 HOST-SUFFIX,musical.ly,TikTok
 HOST-SUFFIX,sgpstatp.com,TikTok
-HOST-SUFFIX,snssdk.com,TikTok
 HOST-SUFFIX,tik-tokapi.com,TikTok
 HOST-SUFFIX,tiktok.com,TikTok
 HOST-SUFFIX,tiktokcdn-us.com,TikTok
@@ -2897,7 +2894,6 @@ USER-AGENT,TikTok*,TikTok
 HOST,ai.google.dev,海外视频
 HOST,aistudio.google.com,海外视频
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,海外视频
-HOST,api.githubcopilot.com,海外视频
 HOST,api.groq.com,海外视频
 HOST,api.okzy.tv,海外视频
 HOST,api.together.xyz,海外视频
@@ -2906,7 +2902,6 @@ HOST,apple.comscoreresearch.com,海外视频
 HOST,bcbolt446c5271-a.akamaihd.net,海外视频
 HOST,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv,海外视频
 HOST,console.groq.com,海外视频
-HOST,copilot-proxy.githubusercontent.com,海外视频
 HOST,cs428.wpc.edgecastcdn.net,海外视频
 HOST,dashasiafox.akamaized.netflix,海外视频
 HOST,daznfeeds.com.edgekey.net,海外视频
@@ -3074,8 +3069,6 @@ HOST-SUFFIX,cobuzz.fr,海外视频
 HOST-SUFFIX,content.jwplatform.com,海外视频
 HOST-SUFFIX,control.kochava.com,海外视频
 HOST-SUFFIX,conviva.com,海外视频
-HOST-SUFFIX,copilot.cloud.microsoft,海外视频
-HOST-SUFFIX,copilot.microsoft.com,海外视频
 HOST-SUFFIX,coronavirusnow.com,海外视频
 HOST-SUFFIX,cstatic.net,海外视频
 HOST-SUFFIX,curbed.com,海外视频
@@ -9331,6 +9324,7 @@ HOST-SUFFIX,byted.org,direct
 HOST-SUFFIX,bytedance.com,direct
 HOST-SUFFIX,bytedance.net,direct
 HOST-SUFFIX,bytedanceapi.com,direct
+HOST-SUFFIX,bytedapm.com,direct
 HOST-SUFFIX,bytedns.net,direct
 HOST-SUFFIX,bytedns1.com,direct
 HOST-SUFFIX,bytednsdoc.com,direct
@@ -11523,6 +11517,7 @@ HOST-SUFFIX,snapdrop.net,direct
 HOST-SUFFIX,snimay.com,direct
 HOST-SUFFIX,snodehome.com,direct
 HOST-SUFFIX,snowballsecurities.com,direct
+HOST-SUFFIX,snssdk.com,direct
 HOST-SUFFIX,snwx.com,direct
 HOST-SUFFIX,so.com,direct
 HOST-SUFFIX,sobot.com,direct

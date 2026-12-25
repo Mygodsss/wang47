@@ -1,3 +1,4 @@
+# upstream: local
 # NAME: GlobalMedia
 # AUTHOR: blackmatrix7
 # REPO: https://github.com/blackmatrix7/ios_rule_script
@@ -13,7 +14,6 @@
 HOST,ai.google.dev,GlobalMedia
 HOST,aistudio.google.com,GlobalMedia
 HOST,akmcdnoversea-tw.inter.ptqy.gitv.tv,GlobalMedia
-HOST,api.githubcopilot.com,GlobalMedia
 HOST,api.groq.com,GlobalMedia
 HOST,api.okzy.tv,GlobalMedia
 HOST,api.together.xyz,GlobalMedia
@@ -22,7 +22,6 @@ HOST,apple.comscoreresearch.com,GlobalMedia
 HOST,bcbolt446c5271-a.akamaihd.net,GlobalMedia
 HOST,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv,GlobalMedia
 HOST,console.groq.com,GlobalMedia
-HOST,copilot-proxy.githubusercontent.com,GlobalMedia
 HOST,cs428.wpc.edgecastcdn.net,GlobalMedia
 HOST,dashasiafox.akamaized.netflix,GlobalMedia
 HOST,daznfeeds.com.edgekey.net,GlobalMedia
@@ -200,8 +199,6 @@ HOST-SUFFIX,content.jwplatform.com,GlobalMedia
 HOST-SUFFIX,control.kochava.com,GlobalMedia
 HOST-SUFFIX,conviva.com,GlobalMedia
 HOST-SUFFIX,cookielaw.org,GlobalMedia
-HOST-SUFFIX,copilot.cloud.microsoft,GlobalMedia
-HOST-SUFFIX,copilot.microsoft.com,GlobalMedia
 HOST-SUFFIX,coronavirusnow.com,GlobalMedia
 HOST-SUFFIX,cstatic.net,GlobalMedia
 HOST-SUFFIX,curbed.com,GlobalMedia
@@ -675,7 +672,6 @@ HOST-SUFFIX,intl.iqiyi.com,GlobalMedia
 HOST-SUFFIX,iole.tv,GlobalMedia
 HOST-SUFFIX,ipstatp.com,GlobalMedia
 HOST-SUFFIX,iq.com,GlobalMedia
-HOST-SUFFIX,isnssdk.com,GlobalMedia
 HOST-SUFFIX,italkbb.com,GlobalMedia
 HOST-SUFFIX,italkbbtv.com,GlobalMedia
 HOST-SUFFIX,itv.com,GlobalMedia
@@ -969,7 +965,6 @@ HOST-SUFFIX,skygo.co.nz,GlobalMedia
 HOST-SUFFIX,skyking.com.tw,GlobalMedia
 HOST-SUFFIX,smartmediarep.com,GlobalMedia
 HOST-SUFFIX,sndcdn.com,GlobalMedia
-HOST-SUFFIX,snssdk.com,GlobalMedia
 HOST-SUFFIX,soccermatchpass.com,GlobalMedia
 HOST-SUFFIX,socdm.com,GlobalMedia
 HOST-SUFFIX,sorcerersarena.com,GlobalMedia

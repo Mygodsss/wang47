@@ -1,3 +1,4 @@
+# upstream: https://fastly.jsdelivr.net/gh/Repcz/Tool@X/QuantumultX/Rules/TikTok.list
 # NAME: TikTok
 # AUTHOR: blackmatrix7
 # REPO: https://github.com/blackmatrix7/ios_rule_script
@@ -11,7 +12,6 @@ HOST,lf16-effectcdn.byteeffecttos-g.com,TikTok
 HOST,lf16-pkgcdn.pitaya-clientai.com,TikTok
 HOST,p16-tiktokcdn-com.akamaized.net,TikTok
 HOST,trae-api-sg.mchost.guru,TikTok
-HOST-SUFFIX,bytedapm.com,TikTok
 HOST-SUFFIX,bytegecko-i18n.com,TikTok
 HOST-SUFFIX,byteintlapi.com,TikTok
 HOST-SUFFIX,byteoversea.com,TikTok
@@ -22,12 +22,10 @@ HOST-SUFFIX,capcutstatic.com,TikTok
 HOST-SUFFIX,ibytedtos.com,TikTok
 HOST-SUFFIX,ibyteimg.com,TikTok
 HOST-SUFFIX,ipstatp.com,TikTok
-HOST-SUFFIX,isnssdk.com,TikTok
 HOST-SUFFIX,marscode.com,TikTok
 HOST-SUFFIX,muscdn.com,TikTok
 HOST-SUFFIX,musical.ly,TikTok
 HOST-SUFFIX,sgpstatp.com,TikTok
-HOST-SUFFIX,snssdk.com,TikTok
 HOST-SUFFIX,tik-tokapi.com,TikTok
 HOST-SUFFIX,tiktok.com,TikTok
 HOST-SUFFIX,tiktokcdn-us.com,TikTok

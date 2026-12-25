@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-25 18:12:03 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,421` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-25 19:18:57 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,416` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -91,8 +91,8 @@
 | :--- | :---: | :---: | :---: | :---: |
 | 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/youtube.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/youtube.list) |
 | 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/netflix.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/netflix.list) |
-| 📺 海外主流流媒体合集 | `2,341` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/globalmedia.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/globalmedia.list) |
-| 🎵 TikTok 国际版短视频 | `35` 条 | `TikTok` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/tiktok.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/tiktok.list) |
+| 📺 海外主流流媒体合集 | `2,335` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/globalmedia.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/globalmedia.list) |
+| 🎵 TikTok 国际版短视频 | `32` 条 | `TikTok` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/tiktok.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/tiktok.list) |
 
 #### 🔍 Google 全家桶生态
 
@@ -168,8 +168,8 @@
 | `14` | ⛓️ Web3 钱包与基础设施 | `161` 条 | `crypto` | [查看文件](rule/QuantumultX/crypto.list) |
 | `15` | 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [查看文件](rule/QuantumultX/youtube.list) |
 | `16` | 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [查看文件](rule/QuantumultX/netflix.list) |
-| `17` | 🎵 TikTok 国际版短视频 | `35` 条 | `TikTok` | [查看文件](rule/QuantumultX/tiktok.list) |
-| `18` | 📺 海外主流流媒体合集 | `2,341` 条 | `海外视频` | [查看文件](rule/QuantumultX/globalmedia.list) |
+| `17` | 🎵 TikTok 国际版短视频 | `32` 条 | `TikTok` | [查看文件](rule/QuantumultX/tiktok.list) |
+| `18` | 📺 海外主流流媒体合集 | `2,335` 条 | `海外视频` | [查看文件](rule/QuantumultX/globalmedia.list) |
 | `19` | ✈️ 电报 Telegram 通讯 | `40` 条 | `telegram` | [查看文件](rule/QuantumultX/telegram.list) |
 | `20` | 🐦 推特 Twitter / X | `33` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/twitter.list) |
 | `21` | 💬 Discord 语音社区 | `29` 条 | `全球代理` | [查看文件](rule/QuantumultX/discord.list) |
@@ -204,21 +204,21 @@
 <!-- REWRITE_TABLE_START -->
 | 模块功能说明 | 类型 | 默认开关 | 独立远程订阅直链 |
 | :--- | :---: | :---: | :--- |
-| **🗺️ 高德地图去广告与首页精简** | `CONF` | ✅ 默认启用 | [`AmapAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/AmapAds.conf) |
-| **📱 微信小程序去广告与纯净体验** | `CONF` | ✅ 默认启用 | [`Applet.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/Applet.conf) |
-| **🌤️ 彩云天气去广告与免打扰** | `CONF` | ✅ 默认启用 | [`CaiYunAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/CaiYunAds.conf) |
-| **🐟 闲鱼去广告与推荐流净化** | `CONF` | ✅ 默认启用 | [`GoofishAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/GoofishAds.conf) |
-| **🛡️ 谷歌人机验证自动放行** | `SNIPPET` | ⏸️ 按需开启 | [`GoogleCAPTCHA.snippet`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/GoogleCAPTCHA.snippet) |
-| **🔍 Q-Search 浏览器快捷搜索增强** | `CONF` | ✅ 默认启用 | [`Q-Search.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/Q-Search.conf) |
-| **🎵 汽水音乐去广告与收听净化** | `CONF` | ✅ 默认启用 | [`QiShuiMusicAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/QiShuiMusicAds.conf) |
-| **🚫 全局 App 开屏广告通用拦截** | `CONF` | ⏸️ 按需开启 | [`StartUpAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/StartUpAds.conf) |
-| **🧰 Sub-Store 节点订阅转换核心** | `SNIPPET` | ✅ 默认启用 | [`SubStore.snippet`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/SubStore.snippet) |
-| **💬 百度贴吧去广告与帖内净化** | `CONF` | ✅ 默认启用 | [`TieBaAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/TieBaAds.conf) |
-| **🔓 微信外链自动解除拦截直开** | `CONF` | ✅ 默认启用 | [`UnblockURLinWeChat.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/UnblockURLinWeChat.conf) |
-| **👁️ 新浪微博去广告与信息流净化** | `CONF` | ✅ 默认启用 | [`WeiboAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/WeiboAds.conf) |
-| **🎬 YouTube 去广告与视频流优化 (Maasea)** | `CONF` | ✅ 默认启用 | [`YoutubeAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/YoutubeAds.conf) |
-| **📦 BoxJS 脚本与数据管理面板** | `CONF` | ✅ 默认启用 | [`boxjs.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/boxjs.conf) |
-| **👻 Soul 社交开屏与动态广告拦截** | `CONF` | ✅ 默认启用 | [`soul.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rewrite/QuantumultX/soul.conf) |
+| **🗺️ 高德地图去广告与首页精简** | `CONF` | ✅ 默认启用 | [`AmapAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/AmapAds.conf) |
+| **📱 微信小程序去广告与纯净体验** | `CONF` | ✅ 默认启用 | [`Applet.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/Applet.conf) |
+| **🌤️ 彩云天气去广告与免打扰** | `CONF` | ✅ 默认启用 | [`CaiYunAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/CaiYunAds.conf) |
+| **🐟 闲鱼去广告与推荐流净化** | `CONF` | ✅ 默认启用 | [`GoofishAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/GoofishAds.conf) |
+| **🛡️ 谷歌人机验证自动放行** | `SNIPPET` | ⏸️ 按需开启 | [`GoogleCAPTCHA.snippet`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/GoogleCAPTCHA.snippet) |
+| **🔍 Q-Search 浏览器快捷搜索增强** | `CONF` | ✅ 默认启用 | [`Q-Search.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@2543d8d/rewrite/QuantumultX/Q-Search.conf) |
+| **🎵 汽水音乐去广告与收听净化** | `CONF` | ✅ 默认启用 | [`QiShuiMusicAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@949ef00/rewrite/QuantumultX/QiShuiMusicAds.conf) |
+| **🚫 全局 App 开屏广告通用拦截** | `CONF` | ⏸️ 按需开启 | [`StartUpAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@d78b7cf/rewrite/QuantumultX/StartUpAds.conf) |
+| **🧰 Sub-Store 节点订阅转换核心** | `SNIPPET` | ✅ 默认启用 | [`SubStore.snippet`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@a918d63/rewrite/QuantumultX/SubStore.snippet) |
+| **💬 百度贴吧去广告与帖内净化** | `CONF` | ✅ 默认启用 | [`TieBaAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/TieBaAds.conf) |
+| **🔓 微信外链自动解除拦截直开** | `CONF` | ✅ 默认启用 | [`UnblockURLinWeChat.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/UnblockURLinWeChat.conf) |
+| **👁️ 新浪微博去广告与信息流净化** | `CONF` | ✅ 默认启用 | [`WeiboAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/WeiboAds.conf) |
+| **🎬 YouTube 去广告与视频流优化 (Maasea)** | `CONF` | ✅ 默认启用 | [`YoutubeAds.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/YoutubeAds.conf) |
+| **📦 BoxJS 脚本与数据管理面板** | `CONF` | ✅ 默认启用 | [`boxjs.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/boxjs.conf) |
+| **👻 Soul 社交开屏与动态广告拦截** | `CONF` | ✅ 默认启用 | [`soul.conf`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@b0a66b8/rewrite/QuantumultX/soul.conf) |
 <!-- REWRITE_TABLE_END -->
 
 </details>

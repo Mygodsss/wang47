@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-25 16:56:49 (UTC+8)
+# 更新时间: 2026-12-25 19:18:57 (UTC+8)
 
 DOMAIN-SUFFIX,translate.googleapis.com,台湾节点
 DOMAIN-SUFFIX,translate-pa.googleapis.com,台湾节点
@@ -2859,7 +2859,6 @@ DOMAIN,lf16-effectcdn.byteeffecttos-g.com,TikTok
 DOMAIN,lf16-pkgcdn.pitaya-clientai.com,TikTok
 DOMAIN,p16-tiktokcdn-com.akamaized.net,TikTok
 DOMAIN,trae-api-sg.mchost.guru,TikTok
-DOMAIN-SUFFIX,bytedapm.com,TikTok
 DOMAIN-SUFFIX,bytegecko-i18n.com,TikTok
 DOMAIN-SUFFIX,byteintlapi.com,TikTok
 DOMAIN-SUFFIX,byteoversea.com,TikTok
@@ -2870,12 +2869,10 @@ DOMAIN-SUFFIX,capcutstatic.com,TikTok
 DOMAIN-SUFFIX,ibytedtos.com,TikTok
 DOMAIN-SUFFIX,ibyteimg.com,TikTok
 DOMAIN-SUFFIX,ipstatp.com,TikTok
-DOMAIN-SUFFIX,isnssdk.com,TikTok
 DOMAIN-SUFFIX,marscode.com,TikTok
 DOMAIN-SUFFIX,muscdn.com,TikTok
 DOMAIN-SUFFIX,musical.ly,TikTok
 DOMAIN-SUFFIX,sgpstatp.com,TikTok
-DOMAIN-SUFFIX,snssdk.com,TikTok
 DOMAIN-SUFFIX,tik-tokapi.com,TikTok
 DOMAIN-SUFFIX,tiktok.com,TikTok
 DOMAIN-SUFFIX,tiktokcdn-us.com,TikTok
@@ -2893,7 +2890,6 @@ USER-AGENT,TikTok*,TikTok
 DOMAIN,ai.google.dev,海外视频
 DOMAIN,aistudio.google.com,海外视频
 DOMAIN,akmcdnoversea-tw.inter.ptqy.gitv.tv,海外视频
-DOMAIN,api.githubcopilot.com,海外视频
 DOMAIN,api.groq.com,海外视频
 DOMAIN,api.okzy.tv,海外视频
 DOMAIN,api.together.xyz,海外视频
@@ -2902,7 +2898,6 @@ DOMAIN,apple.comscoreresearch.com,海外视频
 DOMAIN,bcbolt446c5271-a.akamaihd.net,海外视频
 DOMAIN,chuangcachecdnoversea-tw.inter.ptqy.gitv.tv,海外视频
 DOMAIN,console.groq.com,海外视频
-DOMAIN,copilot-proxy.githubusercontent.com,海外视频
 DOMAIN,cs428.wpc.edgecastcdn.net,海外视频
 DOMAIN,dashasiafox.akamaized.netflix,海外视频
 DOMAIN,daznfeeds.com.edgekey.net,海外视频
@@ -3070,8 +3065,6 @@ DOMAIN-SUFFIX,cobuzz.fr,海外视频
 DOMAIN-SUFFIX,content.jwplatform.com,海外视频
 DOMAIN-SUFFIX,control.kochava.com,海外视频
 DOMAIN-SUFFIX,conviva.com,海外视频
-DOMAIN-SUFFIX,copilot.cloud.microsoft,海外视频
-DOMAIN-SUFFIX,copilot.microsoft.com,海外视频
 DOMAIN-SUFFIX,coronavirusnow.com,海外视频
 DOMAIN-SUFFIX,cstatic.net,海外视频
 DOMAIN-SUFFIX,curbed.com,海外视频
@@ -9305,6 +9298,7 @@ DOMAIN-SUFFIX,byted.org,DIRECT
 DOMAIN-SUFFIX,bytedance.com,DIRECT
 DOMAIN-SUFFIX,bytedance.net,DIRECT
 DOMAIN-SUFFIX,bytedanceapi.com,DIRECT
+DOMAIN-SUFFIX,bytedapm.com,DIRECT
 DOMAIN-SUFFIX,bytedns.net,DIRECT
 DOMAIN-SUFFIX,bytedns1.com,DIRECT
 DOMAIN-SUFFIX,bytednsdoc.com,DIRECT
@@ -11497,6 +11491,7 @@ DOMAIN-SUFFIX,snapdrop.net,DIRECT
 DOMAIN-SUFFIX,snimay.com,DIRECT
 DOMAIN-SUFFIX,snodehome.com,DIRECT
 DOMAIN-SUFFIX,snowballsecurities.com,DIRECT
+DOMAIN-SUFFIX,snssdk.com,DIRECT
 DOMAIN-SUFFIX,snwx.com,DIRECT
 DOMAIN-SUFFIX,so.com,DIRECT
 DOMAIN-SUFFIX,sobot.com,DIRECT

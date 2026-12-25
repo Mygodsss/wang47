@@ -293,16 +293,8 @@ RULES_MAP = {
     "🚫 隐私与广告追踪过滤": ["Advertising", "Privacy"]
 }
 
-# 上游自动同步列表（Gemini/OpenAI/交易所/Wise 已本地锁定，Advertising 已迁至文件头动态驱动）
-UPSTREAM_SYNC_TARGETS = [
-    "GoogleVoice", "YouTube", "GoogleDrive", "GoogleMaps", "Google",
-    "Stripe", "PayPal",
-    "Telegram", "Twitter", "Discord", "Reddit", "WeChat",
-    "Netflix", "TikTok", "GlobalMedia",
-    "GitHub", "Docker", "Microsoft",
-    "AppleProxy", "Apple",
-    "China"
-]
+# 所有规则已全面升级为文件头 # upstream: 动态驱动（不再硬编码已归档的 blackmatrix7）
+UPSTREAM_SYNC_TARGETS = []
 
 # 已清除退役的冗余文件名黑名单（防止误残留）
 DEPRECATED_RULES = {"claude", "spotify", "disney", "appletv", "custom", "coinbase", "kraken"}
@@ -914,6 +906,26 @@ def host_used_by_rule(host, rules_text):
     return host in rules_text or host.replace(".", r"\.") in rules_text
 
 
+def get_git_file_ref(path, default="main"):
+    """返回指定文件最近一次提交的短哈希；若工作区有未提交改动则打印提醒。"""
+    try:
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain", "--", path],
+            capture_output=True, text=True, timeout=5
+        )
+        if dirty.returncode == 0 and dirty.stdout.strip():
+            print(f"⚠️ [重写版本提示] {path} 存在未提交改动，请先 commit 该文件后再运行 sync_all.py 以刷新 @commit 号！")
+        res = subprocess.run(
+            ["git", "log", "-n", "1", "--format=%h", "--", path],
+            capture_output=True, text=True, timeout=5
+        )
+        if res.returncode == 0 and res.stdout.strip():
+            return res.stdout.strip()
+    except Exception:
+        pass
+    return default
+
+
 def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_warnings=None):
     qx_conf_path = "Profiles/QuantumultX.conf"
     if not os.path.exists(qx_conf_path):
@@ -962,16 +974,7 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_w
             if not (f_name.endswith(".conf") or f_name.endswith(".snippet")):
                 continue
             rw_path = os.path.join(qx_rw_dir, f_name)
-            rw_ref = "main"
-            try:
-                _res = subprocess.run(
-                    ["git", "log", "-n", "1", "--format=%h", "--", rw_path],
-                    capture_output=True, text=True, timeout=5
-                )
-                if _res.returncode == 0 and _res.stdout.strip():
-                    rw_ref = _res.stdout.strip()
-            except Exception:
-                pass
+            rw_ref = get_git_file_ref(rw_path)
             base = os.path.splitext(f_name)[0]
             chinese_tag = REWRITE_META.get(base.lower(), (f"🧩 {base}", True))[0]
             is_enabled = "true" if REWRITE_META.get(base.lower(), (None, True))[1] else "false"
@@ -1692,9 +1695,10 @@ def update_readme_markdown(qx_rule_dir="rule/QuantumultX", readme_path="README.m
                 bname = os.path.splitext(rf)[0]
                 tag, enabled = REWRITE_META.get(bname.lower(), (f"🧩 {bname}", True))
                 state_str = "✅ 默认启用" if enabled else "⏸️ 按需开启"
+                rw_ref = get_git_file_ref(os.path.join("rewrite/QuantumultX", rf))
                 qx_rows.append(
                     f"| **{tag}** | `{rf.split('.')[-1].upper()}` | {state_str} | "
-                    f"[`{rf}`](https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/rewrite/QuantumultX/{rf}) |"
+                    f"[`{rf}`](https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@{rw_ref}/rewrite/QuantumultX/{rf}) |"
                 )
             rw_table = "\n".join(qx_rows)
             if "<!-- REWRITE_TABLE_START -->" in text and "<!-- REWRITE_TABLE_END -->" in text:

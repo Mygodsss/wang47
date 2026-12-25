@@ -5,6 +5,19 @@
       "api.github.com",
       "HOST-KEYWORD,openai",
       "HOST-KEYWORD,alkalimakersuite-pa.clients6.google.com"
+    ],
+    "tiktok": [
+      "snssdk.com",
+      "bytedapm.com",
+      "isnssdk.com"
+    ],
+    "globalmedia": [
+      "snssdk.com",
+      "isnssdk.com",
+      "api.githubcopilot.com",
+      "copilot-proxy.githubusercontent.com",
+      "copilot.cloud.microsoft",
+      "copilot.microsoft.com"
     ]
   },
   "dedup_against": {
