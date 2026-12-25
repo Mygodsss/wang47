@@ -14,6 +14,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import time
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -961,13 +962,21 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_w
             if not (f_name.endswith(".conf") or f_name.endswith(".snippet")):
                 continue
             rw_path = os.path.join(qx_rw_dir, f_name)
-            with open(rw_path, "rb") as rwf:
-                rw_hash = hashlib.sha256(rwf.read()).hexdigest()[:8]
+            rw_ref = "main"
+            try:
+                _res = subprocess.run(
+                    ["git", "log", "-n", "1", "--format=%h", "--", rw_path],
+                    capture_output=True, text=True, timeout=5
+                )
+                if _res.returncode == 0 and _res.stdout.strip():
+                    rw_ref = _res.stdout.strip()
+            except Exception:
+                pass
             base = os.path.splitext(f_name)[0]
             chinese_tag = REWRITE_META.get(base.lower(), (f"🧩 {base}", True))[0]
             is_enabled = "true" if REWRITE_META.get(base.lower(), (None, True))[1] else "false"
             rewrite_remotes.append(
-                f"https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/rewrite/QuantumultX/{f_name}?v={rw_hash}, "
+                f"https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@{rw_ref}/rewrite/QuantumultX/{f_name}, "
                 f"tag={chinese_tag}, update-interval=86400, opt-parser=true, enabled={is_enabled}"
             )
 
