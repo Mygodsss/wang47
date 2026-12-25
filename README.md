@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-25 19:18:57 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,416` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-25 19:21:38 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,738` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -92,7 +92,7 @@
 | 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/youtube.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/youtube.list) |
 | 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/netflix.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/netflix.list) |
 | 📺 海外主流流媒体合集 | `2,335` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/globalmedia.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/globalmedia.list) |
-| 🎵 TikTok 国际版短视频 | `32` 条 | `TikTok` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/tiktok.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/tiktok.list) |
+| 🎵 TikTok 国际版短视频 | `81` 条 | `TikTok` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/tiktok.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/tiktok.list) |
 
 #### 🔍 Google 全家桶生态
 
@@ -108,10 +108,10 @@
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| ✈️ 电报 Telegram 通讯 | `40` 条 | `telegram` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/telegram.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/telegram.list) |
-| 🐦 推特 Twitter / X | `33` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/twitter.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/twitter.list) |
+| ✈️ 电报 Telegram 通讯 | `51` 条 | `telegram` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/telegram.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/telegram.list) |
+| 🐦 推特 Twitter / X | `34` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/twitter.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/twitter.list) |
 | 💬 Discord 语音社区 | `29` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/discord.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/discord.list) |
-| 🤖 红迪 Reddit 社区 | `8` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/reddit.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/reddit.list) |
+| 🤖 红迪 Reddit 社区 | `14` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/reddit.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/reddit.list) |
 
 #### 💻 开发者、金融与海外生态
 
@@ -119,11 +119,11 @@
 | :--- | :---: | :---: | :---: | :---: |
 | 🐙 GitHub 开发者代码仓 | `31` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/github.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/github.list) |
 | 🐳 Docker 容器与镜像源 | `7` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/docker.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/docker.list) |
-| 💻 微软服务与 Office | `712` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/microsoft.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/microsoft.list) |
+| 💻 微软服务与 Office | `669` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/microsoft.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/microsoft.list) |
 | 🏦 Wise 跨境汇款 | `4` 条 | `马来节点` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/wise.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/wise.list) |
 | 💳 Stripe 跨境支付网关 | `4` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/stripe.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/stripe.list) |
-| 💳 贝宝 PayPal 国际支付 | `248` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/paypal.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/paypal.list) |
-| 🍎 Apple 海外受限服务 | `44` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/appleproxy.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/appleproxy.list) |
+| 💳 贝宝 PayPal 国际支付 | `247` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/paypal.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/paypal.list) |
+| 🍎 Apple 海外受限服务 | `36` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/appleproxy.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/appleproxy.list) |
 
 #### 🍎 苹果与境内直连修正
 
@@ -131,7 +131,7 @@
 | :--- | :---: | :---: | :---: | :---: |
 | 🍎 苹果官方生态服务 | `1,880` 条 | `苹果服务` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/apple.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/apple.list) |
 | 🏦 香港银行与金融直连 | `39` 条 | `direct` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/hkbanks.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/hkbanks.list) |
-| 💬 微信与腾讯直连通信 | `43` 条 | `direct` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/wechat.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/wechat.list) |
+| 💬 微信与腾讯直连通信 | `341` 条 | `direct` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/wechat.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/wechat.list) |
 | 🛡️ 节点防断流与系统修正 | `12` 条 | `direct` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/unbreak.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/unbreak.list) |
 | 🇨🇳 大陆直连域名大合集 | `3,753` 条 | `direct` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/china.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/china.list) |
 
@@ -168,26 +168,26 @@
 | `14` | ⛓️ Web3 钱包与基础设施 | `161` 条 | `crypto` | [查看文件](rule/QuantumultX/crypto.list) |
 | `15` | 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [查看文件](rule/QuantumultX/youtube.list) |
 | `16` | 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [查看文件](rule/QuantumultX/netflix.list) |
-| `17` | 🎵 TikTok 国际版短视频 | `32` 条 | `TikTok` | [查看文件](rule/QuantumultX/tiktok.list) |
+| `17` | 🎵 TikTok 国际版短视频 | `81` 条 | `TikTok` | [查看文件](rule/QuantumultX/tiktok.list) |
 | `18` | 📺 海外主流流媒体合集 | `2,335` 条 | `海外视频` | [查看文件](rule/QuantumultX/globalmedia.list) |
-| `19` | ✈️ 电报 Telegram 通讯 | `40` 条 | `telegram` | [查看文件](rule/QuantumultX/telegram.list) |
-| `20` | 🐦 推特 Twitter / X | `33` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/twitter.list) |
+| `19` | ✈️ 电报 Telegram 通讯 | `51` 条 | `telegram` | [查看文件](rule/QuantumultX/telegram.list) |
+| `20` | 🐦 推特 Twitter / X | `34` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/twitter.list) |
 | `21` | 💬 Discord 语音社区 | `29` 条 | `全球代理` | [查看文件](rule/QuantumultX/discord.list) |
-| `22` | 🤖 红迪 Reddit 社区 | `8` 条 | `全球代理` | [查看文件](rule/QuantumultX/reddit.list) |
+| `22` | 🤖 红迪 Reddit 社区 | `14` 条 | `全球代理` | [查看文件](rule/QuantumultX/reddit.list) |
 | `23` | 🗺️ 谷歌地图与瓦片切片 | `10` 条 | `google` | [查看文件](rule/QuantumultX/googlemaps.list) |
 | `24` | 📞 Google Voice 虚拟号码 | `5` 条 | `google` | [查看文件](rule/QuantumultX/googlevoice.list) |
 | `25` | 💾 Google 云端硬盘 Drive | `8` 条 | `google` | [查看文件](rule/QuantumultX/googledrive.list) |
 | `26` | 🔍 Google 搜索与基础生态 | `719` 条 | `google` | [查看文件](rule/QuantumultX/google.list) |
 | `27` | 🐙 GitHub 开发者代码仓 | `31` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/github.list) |
 | `28` | 🐳 Docker 容器与镜像源 | `7` 条 | `全球代理` | [查看文件](rule/QuantumultX/docker.list) |
-| `29` | 💻 微软服务与 Office | `712` 条 | `全球代理` | [查看文件](rule/QuantumultX/microsoft.list) |
+| `29` | 💻 微软服务与 Office | `669` 条 | `全球代理` | [查看文件](rule/QuantumultX/microsoft.list) |
 | `30` | 🏦 Wise 跨境汇款 | `4` 条 | `马来节点` | [查看文件](rule/QuantumultX/wise.list) |
-| `31` | 💳 贝宝 PayPal 国际支付 | `248` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/paypal.list) |
+| `31` | 💳 贝宝 PayPal 国际支付 | `247` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/paypal.list) |
 | `32` | 💳 Stripe 跨境支付网关 | `4` 条 | `全球代理` | [查看文件](rule/QuantumultX/stripe.list) |
 | `33` | 🏦 香港银行与金融直连 | `39` 条 | `direct` | [查看文件](rule/QuantumultX/hkbanks.list) |
-| `34` | 🍎 Apple 海外受限服务 | `44` 条 | `全球代理` | [查看文件](rule/QuantumultX/appleproxy.list) |
+| `34` | 🍎 Apple 海外受限服务 | `36` 条 | `全球代理` | [查看文件](rule/QuantumultX/appleproxy.list) |
 | `35` | 🍎 苹果官方生态服务 | `1,880` 条 | `苹果服务` | [查看文件](rule/QuantumultX/apple.list) |
-| `36` | 💬 微信与腾讯直连通信 | `43` 条 | `direct` | [查看文件](rule/QuantumultX/wechat.list) |
+| `36` | 💬 微信与腾讯直连通信 | `341` 条 | `direct` | [查看文件](rule/QuantumultX/wechat.list) |
 | `37` | 🇨🇳 大陆直连域名大合集 | `3,753` 条 | `direct` | [查看文件](rule/QuantumultX/china.list) |
 <!-- RULE_TABLE_END -->
 

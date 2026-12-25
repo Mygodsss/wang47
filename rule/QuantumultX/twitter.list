@@ -1,12 +1,8 @@
 # upstream: https://fastly.jsdelivr.net/gh/Repcz/Tool@X/QuantumultX/Rules/Twitter.list
-# NAME: Twitter
-# AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-09-28 02:08:26
-# HOST-KEYWORD: 1
-# HOST-SUFFIX: 26
-# IP-CIDR: 6
-# TOTAL: 33
+
+# 规则名称: Twitter
+# 规则统计: 34
+
 HOST-SUFFIX,ads-twitter.com,Twitter
 HOST-SUFFIX,cms-twdigitalassets.com,Twitter
 HOST-SUFFIX,grok.com,Twitter
@@ -33,8 +29,9 @@ HOST-SUFFIX,twttr.net,Twitter
 HOST-SUFFIX,twvid.com,Twitter
 HOST-SUFFIX,vine.co,Twitter
 HOST-SUFFIX,x.com,Twitter
-HOST-KEYWORD,twitter,Twitter
+IP-CIDR,104.244.42.0/21,Twitter
 IP-CIDR,192.133.76.0/22,Twitter
+IP-CIDR,199.16.156.0/22,Twitter
 IP-CIDR,199.59.148.0/22,Twitter
 IP-CIDR,199.96.56.0/21,Twitter
 IP-CIDR,202.160.128.0/22,Twitter
