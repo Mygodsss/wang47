@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-25 16:56:49 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,421` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-25 16:57:29 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,421` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
