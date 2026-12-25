@@ -960,11 +960,14 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_w
         for f_name in sorted(os.listdir(qx_rw_dir)):
             if not (f_name.endswith(".conf") or f_name.endswith(".snippet")):
                 continue
+            rw_path = os.path.join(qx_rw_dir, f_name)
+            with open(rw_path, "rb") as rwf:
+                rw_hash = hashlib.sha256(rwf.read()).hexdigest()[:8]
             base = os.path.splitext(f_name)[0]
             chinese_tag = REWRITE_META.get(base.lower(), (f"🧩 {base}", True))[0]
             is_enabled = "true" if REWRITE_META.get(base.lower(), (None, True))[1] else "false"
             rewrite_remotes.append(
-                f"https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/rewrite/QuantumultX/{f_name}, "
+                f"https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/rewrite/QuantumultX/{f_name}?v={rw_hash}, "
                 f"tag={chinese_tag}, update-interval=86400, opt-parser=true, enabled={is_enabled}"
             )
 
