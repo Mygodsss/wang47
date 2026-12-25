@@ -278,7 +278,10 @@ flowchart LR
 
 ## 👏 致谢
 
-感谢本配置实际引用的规则源、脚本与图标项目作者：[blackmatrix7](https://github.com/blackmatrix7/ios_rule_script) · [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) · [yeahwu](https://github.com/yeahwu/Rules-For-Quantumult-X) · [KOP-XIAO](https://github.com/KOP-XIAO/QuantumultX) · [Koolson (Qure)](https://github.com/Koolson/Qure) · [Orz-3](https://github.com/Orz-3/mini) · [ddgksf2013](https://github.com/ddgksf2013) · [Maasea](https://github.com/Maasea/sgmodule)
+感谢本配置实际引用的开源项目与作者：
+- **规则源**：[blackmatrix7](https://github.com/blackmatrix7/ios_rule_script) · [ACL4SSR](https://github.com/ACL4SSR/ACL4SSR) · [TG-Twilight (秋风广告规则)](https://github.com/TG-Twilight/AWAvenue-Ads-Rule) · [HaGeZi](https://github.com/hagezi/dns-blocklists) · [Repcz](https://github.com/Repcz/Tool)
+- **重写与脚本**：[ddgksf2013](https://github.com/ddgksf2013) · [Maasea](https://github.com/Maasea/sgmodule) · [Sub-Store](https://github.com/sub-store-org/Sub-Store) · [chavyleung (BoxJS)](https://github.com/chavyleung/scripts) · [app2smile](https://github.com/app2smile/rules) · [NobyDa](https://github.com/NobyDa/Script) · [zZPiglet](https://github.com/zZPiglet/Task) · [89996462](https://github.com/89996462/Quantumult-X) · [KOP-XIAO](https://github.com/KOP-XIAO/QuantumultX)
+- **图标集**：[Koolson (Qure)](https://github.com/Koolson/Qure) · [Orz-3](https://github.com/Orz-3/mini)
 
 ---
 
