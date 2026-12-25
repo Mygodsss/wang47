@@ -228,33 +228,57 @@ def preserve_header_meta(file_path, new_content):
     return "\n".join(saved_headers + [""] + filtered_body) + "\n"
 
 
-def normalize_dynamic_upstream_content(raw_text, stem):
-    """若动态上游规则使用 Surge/Clash 的 DOMAIN* 语法，自动转译为 QX 标准格式"""
+PLAIN_DOMAIN_RE = re.compile(
+    r"^(?:\*\.)?\.?([a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+)$"
+)
+
+
+def normalize_dynamic_upstream_content(raw_text, stem, default_policy=None):
+    """若动态上游规则使用 Surge/Clash 的 DOMAIN* 语法或纯域名列表，自动转译为 QX 标准格式"""
     if not raw_text:
         return raw_text
     lines = raw_text.splitlines()
+    pol_default = default_policy or stem
     has_non_qx = any(
         l.strip().upper().startswith(("DOMAIN,", "DOMAIN-SUFFIX,", "DOMAIN-KEYWORD,", "IP-CIDR6,"))
         for l in lines
     )
-    if not has_non_qx:
-        return raw_text
-    out = []
-    for line in lines:
-        s = line.strip()
-        if not s or s.startswith(("#", ";", "//")):
-            out.append(line)
-            continue
-        parsed = normalize_rule_line(s)
-        if not parsed:
-            continue
-        rtype, target, has_no_resolve, explicit_pol = parsed
-        pol = explicit_pol or stem
-        if rtype in ("IP-CIDR", "IP6-CIDR") and has_no_resolve:
-            out.append(f"{rtype},{target},{pol},no-resolve")
-        else:
-            out.append(f"{rtype},{target},{pol}")
-    return "\n".join(out) + "\n"
+    if has_non_qx:
+        out = []
+        for line in lines:
+            s = line.strip()
+            if not s or s.startswith(("#", ";", "//")):
+                out.append(line)
+                continue
+            parsed = normalize_rule_line(s)
+            if not parsed:
+                continue
+            rtype, target, has_no_resolve, explicit_pol = parsed
+            pol = explicit_pol or pol_default
+            if rtype in ("IP-CIDR", "IP6-CIDR") and has_no_resolve:
+                out.append(f"{rtype},{target},{pol},no-resolve")
+            else:
+                out.append(f"{rtype},{target},{pol}")
+        return "\n".join(out) + "\n"
+
+    if count_valid_rules(raw_text) == 0:
+        out = []
+        converted = 0
+        for line in lines:
+            s = line.strip()
+            if not s or s.startswith(("#", ";", "//")):
+                out.append(line)
+                continue
+            if "," in s:
+                continue
+            m = PLAIN_DOMAIN_RE.match(s)
+            if m:
+                out.append(f"HOST-SUFFIX,{m.group(1)},{pol_default}")
+                converted += 1
+        if converted > 0:
+            return "\n".join(out) + "\n"
+
+    return raw_text
 
 
 RULES_MAP = {
@@ -265,7 +289,7 @@ RULES_MAP = {
     "✈️ 社交通讯与社区": ["Telegram", "Twitter", "Discord", "Reddit"],
     "💻 开发者、金融与海外生态": ["GitHub", "Docker", "Microsoft", "Wise", "Stripe", "PayPal", "AppleProxy"],
     "🍎 苹果与境内直连修正": ["Apple", "HKBanks", "WeChat", "Unbreak", "China"],
-    "🚫 隐私与广告追踪过滤": ["Advertising"]
+    "🚫 隐私与广告追踪过滤": ["Advertising", "Privacy"]
 }
 
 # 上游自动同步列表（Gemini/OpenAI/交易所/Wise 已本地锁定，Advertising 已迁至文件头动态驱动）
@@ -296,6 +320,7 @@ RULE_META = {
     "muse": ("🎨 Muse AI & Meta", "AI-Auto", 12),
     "unbreak": ("🛡️ 节点防断流与系统修正", "direct", 14),
     "advertising": ("🚫 广告与行为追踪拦截 (秋风轻量)", "reject", 15),
+    "privacy": ("🛡️ 苹果原生隐私与遥测拦截 (HaGeZi)", "reject", 16),
     "okx": ("🪙 欧易 OKX 交易所", "okx", 20),
     "binance": ("🪙 币安 Binance 交易所", "binance", 21),
     "bybit": ("🪙 Bybit 交易所", "bybit", 22),
@@ -694,9 +719,12 @@ def _fetch_single_target(name):
 
 def _fetch_dynamic_upstream(stem, url, fp):
     raw = fetch_data(url)
-    if not raw or count_valid_rules(raw) == 0:
-        return stem, fp, None
-    normalized = normalize_dynamic_upstream_content(raw, stem)
+    if not raw:
+        return stem, fp, None, None
+    default_policy = extract_header_meta(fp).get("policy")
+    normalized = normalize_dynamic_upstream_content(raw, stem, default_policy=default_policy)
+    if count_valid_rules(normalized) == 0:
+        return stem, fp, None, None
     if stem.lower() == "google":
         normalized = enhance_google_rules(normalized)
     normalized, removed = apply_exclude_rules(normalized, stem)
