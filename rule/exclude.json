@@ -9,7 +9,21 @@
     "tiktok": [
       "snssdk.com",
       "bytedapm.com",
-      "isnssdk.com"
+      "isnssdk.com",
+      "bytedance.com",
+      "bytedance.net",
+      "pstatp.com",
+      "musemuse.cn",
+      "p1-tt.byteimg.com",
+      "p1-tt-ipv6.byteimg.com",
+      "p3-tt-ipv6.byteimg.com",
+      "p9-tt.byteimg.com",
+      "p26-tt.byteimg.com",
+      "cocacola.co.jp",
+      "engagements.appsflyer.com",
+      "roovza-launches.appsflyersdk.com",
+      "api.snapkit.com",
+      "courses.snapsolve.com"
     ],
     "globalmedia": [
       "snssdk.com",
@@ -18,6 +32,9 @@
       "copilot-proxy.githubusercontent.com",
       "copilot.cloud.microsoft",
       "copilot.microsoft.com"
+    ],
+    "telegram": [
+      "api.mixpanel.com"
     ]
   },
   "dedup_against": {

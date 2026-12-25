@@ -1,12 +1,8 @@
 # upstream: https://fastly.jsdelivr.net/gh/Repcz/Tool@X/QuantumultX/Rules/TikTok.list
 
 # 规则名称: TikTok
-# 规则统计: 81
+# 规则统计: 67
 
-HOST,api.snapkit.com,TikTok
-HOST,cocacola.co.jp,TikTok
-HOST,courses.snapsolve.com,TikTok
-HOST,engagements.appsflyer.com,TikTok
 HOST,lf16-campaign.ttlstatic.com,TikTok
 HOST,lf16-csp.oecstatic.com,TikTok
 HOST,lf16-pkgcdn.pitaya-clientai.com,TikTok
@@ -16,14 +12,6 @@ HOST,lf19-pkgcdn.pitaya-clientai.com,TikTok
 HOST,lf19-scmcdn.oecstatic.com,TikTok
 HOST,musically-alternate.app.link,TikTok
 HOST,musically.app.link,TikTok
-HOST,p1-tt-ipv6.byteimg.com,TikTok
-HOST,p1-tt.byteimg.com,TikTok
-HOST,p26-tt.byteimg.com,TikTok
-HOST,p3-tt-ipv6.byteimg.com,TikTok
-HOST,p9-tt.byteimg.com,TikTok
-HOST,roovza-launches.appsflyersdk.com,TikTok
-HOST-SUFFIX,bytedance.com,TikTok
-HOST-SUFFIX,bytedance.net,TikTok
 HOST-SUFFIX,bytefcdn-oversea.com,TikTok
 HOST-SUFFIX,bytefcdn-ttpeu.com,TikTok
 HOST-SUFFIX,bytegecko-i18n.com,TikTok
@@ -40,9 +28,7 @@ HOST-SUFFIX,ibytedtos.com,TikTok
 HOST-SUFFIX,ibyteimg.com,TikTok
 HOST-SUFFIX,ipstatp.com,TikTok
 HOST-SUFFIX,muscdn.com,TikTok
-HOST-SUFFIX,musemuse.cn,TikTok
 HOST-SUFFIX,musical.ly,TikTok
-HOST-SUFFIX,pstatp.com,TikTok
 HOST-SUFFIX,sgpstatp.com,TikTok
 HOST-SUFFIX,sgsnssdk.com,TikTok
 HOST-SUFFIX,tik-tokapi.com,TikTok

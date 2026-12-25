@@ -1,10 +1,6 @@
 # Shadowrocket 规则集: 🎵 TikTok 国际版短视频
 # 同步源: rule/QuantumultX/tiktok.list
 
-DOMAIN,api.snapkit.com
-DOMAIN,cocacola.co.jp
-DOMAIN,courses.snapsolve.com
-DOMAIN,engagements.appsflyer.com
 DOMAIN,lf16-campaign.ttlstatic.com
 DOMAIN,lf16-csp.oecstatic.com
 DOMAIN,lf16-pkgcdn.pitaya-clientai.com
@@ -14,14 +10,6 @@ DOMAIN,lf19-pkgcdn.pitaya-clientai.com
 DOMAIN,lf19-scmcdn.oecstatic.com
 DOMAIN,musically-alternate.app.link
 DOMAIN,musically.app.link
-DOMAIN,p1-tt-ipv6.byteimg.com
-DOMAIN,p1-tt.byteimg.com
-DOMAIN,p26-tt.byteimg.com
-DOMAIN,p3-tt-ipv6.byteimg.com
-DOMAIN,p9-tt.byteimg.com
-DOMAIN,roovza-launches.appsflyersdk.com
-DOMAIN-SUFFIX,bytedance.com
-DOMAIN-SUFFIX,bytedance.net
 DOMAIN-SUFFIX,bytefcdn-oversea.com
 DOMAIN-SUFFIX,bytefcdn-ttpeu.com
 DOMAIN-SUFFIX,bytegecko-i18n.com
@@ -38,9 +26,7 @@ DOMAIN-SUFFIX,ibytedtos.com
 DOMAIN-SUFFIX,ibyteimg.com
 DOMAIN-SUFFIX,ipstatp.com
 DOMAIN-SUFFIX,muscdn.com
-DOMAIN-SUFFIX,musemuse.cn
 DOMAIN-SUFFIX,musical.ly
-DOMAIN-SUFFIX,pstatp.com
 DOMAIN-SUFFIX,sgpstatp.com
 DOMAIN-SUFFIX,sgsnssdk.com
 DOMAIN-SUFFIX,tik-tokapi.com

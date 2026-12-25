@@ -1,7 +1,6 @@
 # Shadowrocket 规则集: ✈️ 电报 Telegram 通讯
 # 同步源: rule/QuantumultX/telegram.list
 
-DOMAIN,api.mixpanel.com
 DOMAIN,events-gateway.ncdev.site
 DOMAIN-SUFFIX,cdn-telegram.org
 DOMAIN-SUFFIX,comments.app

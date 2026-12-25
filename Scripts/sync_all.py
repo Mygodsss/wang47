@@ -283,10 +283,10 @@ def normalize_dynamic_upstream_content(raw_text, stem, default_policy=None):
 
 
 RULES_MAP = {
-    "🤖 前沿 AI 与智能体": ["Gemini", "OpenAI", "Muse"],
+    "🤖 前沿 AI 与智能体": ["Gemini", "OpenAI", "Muse", "OtherAI"],
     "🪙 Web3 与加密货币": ["OKX", "Binance", "Bybit", "Bitget", "Gate", "Crypto"],
     "🎬 海外流媒体与短视频": ["YouTube", "Netflix", "GlobalMedia", "TikTok"],
-    "🔍 Google 全家桶生态": ["Google", "GoogleMaps", "GoogleDrive", "GoogleVoice"],
+    "🔍 Google 全家桶生态": ["Translate", "Google", "GoogleMaps", "GoogleDrive", "GoogleVoice"],
     "✈️ 社交通讯与社区": ["Telegram", "Twitter", "Discord", "Reddit"],
     "💻 开发者、金融与海外生态": ["GitHub", "Docker", "Microsoft", "Wise", "Stripe", "PayPal", "AppleProxy"],
     "🍎 苹果与境内直连修正": ["Apple", "HKBanks", "WeChat", "Unbreak", "China"],

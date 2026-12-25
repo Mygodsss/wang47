@@ -1,9 +1,8 @@
 # upstream: https://fastly.jsdelivr.net/gh/Repcz/Tool@X/QuantumultX/Rules/Telegram.list
 
 # 规则名称: Telegram
-# 规则统计: 51
+# 规则统计: 50
 
-HOST,api.mixpanel.com,Telegram
 HOST,events-gateway.ncdev.site,Telegram
 HOST-SUFFIX,cdn-telegram.org,Telegram
 HOST-SUFFIX,comments.app,Telegram
