@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-26 10:28:11 (UTC+8)
+# 更新时间: 2026-12-27 07:28:30 (UTC+8)
 
 HOST-SUFFIX,translate.googleapis.com,台湾节点
 HOST-SUFFIX,translate-pa.googleapis.com,台湾节点
@@ -197,6 +197,7 @@ HOST,ad.iot.360.cn,reject
 HOST,ad.jia.360.cn,reject
 HOST,ad.life.360.cn,reject
 HOST,ad.maoyan.com,reject
+HOST,ad.nbxskeji.com,reject
 HOST,ad.partner.gifshow.com,reject
 HOST,ad.player.baidu.com,reject
 HOST,ad.qingting.fm,reject
@@ -459,10 +460,12 @@ HOST,business-api.tiktok.com,reject
 HOST,c.bidtoolads.com,reject
 HOST,c.etoolads.cn,reject
 HOST,c.evidon.com,reject
+HOST,c.gdt.qq.com,reject
 HOST,c.gj.qq.com,reject
 HOST,c.kuaiduizuoye.com,reject
 HOST,c.sayhi.360.cn,reject
 HOST,c2.gdt.qq.com,reject
+HOST,c3.gdt.qq.com,reject
 HOST,canvas-cdn.gdt.qq.com,reject
 HOST,catalog.fjwhcbsh.com,reject
 HOST,cbjs.baidu.com,reject
@@ -861,6 +864,7 @@ HOST,qzs.gdtimg.com,reject
 HOST,recmd-cmp.hismarttv.com,reject
 HOST,recommend-drcn.hms.dbankcloud.cn,reject
 HOST,report.dxunion.cn,reject
+HOST,report.shunchangzhixing.com,reject
 HOST,report.tencentmusic.com,reject
 HOST,report.tv.kohesport.qq.com,reject
 HOST,res.hubcloud.com.cn,reject
@@ -892,6 +896,7 @@ HOST,samsungads.com,reject
 HOST,saxysec.com,reject
 HOST,scs.openspeech.cn,reject
 HOST,sdk-ab-config.qquanquan.com,reject
+HOST,sdk-adx.shanghailingye.cn,reject
 HOST,sdk-cache.video.ptqy.gitv.tv,reject
 HOST,sdk-track.66mobi.com,reject
 HOST,sdk.1rtb.net,reject
@@ -915,6 +920,7 @@ HOST,sdkconfig.ad.intl.xiaomi.com,reject
 HOST,sdkconfig.ad.xiaomi.com,reject
 HOST,sdkconfig.play.aiseet.atianqi.com,reject
 HOST,sdkconfig.video.qq.com,reject
+HOST,sdkg.fancyapi.com,reject
 HOST,sdklog.zhangyuyidong.cn,reject
 HOST,sdkoptedge.chinanetcenter.com,reject
 HOST,sdkreport.e.qq.com,reject
@@ -932,6 +938,7 @@ HOST,service.changhong.upgrade2.huan.tv,reject
 HOST,service.vmos.cn,reject
 HOST,sf16-static.i18n-pglstatp.com,reject
 HOST,sf3-fe-tos.pglstatp-toutiao.com,reject
+HOST,sf6-fe-tos.pglstatp-toutiao.com,reject
 HOST,shihuo-new.log.shihuocdn.cn,reject
 HOST,shihuo.log.shihuocdn.cn,reject
 HOST,shouji.sogou.com,reject
@@ -952,6 +959,7 @@ HOST,stat.dongqiudi.com,reject
 HOST,stat.y.qq.com,reject
 HOST,static-s.iqiyi.com,reject
 HOST,static.ads-twitter.com,reject
+HOST,static.fancyapi.com,reject
 HOST,statichf.shihuocdn.cn,reject
 HOST,statics.woozooo.com,reject
 HOST,stats.wp.com,reject
@@ -992,6 +1000,7 @@ HOST,tj.b.qq.com,reject
 HOST,tj.video.qq.com,reject
 HOST,tk.anythinktech.com,reject
 HOST,tk.statisticslinks.com,reject
+HOST,tm.sigmob.cn,reject
 HOST,tmead.y.qq.com,reject
 HOST,tmeadcomm.y.qq.com,reject
 HOST,tmfmazu-wangka.m.qq.com,reject
@@ -1028,6 +1037,7 @@ HOST,tracker.gitee.com,reject
 HOST,tracking-adnet.vivo.com.cn,reject
 HOST,tracking.miui.com,reject
 HOST,tracking.rus.miui.com,reject
+HOST,tstatic.66mobi.com,reject
 HOST,tuiguang.meitu.com,reject
 HOST,tvapp.hpplay.cn,reject
 HOST,tvuser-ch.cedock.com,reject
@@ -1043,6 +1053,7 @@ HOST,udcm.yahoo.com,reject
 HOST,uedas.qidian.com,reject
 HOST,uhabo.com,reject
 HOST,ulog-sdk.gifshow.com,reject
+HOST,ulog-sdk.ksapisrv.com,reject
 HOST,ulogjs.gifshow.com,reject
 HOST,ulogs.umeng.com,reject
 HOST,ulogs.umengcloud.com,reject
@@ -1051,6 +1062,7 @@ HOST,umengjmacs.m.taobao.com,reject
 HOST,umini.shujupie.com,reject
 HOST,union-mlog.bigda.com,reject
 HOST,union-record.oss-cn-zhangjiakou.aliyuncs.com,reject
+HOST,union.eff.qq.com,reject
 HOST,unityads.unity3d.com,reject
 HOST,upc.zztfly.com,reject
 HOST,update.avlyun.sec.miui.com,reject
@@ -1064,6 +1076,7 @@ HOST,utoken.umeng.com,reject
 HOST,v.110route.cn,reject
 HOST,v.adintl.cn,reject
 HOST,v.adx.hubcloud.com.cn,reject
+HOST,v.gdt.qq.com,reject
 HOST,v1-ad.video.yximgs.com,reject
 HOST,v2-ad.video.yximgs.com,reject
 HOST,v2-api-channel-launcher.hismarttv.com,reject
@@ -1072,6 +1085,7 @@ HOST,v2.reachmax.cn,reject
 HOST,v2mi.gdt.qq.com,reject
 HOST,v3-ad.video.yximgs.com,reject
 HOST,v3.gdt.qq.com,reject
+HOST,v3mi.gdt.qq.com,reject
 HOST,vd6.l.qq.com,reject
 HOST,video-ad.sm.cn,reject
 HOST,video-dsp.pddpic.com,reject
@@ -1138,6 +1152,8 @@ HOST-SUFFIX,adintl.cn,reject
 HOST-SUFFIX,adsmoloco.com,reject
 HOST-SUFFIX,adx.adwangmai.com,reject
 HOST-SUFFIX,data.hicloud.com,reject
+HOST-SUFFIX,fancyapi.com,reject
+HOST-SUFFIX,pglstatp-toutiao.com,reject
 HOST-SUFFIX,ubixioe.com,reject
 HOST-SUFFIX,unityads.unity3d.com,reject
 HOST-SUFFIX,vlion.cn,reject
@@ -11223,7 +11239,6 @@ HOST-SUFFIX,pchome.net,direct
 HOST-SUFFIX,pcpop.com,direct
 HOST-SUFFIX,pddpic.com,direct
 HOST-SUFFIX,peccn.com,direct
-HOST-SUFFIX,pglstatp-toutiao.com,direct
 HOST-SUFFIX,pgyer.com,direct
 HOST-SUFFIX,pgzs.com,direct
 HOST-SUFFIX,pharmacodia.com,direct

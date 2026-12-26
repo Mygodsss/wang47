@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-26 10:28:12 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,426` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-27 07:28:31 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,441` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -139,7 +139,7 @@
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/advertising.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/advertising.list) |
+| 🚫 广告与行为追踪拦截 (秋风轻量) | `1,013` 条 | `reject` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/advertising.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/advertising.list) |
 | 🛡️ 苹果原生隐私与遥测拦截 (HaGeZi) | `97` 条 | `reject` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/privacy.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/privacy.list) |
 <!-- ROUTING_CATS_END -->
 
@@ -158,7 +158,7 @@
 | `04` | 🎨 Muse AI & Meta | `17` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/muse.list) |
 | `05` | ⚡ Other AI (Grok/Cursor/Poe) | `26` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/otherai.list) |
 | `06` | 🛡️ 节点防断流与系统修正 | `12` 条 | `direct` | [查看文件](rule/QuantumultX/unbreak.list) |
-| `07` | 🚫 广告与行为追踪拦截 (秋风轻量) | `997` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
+| `07` | 🚫 广告与行为追踪拦截 (秋风轻量) | `1,013` 条 | `reject` | [查看文件](rule/QuantumultX/advertising.list) |
 | `08` | 🛡️ 苹果原生隐私与遥测拦截 (HaGeZi) | `97` 条 | `reject` | [查看文件](rule/QuantumultX/privacy.list) |
 | `09` | 🪙 欧易 OKX 交易所 | `12` 条 | `okx` | [查看文件](rule/QuantumultX/okx.list) |
 | `10` | 🪙 币安 Binance 交易所 | `50` 条 | `binance` | [查看文件](rule/QuantumultX/binance.list) |
