@@ -1,0 +1,3 @@
+{
+  "install": "sed -i '/case \\$- in/,/esac/d' ~/.bashrc 2>/dev/null || true && if [ \"$(git rev-parse --is-shallow-repository 2>/dev/null)\" = \"true\" ]; then gh auth status >/dev/null 2>&1 || true; git fetch --unshallow; fi && PYTHONDONTWRITEBYTECODE=1 python3 -m py_compile Scripts/sync_all.py Scripts/controller.py && for f in Scripts/*/*.js; do node --check \"$f\"; done"
+}
