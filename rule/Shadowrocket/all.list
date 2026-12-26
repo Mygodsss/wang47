@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-25 19:59:36 (UTC+8)
+# 更新时间: 2026-12-26 10:09:02 (UTC+8)
 
 DOMAIN-SUFFIX,translate.googleapis.com,台湾节点
 DOMAIN-SUFFIX,translate-pa.googleapis.com,台湾节点
@@ -3080,7 +3080,6 @@ DOMAIN-SUFFIX,cbssvideo.com,海外视频
 DOMAIN-SUFFIX,cbstelevisioncity.com,海外视频
 DOMAIN-SUFFIX,cdn.optimizely.com,海外视频
 DOMAIN-SUFFIX,cf-images.ap-southeast-1.prod.boltdns.net,海外视频
-DOMAIN-SUFFIX,challenges.cloudflare.com,海外视频
 DOMAIN-SUFFIX,channel4.com,海外视频
 DOMAIN-SUFFIX,channel5.com,海外视频
 DOMAIN-SUFFIX,chocotv.com.tw,海外视频
@@ -5820,6 +5819,7 @@ DOMAIN-SUFFIX,rawgit.com,AI-Auto
 DOMAIN-SUFFIX,rawgithub.com,AI-Auto
 DOMAIN-SUFFIX,repo.new,AI-Auto
 DOMAIN-SUFFIX,thegithubshop.com,AI-Auto
+DOMAIN-SUFFIX,jsdelivr.net,AI-Auto
 DOMAIN-KEYWORD,github,AI-Auto
 DOMAIN,d1q6f0aelx0por.cloudfront.net,全球代理
 DOMAIN,d2wy8f7a9ursnm.cloudfront.net,全球代理

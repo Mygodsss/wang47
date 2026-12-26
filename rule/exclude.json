@@ -31,7 +31,8 @@
       "api.githubcopilot.com",
       "copilot-proxy.githubusercontent.com",
       "copilot.cloud.microsoft",
-      "copilot.microsoft.com"
+      "copilot.microsoft.com",
+      "challenges.cloudflare.com"
     ],
     "telegram": [
       "api.mixpanel.com"

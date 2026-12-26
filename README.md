@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-25 19:59:36 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,427` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-26 10:09:02 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,427` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -91,7 +91,7 @@
 | :--- | :---: | :---: | :---: | :---: |
 | 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/youtube.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/youtube.list) |
 | 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/netflix.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/netflix.list) |
-| 📺 海外主流流媒体合集 | `2,335` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/globalmedia.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/globalmedia.list) |
+| 📺 海外主流流媒体合集 | `2,334` 条 | `海外视频` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/globalmedia.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/globalmedia.list) |
 | 🎵 TikTok 国际版短视频 | `67` 条 | `TikTok` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/tiktok.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/tiktok.list) |
 
 #### 🔍 Google 全家桶生态
@@ -117,7 +117,7 @@
 
 | 服务名称 | 规则条数 | 默认策略组 | QX 订阅直链 | 小火箭订阅直链 |
 | :--- | :---: | :---: | :---: | :---: |
-| 🐙 GitHub 开发者代码仓 | `31` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/github.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/github.list) |
+| 🐙 GitHub 开发者代码仓 | `32` 条 | `AI-Auto` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/github.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/github.list) |
 | 🐳 Docker 容器与镜像源 | `7` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/docker.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/docker.list) |
 | 💻 微软服务与 Office | `669` 条 | `全球代理` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/microsoft.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/microsoft.list) |
 | 🏦 Wise 跨境汇款 | `4` 条 | `马来节点` | [`QX`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/QuantumultX/wise.list) | [`Shadowrocket`](https://fastly.jsdelivr.net/gh/Mygodsss/wang47@main/rule/Shadowrocket/wise.list) |
@@ -169,7 +169,7 @@
 | `15` | 🎬 油管 YouTube (含推流CDN) | `196` 条 | `海外视频` | [查看文件](rule/QuantumultX/youtube.list) |
 | `16` | 🍿 奈飞 Netflix 影音 | `1,158` 条 | `海外视频` | [查看文件](rule/QuantumultX/netflix.list) |
 | `17` | 🎵 TikTok 国际版短视频 | `67` 条 | `TikTok` | [查看文件](rule/QuantumultX/tiktok.list) |
-| `18` | 📺 海外主流流媒体合集 | `2,335` 条 | `海外视频` | [查看文件](rule/QuantumultX/globalmedia.list) |
+| `18` | 📺 海外主流流媒体合集 | `2,334` 条 | `海外视频` | [查看文件](rule/QuantumultX/globalmedia.list) |
 | `19` | ✈️ 电报 Telegram 通讯 | `50` 条 | `telegram` | [查看文件](rule/QuantumultX/telegram.list) |
 | `20` | 🐦 推特 Twitter / X | `34` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/twitter.list) |
 | `21` | 💬 Discord 语音社区 | `29` 条 | `全球代理` | [查看文件](rule/QuantumultX/discord.list) |
@@ -178,7 +178,7 @@
 | `24` | 📞 Google Voice 虚拟号码 | `5` 条 | `google` | [查看文件](rule/QuantumultX/googlevoice.list) |
 | `25` | 💾 Google 云端硬盘 Drive | `8` 条 | `google` | [查看文件](rule/QuantumultX/googledrive.list) |
 | `26` | 🔍 Google 搜索与基础生态 | `719` 条 | `google` | [查看文件](rule/QuantumultX/google.list) |
-| `27` | 🐙 GitHub 开发者代码仓 | `31` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/github.list) |
+| `27` | 🐙 GitHub 开发者代码仓 | `32` 条 | `AI-Auto` | [查看文件](rule/QuantumultX/github.list) |
 | `28` | 🐳 Docker 容器与镜像源 | `7` 条 | `全球代理` | [查看文件](rule/QuantumultX/docker.list) |
 | `29` | 💻 微软服务与 Office | `669` 条 | `全球代理` | [查看文件](rule/QuantumultX/microsoft.list) |
 | `30` | 🏦 Wise 跨境汇款 | `4` 条 | `马来节点` | [查看文件](rule/QuantumultX/wise.list) |

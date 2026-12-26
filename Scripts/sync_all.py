@@ -1348,7 +1348,7 @@ def assemble_shadowrocket_conf(repo_user="Mygodsss", repo_name="wang47", policy_
     if not sr_local_rules:
         sr_local_rules = [
             "DOMAIN-SUFFIX,githubusercontent.com,AI-Auto",
-            "DOMAIN-SUFFIX,jsdelivr.net,全球代理",
+            "DOMAIN-SUFFIX,jsdelivr.net,AI-Auto",
             "IP-CIDR,10.0.0.0/8,DIRECT,no-resolve",
             "IP-CIDR,127.0.0.0/8,DIRECT,no-resolve",
             "IP-CIDR,172.16.0.0/12,DIRECT,no-resolve",

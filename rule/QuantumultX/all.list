@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-25 19:59:35 (UTC+8)
+# 更新时间: 2026-12-26 10:09:01 (UTC+8)
 
 HOST-SUFFIX,translate.googleapis.com,台湾节点
 HOST-SUFFIX,translate-pa.googleapis.com,台湾节点
@@ -3084,7 +3084,6 @@ HOST-SUFFIX,cbssvideo.com,海外视频
 HOST-SUFFIX,cbstelevisioncity.com,海外视频
 HOST-SUFFIX,cdn.optimizely.com,海外视频
 HOST-SUFFIX,cf-images.ap-southeast-1.prod.boltdns.net,海外视频
-HOST-SUFFIX,challenges.cloudflare.com,海外视频
 HOST-SUFFIX,channel4.com,海外视频
 HOST-SUFFIX,channel5.com,海外视频
 HOST-SUFFIX,chocotv.com.tw,海外视频
@@ -5830,6 +5829,7 @@ HOST-SUFFIX,rawgit.com,AI-Auto
 HOST-SUFFIX,rawgithub.com,AI-Auto
 HOST-SUFFIX,repo.new,AI-Auto
 HOST-SUFFIX,thegithubshop.com,AI-Auto
+HOST-SUFFIX,jsdelivr.net,AI-Auto
 HOST-KEYWORD,github,AI-Auto
 HOST,d1q6f0aelx0por.cloudfront.net,全球代理
 HOST,d2wy8f7a9ursnm.cloudfront.net,全球代理
