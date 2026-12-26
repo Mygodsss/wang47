@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-26 10:09:01 (UTC+8)
+# 更新时间: 2026-12-26 10:28:11 (UTC+8)
 
 HOST-SUFFIX,translate.googleapis.com,台湾节点
 HOST-SUFFIX,translate-pa.googleapis.com,台湾节点
@@ -5799,11 +5799,9 @@ IP-CIDR,8.8.4.4/32,google,no-resolve
 IP-CIDR,142.250.0.0/15,google,no-resolve
 IP-CIDR,172.217.0.0/16,google,no-resolve
 IP-CIDR,216.58.192.0/19,google,no-resolve
-HOST-SUFFIX,atom.io,AI-Auto
 HOST-SUFFIX,dependabot.com,AI-Auto
 HOST-SUFFIX,ghcr.io,AI-Auto
 HOST-SUFFIX,git.io,AI-Auto
-HOST-SUFFIX,github-atom-io-herokuapp-com.freetls.fastly.net,AI-Auto
 HOST-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com,AI-Auto
 HOST-SUFFIX,github-cloud.s3.amazonaws.com,AI-Auto
 HOST-SUFFIX,github.blog,AI-Auto
@@ -5820,16 +5818,17 @@ HOST-SUFFIX,githubpreview.dev,AI-Auto
 HOST-SUFFIX,githubstatus.com,AI-Auto
 HOST-SUFFIX,githubuniverse.com,AI-Auto
 HOST-SUFFIX,githubusercontent.com,AI-Auto
+HOST-SUFFIX,gitlab.com,AI-Auto
+HOST-SUFFIX,jsdelivr.net,AI-Auto
 HOST-SUFFIX,myoctocat.com,AI-Auto
 HOST-SUFFIX,npm.community,AI-Auto
 HOST-SUFFIX,npmjs.com,AI-Auto
 HOST-SUFFIX,npmjs.org,AI-Auto
 HOST-SUFFIX,opensource.guide,AI-Auto
-HOST-SUFFIX,rawgit.com,AI-Auto
 HOST-SUFFIX,rawgithub.com,AI-Auto
 HOST-SUFFIX,repo.new,AI-Auto
 HOST-SUFFIX,thegithubshop.com,AI-Auto
-HOST-SUFFIX,jsdelivr.net,AI-Auto
+HOST-SUFFIX,unpkg.com,AI-Auto
 HOST-KEYWORD,github,AI-Auto
 HOST,d1q6f0aelx0por.cloudfront.net,全球代理
 HOST,d2wy8f7a9ursnm.cloudfront.net,全球代理

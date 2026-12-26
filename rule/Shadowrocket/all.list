@@ -1,5 +1,5 @@
 # Shadowrocket 全量自动化集成规则表 (与 Quantumult X 实时同步)
-# 更新时间: 2026-12-26 10:09:02 (UTC+8)
+# 更新时间: 2026-12-26 10:28:12 (UTC+8)
 
 DOMAIN-SUFFIX,translate.googleapis.com,台湾节点
 DOMAIN-SUFFIX,translate-pa.googleapis.com,台湾节点
@@ -5789,11 +5789,9 @@ IP-CIDR,8.8.4.4/32,google,no-resolve
 IP-CIDR,142.250.0.0/15,google,no-resolve
 IP-CIDR,172.217.0.0/16,google,no-resolve
 IP-CIDR,216.58.192.0/19,google,no-resolve
-DOMAIN-SUFFIX,atom.io,AI-Auto
 DOMAIN-SUFFIX,dependabot.com,AI-Auto
 DOMAIN-SUFFIX,ghcr.io,AI-Auto
 DOMAIN-SUFFIX,git.io,AI-Auto
-DOMAIN-SUFFIX,github-atom-io-herokuapp-com.freetls.fastly.net,AI-Auto
 DOMAIN-SUFFIX,github-avatars.oss-cn-hongkong.aliyuncs.com,AI-Auto
 DOMAIN-SUFFIX,github-cloud.s3.amazonaws.com,AI-Auto
 DOMAIN-SUFFIX,github.blog,AI-Auto
@@ -5810,16 +5808,17 @@ DOMAIN-SUFFIX,githubpreview.dev,AI-Auto
 DOMAIN-SUFFIX,githubstatus.com,AI-Auto
 DOMAIN-SUFFIX,githubuniverse.com,AI-Auto
 DOMAIN-SUFFIX,githubusercontent.com,AI-Auto
+DOMAIN-SUFFIX,gitlab.com,AI-Auto
+DOMAIN-SUFFIX,jsdelivr.net,AI-Auto
 DOMAIN-SUFFIX,myoctocat.com,AI-Auto
 DOMAIN-SUFFIX,npm.community,AI-Auto
 DOMAIN-SUFFIX,npmjs.com,AI-Auto
 DOMAIN-SUFFIX,npmjs.org,AI-Auto
 DOMAIN-SUFFIX,opensource.guide,AI-Auto
-DOMAIN-SUFFIX,rawgit.com,AI-Auto
 DOMAIN-SUFFIX,rawgithub.com,AI-Auto
 DOMAIN-SUFFIX,repo.new,AI-Auto
 DOMAIN-SUFFIX,thegithubshop.com,AI-Auto
-DOMAIN-SUFFIX,jsdelivr.net,AI-Auto
+DOMAIN-SUFFIX,unpkg.com,AI-Auto
 DOMAIN-KEYWORD,github,AI-Auto
 DOMAIN,d1q6f0aelx0por.cloudfront.net,全球代理
 DOMAIN,d2wy8f7a9ursnm.cloudfront.net,全球代理
