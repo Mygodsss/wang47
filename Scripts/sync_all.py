@@ -332,7 +332,7 @@ RULE_META = {
     "googlevoice": ("📞 Google Voice 虚拟号码", "google", 51),
     "googledrive": ("💾 Google 云端硬盘 Drive", "google", 52),
     "google": ("🔍 Google 搜索与基础生态", "google", 53),
-    "github": ("🐙 GitHub 开发者代码仓", "AI-Auto", 60),
+    "github": ("🐙 GitHub 与开源 CDN", "AI-Auto", 60),
     "docker": ("🐳 Docker 容器与镜像源", "全球代理", 61),
     "microsoft": ("💻 微软服务与 Office", "全球代理", 62),
     "wise": ("💱 Wise 跨国跨境汇款", "全球代理", 63),

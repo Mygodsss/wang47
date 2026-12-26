@@ -1,4 +1,4 @@
-# Shadowrocket 规则集: 🐙 GitHub 开发者代码仓
+# Shadowrocket 规则集: 🐙 GitHub 与开源 CDN
 # 同步源: rule/QuantumultX/github.list
 
 DOMAIN-SUFFIX,atom.io
