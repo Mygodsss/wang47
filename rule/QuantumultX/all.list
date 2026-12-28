@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-27 07:28:30 (UTC+8)
+# 更新时间: 2026-12-28 20:35:41 (UTC+8)
 
 HOST-SUFFIX,translate.googleapis.com,台湾节点
 HOST-SUFFIX,translate-pa.googleapis.com,台湾节点
@@ -96,23 +96,38 @@ HOST-SUFFIX,segment.io,AI-Auto
 HOST-SUFFIX,segment.com,AI-Auto
 HOST-SUFFIX,browser-intake-datadoghq.com,AI-Auto
 HOST-SUFFIX,browser-intake-us5-datadoghq.com,AI-Auto
-HOST-SUFFIX,meta.ai,AI-Auto
-HOST-SUFFIX,meta.com,AI-Auto
-HOST-SUFFIX,muse.ai,AI-Auto
-HOST-SUFFIX,metaaivm.com,AI-Auto
-HOST-SUFFIX,metaaiusercontent.com,AI-Auto
-HOST-SUFFIX,atmeta.com,AI-Auto
-HOST-SUFFIX,vibes.ai,AI-Auto
-HOST-SUFFIX,llama.com,AI-Auto
-HOST-SUFFIX,llamameta.net,AI-Auto
-HOST-SUFFIX,facebook.com,AI-Auto
-HOST-SUFFIX,facebook.net,AI-Auto
-HOST-SUFFIX,fb.com,AI-Auto
-HOST-SUFFIX,fb.me,AI-Auto
-HOST-SUFFIX,fbcdn.net,AI-Auto
-HOST-SUFFIX,fbsbx.com,AI-Auto
-HOST-SUFFIX,messenger.com,AI-Auto
-HOST-SUFFIX,m.me,AI-Auto
+HOST-SUFFIX,meta.ai,全球代理
+HOST-SUFFIX,meta.com,全球代理
+HOST-SUFFIX,muse.ai,全球代理
+HOST-SUFFIX,metaaivm.com,全球代理
+HOST-SUFFIX,metaaiusercontent.com,全球代理
+HOST-SUFFIX,atmeta.com,全球代理
+HOST-SUFFIX,vibes.ai,全球代理
+HOST-SUFFIX,llama.com,全球代理
+HOST-SUFFIX,llamameta.net,全球代理
+HOST-SUFFIX,facebook.com,全球代理
+HOST-SUFFIX,facebook.net,全球代理
+HOST-SUFFIX,fb.com,全球代理
+HOST-SUFFIX,fb.me,全球代理
+HOST-SUFFIX,fbcdn.net,全球代理
+HOST-SUFFIX,fbcdn.com,全球代理
+HOST-SUFFIX,fbsbx.com,全球代理
+HOST-SUFFIX,fburl.com,全球代理
+HOST-SUFFIX,fb.watch,全球代理
+HOST-SUFFIX,messenger.com,全球代理
+HOST-SUFFIX,m.me,全球代理
+HOST-SUFFIX,accountkit.com,全球代理
+HOST-SUFFIX,fbinfra.net,全球代理
+HOST-SUFFIX,tfbnw.net,全球代理
+HOST-SUFFIX,instagram.com,全球代理
+HOST-SUFFIX,cdninstagram.com,全球代理
+HOST-SUFFIX,ig.me,全球代理
+HOST-SUFFIX,igcdn.com,全球代理
+HOST-SUFFIX,igsonar.com,全球代理
+HOST-SUFFIX,instagr.am,全球代理
+HOST-SUFFIX,threads.net,全球代理
+HOST-SUFFIX,threads.com,全球代理
+HOST-KEYWORD,metaai,全球代理
 HOST,api.jetbrains.ai,AI-Auto
 HOST,claude.site,AI-Auto
 HOST,cloud.zed.dev,AI-Auto
