@@ -5,10 +5,10 @@
 
 #Title: AWAvenue Ads Rule
 #--------------------------------------
-#Total lines: 1013
+#Total lines: 1031
 #Version: 1.8.0-release
-#Update time: 2026-12-26 14:43:02 UTC+8
-#Update content: 新增拦截领页、旺脉、优量汇、Sigmob、泛为等广告SDK请求域名#225，感谢@lidecpu
+#Update time: 2026-12-29 02:52:01 UTC+8
+#Update content: 新增拦截京x、淘x广告监测与隐私上报域名
 
 #Homepage: https://github.com/TG-Twilight/AWAvenue-Ads-Rule
 #License: https://github.com/TG-Twilight/AWAvenue-Ads-Rule/blob/main/LICENSE
@@ -124,7 +124,6 @@ HOST,ads.adfunlink.com,reject
 HOST,ads.auctions.yahoo.com,reject
 HOST,ads.cup.com.cn,reject
 HOST,ads.finance.yahoo.com,reject
-HOST,ads.google.cn,reject
 HOST,ads.huan.tv,reject
 HOST,ads.huantest.com,reject
 HOST,ads.icloseli.cn,reject
@@ -153,7 +152,6 @@ HOST,adse.test.ximalaya.com,reject
 HOST,adse.wsa.ximalaya.com,reject
 HOST,adse.ximalaya.com,reject
 HOST,adsebs.ximalaya.com,reject
-HOST,adsense.google.cn,reject
 HOST,adserver.unityads.unity3d.com,reject
 HOST,adservice.google.com,reject
 HOST,adservice.sigmob.cn,reject
@@ -230,6 +228,7 @@ HOST,analysis.chatglm.cn,reject
 HOST,analysis.yozocloud.cn,reject
 HOST,analytics-api.samsunghealthcn.com,reject
 HOST,analytics.adjust.cn,reject
+HOST,analytics.map.qq.com,reject
 HOST,analytics.oceanengine.com,reject
 HOST,analytics.pinterest.com,reject
 HOST,analytics.pointdrive.linkedin.com,reject
@@ -237,6 +236,7 @@ HOST,analytics.query.yahoo.com,reject
 HOST,analytics.rayjump.com,reject
 HOST,analytics.s3.amazonaws.com,reject
 HOST,analytics.tiktok.com,reject
+HOST,analytics.us.tiktok.com,reject
 HOST,analytics.woozooo.com,reject
 HOST,analyticsengine.s3.amazonaws.com,reject
 HOST,analyze.lemurbrowser.com,reject
@@ -299,6 +299,7 @@ HOST,bdapi-ads.realmemobile.com,reject
 HOST,bdapi-in-ads.realmemobile.com,reject
 HOST,bdapi.ads.oppomobile.com,reject
 HOST,bdcdncnc.inter.71edge.com,reject
+HOST,bdlog.tanx.com,reject
 HOST,beacon-api.aliyuncs.com,reject
 HOST,beacon.qq.com,reject
 HOST,beaconcdn.qq.com,reject
@@ -308,13 +309,14 @@ HOST,bes-mtj.baidu.com,reject
 HOST,bgg.baidu.com,reject
 HOST,bianxian.com,reject
 HOST,bid.shanghailingye.cn,reject
-HOST,biz.weibo.com,reject
 HOST,bj-td-menta-01-callback.advlion.com,reject
 HOST,bj.ad.track.66mobi.com,reject
 HOST,books-analytics-events.apple.com,reject
 HOST,boost-cmp.hismarttv.com,reject
 HOST,bootpreload.uve.weibo.com,reject
+HOST,bootrealtime.uve.weibo.com,reject
 HOST,brandadsstatic.vivo.com.cn,reject
+HOST,brandvideo.biz.weibo.com,reject
 HOST,browser.events.data.msn.cn,reject
 HOST,browser.events.data.msn.com,reject
 HOST,browsercfg-drcn.cloud.dbankcloud.cn,reject
@@ -346,6 +348,7 @@ HOST,cdn.liftoff-creatives.io,reject
 HOST,cdn.ynuf.aliapp.org,reject
 HOST,cfg.imtt.qq.com,reject
 HOST,chat1.jd.com,reject
+HOST,cheka.biz.weibo.com,reject
 HOST,chiq-cloud.com,reject
 HOST,ck.ads.oppomobile.com,reject
 HOST,click.chinaliftoff.io,reject
@@ -419,6 +422,7 @@ HOST,events-drcn.op.dbankcloud.cn,reject
 HOST,events.reddit.com,reject
 HOST,events.redditmedia.com,reject
 HOST,eventv1.leidong.rayenergytech.com,reject
+HOST,ex.m.jd.com,reject
 HOST,fancyapi.com,reject
 HOST,fclog.baidu.com,reject
 HOST,feed-image.baidu.com,reject
@@ -436,7 +440,6 @@ HOST,g.fancyapi.com,reject
 HOST,g2.ganjing.world,reject
 HOST,game.loveota.com,reject
 HOST,gdfp.gifshow.com,reject
-HOST,gemini.yahoo.com,reject
 HOST,geo.yahoo.com,reject
 HOST,getui.cn,reject
 HOST,ggx.cmvideo.cn,reject
@@ -498,6 +501,7 @@ HOST,iadsdk.apple.com,reject
 HOST,ifacelog.iqiyi.com,reject
 HOST,ifs.tanx.com,reject
 HOST,ii.gdt.qq.com,reject
+HOST,im-x.jd.com,reject
 HOST,image-ad.sm.cn,reject
 HOST,image.hpplay.cn,reject
 HOST,images.outbrainimg.com,reject
@@ -527,6 +531,7 @@ HOST,jpush.cn,reject
 HOST,jpush.html5.qq.com,reject
 HOST,jpush.io,reject
 HOST,jswebcollects.kugou.com,reject
+HOST,kadmimage.biz.weibo.com,reject
 HOST,kde.qq.com,reject
 HOST,kepler.jd.com,reject
 HOST,kl.67it.com,reject
@@ -713,6 +718,8 @@ HOST,plbslog.umeng.com,reject
 HOST,pms.mb.qq.com,reject
 HOST,policy.video.ptqy.gitv.tv,reject
 HOST,pos.baidu.com,reject
+HOST,preload-click.uve.weibo.com,reject
+HOST,preload-impression.uve.weibo.com,reject
 HOST,prod-mediate-events.applovin.com,reject
 HOST,prom-sdkv2.jysper.net,reject
 HOST,promotion-partner.kuaishou.com,reject
@@ -775,9 +782,12 @@ HOST,sdk.hzzfcm.com,reject
 HOST,sdk.markmedia.com.cn,reject
 HOST,sdk.mobads.adwangmai.com,reject
 HOST,sdk.zhangyuyidong.cn,reject
+HOST,sdkaction.biz.weibo.com,reject
 HOST,sdkapi.cloooud.com,reject
 HOST,sdkapp.uve.weibo.com,reject
 HOST,sdkauth.hpplay.cn,reject
+HOST,sdkclick.biz.weibo.com,reject
+HOST,sdkclick.uve.weibo.com,reject
 HOST,sdkconf.avlyun.com,reject
 HOST,sdkconfig.ad.intl.xiaomi.com,reject
 HOST,sdkconfig.ad.xiaomi.com,reject
@@ -785,6 +795,7 @@ HOST,sdkconfig.play.aiseet.atianqi.com,reject
 HOST,sdkconfig.video.qq.com,reject
 HOST,sdkg.fancyapi.com,reject
 HOST,sdklog.zhangyuyidong.cn,reject
+HOST,sdkmonitor.biz.weibo.com,reject
 HOST,sdkoptedge.chinanetcenter.com,reject
 HOST,sdkreport.e.qq.com,reject
 HOST,sdktmp.hubcloud.com.cn,reject
@@ -795,6 +806,7 @@ HOST,search5-search-hl.ixigua.com,reject
 HOST,search5-search.ixigua.com,reject
 HOST,securemetrics.apple.com,reject
 HOST,securepubads.g.doubleclick.net,reject
+HOST,seeds-sina.xycdn.com,reject
 HOST,sensors-log.dongqiudi.com,reject
 HOST,sentry.music.163.com,reject
 HOST,service.changhong.upgrade2.huan.tv,reject
@@ -802,6 +814,7 @@ HOST,service.vmos.cn,reject
 HOST,sf16-static.i18n-pglstatp.com,reject
 HOST,sf3-fe-tos.pglstatp-toutiao.com,reject
 HOST,sf6-fe-tos.pglstatp-toutiao.com,reject
+HOST,sh.jd.com,reject
 HOST,shihuo-new.log.shihuocdn.cn,reject
 HOST,shihuo.log.shihuocdn.cn,reject
 HOST,shouji.sogou.com,reject
@@ -830,6 +843,7 @@ HOST,statsigapi.net,reject
 HOST,stg-data.ads.heytapmobi.com,reject
 HOST,stun.hitv.com,reject
 HOST,success.ctobsnssdk.com,reject
+HOST,sugar.zhihu.com,reject
 HOST,supply.inmobicdn.net,reject
 HOST,sv-video.play.aiseet.atianqi.com,reject
 HOST,syh-imp.cdnjtzy.com,reject
@@ -883,6 +897,7 @@ HOST,tnc3-bjlgy.snssdk.com,reject
 HOST,tnc3-bjlgy.toutiaoapi.com,reject
 HOST,tobapplog.ctobsnssdk.com,reject
 HOST,toblog.ctobsnssdk.com,reject
+HOST,toblog.volceapplog.com,reject
 HOST,tpa-hcdn.iqiyi.com,reject
 HOST,tpc.googlesyndication-cn.com,reject
 HOST,tpc.googlesyndication.com,reject
@@ -960,6 +975,7 @@ HOST,vipgslb.hpplay.cn,reject
 HOST,virusinfo-cloudscan-cn.heytapmobi.com,reject
 HOST,vlive.qqvideo.tc.qq.com,reject
 HOST,volc.bj.ad.track.66mobi.com,reject
+HOST,vs.biz.weibo.com,reject
 HOST,vungle.com,reject
 HOST,w.l.qq.com,reject
 HOST,w1.askwai.com,reject
@@ -967,6 +983,8 @@ HOST,w1.gskwai.com,reject
 HOST,w1.kskwai.com,reject
 HOST,watson.microsoft.com,reject
 HOST,watson.telemetry.microsoft.com,reject
+HOST,wbapp.mobile.sina.cn,reject
+HOST,wbapp.uve.weibo.com,reject
 HOST,wcp.taobao.com,reject
 HOST,weather-analytics-events.apple.com,reject
 HOST,weather-community-drcn.weather.dbankcloud.cn,reject
