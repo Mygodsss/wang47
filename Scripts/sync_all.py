@@ -999,10 +999,12 @@ def assemble_quantumultx_conf(repo_user="Mygodsss", repo_name="wang47", policy_w
     ]
 
     for it in scanned_items:
+        js_ref = get_git_file_ref(it["js_rel"])
+        png_ref = get_git_file_ref(it["png_rel"])
         dynamic_tasks.append(
-            f"event-interaction https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/{it['js_rel']}?v={it['js_hash']}, "
+            f"event-interaction https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@{js_ref}/{it['js_rel']}?v={it['js_hash']}, "
             f"tag={it['tag']}, "
-            f"img-url=https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@main/{it['png_rel']}, "
+            f"img-url=https://fastly.jsdelivr.net/gh/{repo_user}/{repo_name}@{png_ref}/{it['png_rel']}, "
             f"enabled=true"
         )
         task_keys.append(it["name"])

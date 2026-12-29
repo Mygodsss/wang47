@@ -1,9 +1,11 @@
 /**
- * Quantumult X 全球主流 AI 可用性并发诊断 (绑定选中节点 · 严谨版)
+ * Quantumult X 全球主流 AI 可用性与送中并发诊断 (绑定选中节点 · 极简对齐版)
  */
 const targetPolicy = (typeof $environment !== "undefined")
     ? ($environment.params || $environment.executeNode || "")
     : "";
+
+const UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
 
 function fetchUrl(url, extraOpts = {}) {
     return new Promise(resolve => {
@@ -34,121 +36,162 @@ function fetchUrl(url, extraOpts = {}) {
     });
 }
 
-const BLOCKED_AI_COUNTRIES = new Set(["CN", "HK", "MO", "RU", "BY", "KP", "IR", "SY", "CU"]);
+// 兼容 HTTP 103 Early Hints 与正常 2xx/3xx 响应
+function isOkStatus(code) {
+    return code === 103 || (code >= 200 && code < 400);
+}
 
-async function checkTraceService(label, traceUrl, apiUrl) {
-    const [tr, api] = await Promise.all([
-        fetchUrl(traceUrl),
-        apiUrl ? fetchUrl(apiUrl, { redirection: false }) : Promise.resolve(null)
+// 状态置左固定 2 字 + 全角竖线：在 iOS 非等宽字体下实现像素级垂直对齐
+function formatLine(state, name, loc = "") {
+    const tag = loc ? ` (${loc})` : "";
+    if (state === "cn") return `🔴 送中 ｜ ${name} (CN)`;
+    if (state === "region") return `🔴 受限 ｜ ${name}${tag}`;
+    if (state === "risk") return `🟡 拦截 ｜ ${name}${tag}`;
+    if (state === "timeout") return `⚪ 超时 ｜ ${name}`;
+    return `🟢 可用 ｜ ${name}${tag}`;
+}
+
+const STRICT_BLOCKED = new Set(["HK", "MO", "RU", "BY", "KP", "IR", "SY", "CU"]);
+const SANCTION_BLOCKED = new Set(["RU", "BY", "KP", "IR", "SY", "CU"]);
+
+async function checkChatGPT() {
+    const [tr, comp] = await Promise.all([
+        fetchUrl("https://chatgpt.com/cdn-cgi/trace"),
+        fetchUrl("https://api.openai.com/compliance/cookie_requirements")
     ]);
-    if (!tr.ok) return `${label}：⚠️ 超时未响应`;
-    const locMatch = tr.body.match(/loc=([A-Z]{2})/);
-    const loc = locMatch ? locMatch[1] : "未知";
-    if (BLOCKED_AI_COUNTRIES.has(loc)) {
-        return `${label}：🔴 地区受限 (${loc})`;
+    if (!tr.ok && !comp.ok) return formatLine("timeout", "ChatGPT");
+
+    const locMatch = tr.ok ? tr.body.match(/loc=([A-Z]{2})/) : null;
+    const loc = locMatch ? locMatch[1] : "";
+    if (loc === "CN") return formatLine("cn", "ChatGPT", "CN");
+
+    if (comp.ok && /unsupported_country/i.test(comp.body)) {
+        return formatLine("region", "ChatGPT", STRICT_BLOCKED.has(loc) ? loc : "");
     }
-    if (api && api.ok) {
-        if (api.status === 403 || api.status === 451) {
-            return `${label}：🟡 出口 (${loc}) · 触发风控/拦截 (${api.status})`;
-        }
-        if (api.status >= 200 && api.status < 400) {
-            return `${label}：🟢 畅通 (${loc})`;
-        }
+    if (STRICT_BLOCKED.has(loc)) {
+        return formatLine("region", "ChatGPT", loc);
     }
-    return `${label}：🟢 出口支持 (${loc})`;
+    if (comp.ok && (comp.status === 403 || /cf-mitigated|Just a moment|Attention Required/i.test(comp.body))) {
+        return formatLine("risk", "ChatGPT", loc);
+    }
+    return formatLine("ok", "ChatGPT", loc);
+}
+
+async function checkTraceAI(name, traceUrl, homeUrl, blockedSet) {
+    const [tr, home] = await Promise.all([
+        fetchUrl(traceUrl),
+        fetchUrl(homeUrl, { redirection: false })
+    ]);
+    if (!tr.ok && !home.ok) return formatLine("timeout", name);
+
+    const locMatch = tr.ok ? tr.body.match(/loc=([A-Z]{2})/) : null;
+    const loc = locMatch ? locMatch[1] : "";
+    if (loc === "CN") return formatLine("cn", name, "CN");
+
+    const locHeader = home.ok ? String(home.headers["location"] || home.headers["Location"] || "").toLowerCase() : "";
+    if (
+        (loc && blockedSet.has(loc)) ||
+        (home.ok && (home.status === 451 || /unsupported|unavailable|blocked/i.test(locHeader)))
+    ) {
+        return formatLine("region", name, loc);
+    }
+    if (
+        home.ok &&
+        (home.status === 403 || /cf-mitigated/i.test(JSON.stringify(home.headers)) || /Just a moment|Attention Required/i.test(home.body))
+    ) {
+        return formatLine("risk", name, loc);
+    }
+    if ((home.ok && isOkStatus(home.status)) || loc) {
+        return formatLine("ok", name, loc);
+    }
+    return formatLine("risk", name, loc);
 }
 
 async function checkGemini() {
-    const r = await fetchUrl("https://gemini.google.com/", { redirection: false });
-    if (!r.ok) return "✨ Google Gemini ：⚠️ 超时未响应";
-    const locHeader = String(r.headers["location"] || r.headers["Location"] || "").toLowerCase();
-    if (r.status === 403 || r.status === 451 || locHeader.includes("unsupported") || locHeader.includes("sorry") || r.body.includes("unsupported")) {
-        return "✨ Google Gemini ：🔴 地区不支持";
+    const [gem, yt] = await Promise.all([
+        fetchUrl("https://gemini.google.com/", { redirection: false }),
+        fetchUrl("https://www.youtube.com/premium", {
+            headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" }
+        })
+    ]);
+    if (!gem.ok && !yt.ok) return formatLine("timeout", "Gemini");
+
+    let loc = "";
+    if (yt.ok && yt.body) {
+        const m = yt.body.match(/"gl"\s*:\s*"([A-Z]{2})"/i);
+        if (m && m[1]) loc = m[1].toUpperCase();
+        else if (yt.body.includes("www.google.cn")) loc = "CN";
     }
-    if (r.status >= 200 && r.status < 400) {
-        return "✨ Google Gemini ：🟢 页面可达";
+    if (loc === "CN") return formatLine("cn", "Gemini", "CN");
+
+    const locHeader = gem.ok ? String(gem.headers["location"] || gem.headers["Location"] || "").toLowerCase() : "";
+    if (gem.ok && (gem.status === 429 || locHeader.includes("/sorry/"))) {
+        return formatLine("risk", "Gemini", loc);
     }
-    return `✨ Google Gemini ：⚠️ 异常 (${r.status})`;
+    if (
+        (loc && SANCTION_BLOCKED.has(loc)) ||
+        (gem.ok && (gem.status === 403 || gem.status === 451 || locHeader.includes("unsupported") || gem.body.includes("unsupported")))
+    ) {
+        return formatLine("region", "Gemini", loc);
+    }
+    if (!gem.ok || isOkStatus(gem.status)) {
+        return formatLine("ok", "Gemini", loc);
+    }
+    return formatLine("risk", "Gemini", loc);
 }
 
 async function checkMuseAI() {
-    const navHeaders = {
-        "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language": "en-US,en;q=0.9",
-        "Sec-Fetch-Dest": "document",
-        "Sec-Fetch-Mode": "navigate",
-        "Sec-Fetch-Site": "none",
-        "Sec-Fetch-User": "?1",
-        "Upgrade-Insecure-Requests": "1"
-    };
     const [muse, meta] = await Promise.all([
-        fetchUrl("https://muse.ai/", { redirection: false, headers: navHeaders }),
-        fetchUrl("https://www.meta.ai/", { headers: navHeaders })
+        fetchUrl("https://muse.ai/robots.txt"),
+        fetchUrl("https://www.meta.ai/", {
+            headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" }
+        })
     ]);
+    if (!muse.ok && !meta.ok) return formatLine("timeout", "Muse");
 
-    if (!muse.ok) return "🎨 Meta Muse AI  ：⚠️ 超时未响应";
-    const museLoc = String(muse.headers["location"] || muse.headers["Location"] || "").toLowerCase();
-    if (muse.status === 451 || museLoc.includes("unavailable") || museLoc.includes("unsupported") || museLoc.includes("blocked")) {
-        return `🎨 Meta Muse AI  ：🔴 地区受限 (${muse.status})`;
-    }
-    if (muse.status === 403) {
-        return "🎨 Meta Muse AI  ：🟡 触发风控/拦截 (403)";
-    }
-
+    let loc = "";
     if (meta.ok && meta.body) {
-        if (meta.status === 451 || /AbraGeoBlockedErrorRoot|GeoBlockedError|not available in your country|isn't available in your country/i.test(meta.body)) {
-            return "🎨 Meta Muse AI  ：🔴 出口地区受限";
-        }
-        if (/KadabraRootContainer/i.test(meta.body)) {
-            const locMatch = meta.body.match(/"code"\s*:\s*"[a-z]{2}_([A-Z]{2})"/);
-            const loc = locMatch ? locMatch[1] : "";
-            if (loc && BLOCKED_AI_COUNTRIES.has(loc)) {
-                return `🎨 Meta Muse AI  ：🔴 出口地区受限 (${loc})`;
-            }
-            return loc ? `🎨 Meta Muse AI  ：🟢 畅通 (${loc})` : "🎨 Meta Muse AI  ：🟢 畅通";
-        }
+        const m =
+            meta.body.match(/"code"\s*:\s*"[a-z]{2}_([A-Z]{2})"/) ||
+            meta.body.match(/"locale"\s*:\s*"[a-z]{2}_([A-Z]{2})"/) ||
+            meta.body.match(/"country_code"\s*:\s*"([A-Z]{2})"/i);
+        if (m && m[1]) loc = m[1].toUpperCase();
     }
+    if (loc === "CN") return formatLine("cn", "Muse", "CN");
 
-    if (muse.status >= 200 && muse.status < 400) {
-        return "🎨 Meta Muse AI  ：🟢 页面可达 (需账号同区)";
+    const metaBlocked =
+        meta.ok &&
+        (meta.status === 451 ||
+            /AbraGeoBlockedErrorRoot|GeoBlockedError|not available in your country|isn't available in your country|unavailable in your region/i.test(meta.body));
+    if ((muse.ok && muse.status === 451) || metaBlocked || (loc && STRICT_BLOCKED.has(loc))) {
+        return formatLine("region", "Muse", loc);
     }
-    return `🎨 Meta Muse AI  ：⚠️ 状态异常 (${muse.status})`;
-}
-
-async function checkStandard(label, url) {
-    const r = await fetchUrl(url, { redirection: false });
-    if (!r.ok) return `${label}：⚠️ 超时未响应`;
-    const locHeader = String(r.headers["location"] || r.headers["Location"] || "").toLowerCase();
-    if (r.status === 451 || locHeader.includes("unsupported") || locHeader.includes("blocked") || locHeader.includes("unavailable")) {
-        return `${label}：🔴 地区受限 (${r.status})`;
+    if (muse.ok && muse.status === 403) {
+        return formatLine("risk", "Muse", loc);
     }
-    if (r.status === 403 || /cf-mitigated/i.test(JSON.stringify(r.headers)) || r.body.includes("Just a moment") || r.body.includes("Attention Required")) {
-        return `${label}：🟡 拦截/需人机验证 (${r.status})`;
+    if ((muse.ok && isOkStatus(muse.status)) || (meta.ok && isOkStatus(meta.status))) {
+        return formatLine("ok", "Muse", loc);
     }
-    if (r.status >= 200 && r.status < 300) return `${label}：🟢 畅通`;
-    if (r.status >= 300 && r.status < 400) return `${label}：🟢 可达 (跳转 ${r.status})`;
-    return `${label}：⚠️ 状态异常 (${r.status})`;
+    return formatLine("timeout", "Muse");
 }
 
 async function main() {
     const results = await Promise.all([
-        checkTraceService("🧠 OpenAI ChatGPT", "https://chatgpt.com/cdn-cgi/trace", "https://chatgpt.com/"),
-        checkTraceService("🎭 Claude AI     ", "https://claude.ai/cdn-cgi/trace", "https://claude.ai/"),
+        checkChatGPT(),
+        checkTraceAI("Claude", "https://claude.ai/cdn-cgi/trace", "https://claude.ai/", STRICT_BLOCKED),
         checkGemini(),
         checkMuseAI(),
-        checkStandard("⚡ xAI Grok      ", "https://grok.com/"),
-        checkStandard("🔎 Perplexity AI ", "https://www.perplexity.ai/"),
-        checkStandard("🪟 微软 Copilot  ", "https://copilot.microsoft.com/"),
-        checkStandard("💬 Poe (Quora)   ", "https://poe.com/login"),
-        checkStandard("🇫🇷 Mistral AI    ", "https://chat.mistral.ai/"),
-        checkStandard("🚀 Groq 推理     ", "https://groq.com/")
+        checkTraceAI("Grok", "https://grok.com/cdn-cgi/trace", "https://grok.com/", SANCTION_BLOCKED),
+        checkTraceAI("Perplexity", "https://www.perplexity.ai/cdn-cgi/trace", "https://www.perplexity.ai/", SANCTION_BLOCKED),
+        checkTraceAI("Copilot", "https://copilot.microsoft.com/cdn-cgi/trace", "https://copilot.microsoft.com/", SANCTION_BLOCKED),
+        checkTraceAI("Poe", "https://poe.com/cdn-cgi/trace", "https://poe.com/login", SANCTION_BLOCKED),
+        checkTraceAI("Mistral", "https://chat.mistral.ai/cdn-cgi/trace", "https://chat.mistral.ai/", SANCTION_BLOCKED)
     ]);
 
-    const nodeTag = targetPolicy ? `📍 检测节点/策略：${targetPolicy}` : "📍 检测路径：当前默认路由";
-    const message = [nodeTag, "────────────────────", ...results].join("\n");
+    const cleanNode = targetPolicy ? targetPolicy.split(/[|｜]/)[0].trim() : "当前默认路由";
+    const message = [`节点：${cleanNode}`, "────────────", ...results].join("\n");
     $done({
-        title: "🤖 全球 AI 可用性诊断 (真实出口)",
+        title: "AI 可用性诊断",
         message: message,
         content: message
     });
