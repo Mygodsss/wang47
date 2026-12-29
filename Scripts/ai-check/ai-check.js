@@ -125,12 +125,19 @@ async function checkGemini() {
     if (loc === "CN") return formatLine("cn", "Gemini", "CN");
 
     const locHeader = gem.ok ? String(gem.headers["location"] || gem.headers["Location"] || "").toLowerCase() : "";
+    if (locHeader.includes("google.cn") || (gem.ok && /,2,1,200,"CHN"/.test(gem.body))) {
+        return formatLine("cn", "Gemini", "CN");
+    }
     if (gem.ok && (gem.status === 429 || locHeader.includes("/sorry/"))) {
         return formatLine("risk", "Gemini", loc);
     }
     if (
         (loc && SANCTION_BLOCKED.has(loc)) ||
-        (gem.ok && (gem.status === 403 || gem.status === 451 || locHeader.includes("unsupported") || gem.body.includes("unsupported")))
+        (gem.ok &&
+            (gem.status === 403 ||
+                gem.status === 451 ||
+                /unsupported|unavailable|\/faq|support\.google\.com/.test(locHeader) ||
+                gem.body.includes("unsupported")))
     ) {
         return formatLine("region", "Gemini", loc);
     }
@@ -141,38 +148,85 @@ async function checkGemini() {
 }
 
 async function checkMuseAI() {
-    const [muse, meta] = await Promise.all([
+    const [muse, meta, ig] = await Promise.all([
         fetchUrl("https://muse.ai/robots.txt"),
         fetchUrl("https://www.meta.ai/", {
-            headers: { "User-Agent": UA, "Accept-Language": "en-US,en;q=0.9" }
+            headers: {
+                "User-Agent": "Twitterbot/1.0",
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "en-US,en;q=0.9"
+            }
+        }),
+        fetchUrl("https://www.instagram.com/", {
+            headers: {
+                "User-Agent": UA,
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "en-US,en;q=0.9",
+                "Sec-Fetch-Dest": "document",
+                "Sec-Fetch-Mode": "navigate",
+                "Sec-Fetch-Site": "none"
+            }
         })
     ]);
-    if (!muse.ok && !meta.ok) return formatLine("timeout", "Muse");
+    if (!muse.ok && !meta.ok && !ig.ok) return formatLine("timeout", "Muse");
 
+    // 1. 提取 Meta 内部同源 GeoIP 国家码（优先 Instagram PolarisSiteData，其次 Meta AI tosRegion/locale）
     let loc = "";
-    if (meta.ok && meta.body) {
-        const m =
-            meta.body.match(/"code"\s*:\s*"[a-z]{2}_([A-Z]{2})"/) ||
-            meta.body.match(/"locale"\s*:\s*"[a-z]{2}_([A-Z]{2})"/) ||
-            meta.body.match(/"country_code"\s*:\s*"([A-Z]{2})"/i);
-        if (m && m[1]) loc = m[1].toUpperCase();
+    if (ig.ok && ig.body) {
+        const igMatch =
+            ig.body.match(/"PolarisSiteData"\s*,\s*\[\]\s*,\s*\{\s*"country_code"\s*:\s*"([A-Za-z]{2})"/) ||
+            ig.body.match(/"country_code"\s*:\s*"([A-Za-z]{2})"/);
+        if (igMatch && igMatch[1]) loc = igMatch[1].toUpperCase();
     }
+    if (!loc && meta.ok && meta.body) {
+        const tosMatch = meta.body.match(
+            /\\?"isAllowed\\?"[^,]*,[^,]*\\?"blockReason\\?"[^,]*,[^,]*\\?"tosRegion\\?"\s*:\s*\\?"([A-Z]{2})\\?"/
+        );
+        if (tosMatch && tosMatch[1]) {
+            const raw = tosMatch[1] === "UK" ? "GB" : tosMatch[1];
+            if (raw !== "EU" && raw !== "RO") loc = raw;
+        }
+        if (!loc) {
+            const codeMatch =
+                meta.body.match(/\\?"code\\?"\s*:\s*\\?"[a-z]{2}_([A-Z]{2})\\?"/) ||
+                meta.body.match(/\\?"locale\\?"\s*:\s*\\?"[a-z]{2}_([A-Z]{2})\\?"/);
+            if (codeMatch && codeMatch[1]) loc = codeMatch[1].toUpperCase();
+        }
+    }
+
     if (loc === "CN") return formatLine("cn", "Muse", "CN");
 
-    const metaBlocked =
-        meta.ok &&
-        (meta.status === 451 ||
-            /AbraGeoBlockedErrorRoot|GeoBlockedError|not available in your country|isn't available in your country|unavailable in your region/i.test(meta.body));
-    if ((muse.ok && muse.status === 451) || metaBlocked || (loc && STRICT_BLOCKED.has(loc))) {
+    // 2. 借助 Twitterbot SSR 拿到的 isAllowed / GeoBlocked 判定真实区域准入（禁止盲目兜底绿灯）
+    const metaBody = (meta.ok && meta.body) ? meta.body : "";
+    const allowMatch = metaBody.match(/\\?"isAllowed\\?"\s*:\s*(true|false)/i);
+    const allowed = allowMatch ? allowMatch[1].toLowerCase() : "";
+    const geoBlocked =
+        /AbraGeoBlockedErrorRoot|GeoBlockedError|not (yet )?available in your country|isn't available in your country|unavailable in your region/i.test(metaBody);
+
+    if (
+        allowed === "false" ||
+        geoBlocked ||
+        (loc && STRICT_BLOCKED.has(loc)) ||
+        (meta.ok && (meta.status === 403 || meta.status === 451)) ||
+        (muse.ok && muse.status === 451)
+    ) {
         return formatLine("region", "Muse", loc);
     }
-    if (muse.ok && muse.status === 403) {
+
+    const challenged =
+        (meta.ok && (meta.status === 429 || /executeChallenge|Temporarily Blocked/i.test(metaBody))) ||
+        (muse.ok && muse.status === 403);
+    if (challenged) {
         return formatLine("risk", "Muse", loc);
     }
-    if ((muse.ok && isOkStatus(muse.status)) || (meta.ok && isOkStatus(meta.status))) {
+
+    const metaConfirmedOk =
+        allowed === "true" || /KadabraRootContainer|AbraRoot|AbraHomeRoot/i.test(metaBody);
+    if ((muse.ok && isOkStatus(muse.status)) && (metaConfirmedOk || loc)) {
         return formatLine("ok", "Muse", loc);
     }
-    return formatLine("timeout", "Muse");
+    if (!muse.ok) return formatLine("timeout", "Muse");
+    return formatLine("risk", "Muse", loc);
 }
 
 async function main() {
