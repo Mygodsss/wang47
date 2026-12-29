@@ -1,55 +1,54 @@
 # ==========================================================
 # tag: 🎨 Muse AI & Meta
-# policy: Muse
+# policy: AI-Auto
 # priority: 12
 # upstream: local
 # 涵盖：Meta Muse (含沙盒 VM 与产物预览) · Meta AI · Facebook / Instagram 鉴权
-# 注意：若本地脚本强制认 AI-Auto，请把上方 policy 与下方策略名统一替换为 AI-Auto
 # ==========================================================
 
 # 1. Muse & Meta AI 核心域名
-HOST-SUFFIX,meta.ai,Muse
-HOST-SUFFIX,meta.com,Muse
-HOST-SUFFIX,muse.ai,Muse
-HOST-SUFFIX,metaaivm.com,Muse
-HOST-SUFFIX,metaaiusercontent.com,Muse
-HOST-SUFFIX,atmeta.com,Muse
-HOST-SUFFIX,vibes.ai,Muse
-HOST-SUFFIX,llama.com,Muse
-HOST-SUFFIX,llamameta.net,Muse
+HOST-SUFFIX,meta.ai,AI-Auto
+HOST-SUFFIX,meta.com,AI-Auto
+HOST-SUFFIX,muse.ai,AI-Auto
+HOST-SUFFIX,metaaivm.com,AI-Auto
+HOST-SUFFIX,metaaiusercontent.com,AI-Auto
+HOST-SUFFIX,atmeta.com,AI-Auto
+HOST-SUFFIX,vibes.ai,AI-Auto
+HOST-SUFFIX,llama.com,AI-Auto
+HOST-SUFFIX,llamameta.net,AI-Auto
 
 # 2. Facebook 登录验证、短链与基础资源
-HOST-SUFFIX,facebook.com,Muse
-HOST-SUFFIX,facebook.net,Muse
-HOST-SUFFIX,fb.com,Muse
-HOST-SUFFIX,fb.me,Muse
-HOST-SUFFIX,fbcdn.net,Muse
-HOST-SUFFIX,fbcdn.com,Muse
-HOST-SUFFIX,fbsbx.com,Muse
-HOST-SUFFIX,fburl.com,Muse
-HOST-SUFFIX,fb.watch,Muse
-HOST-SUFFIX,messenger.com,Muse
-HOST-SUFFIX,m.me,Muse
-HOST-SUFFIX,accountkit.com,Muse
-HOST-SUFFIX,fbinfra.net,Muse
-HOST-SUFFIX,tfbnw.net,Muse
+HOST-SUFFIX,facebook.com,AI-Auto
+HOST-SUFFIX,facebook.net,AI-Auto
+HOST-SUFFIX,fb.com,AI-Auto
+HOST-SUFFIX,fb.me,AI-Auto
+HOST-SUFFIX,fbcdn.net,AI-Auto
+HOST-SUFFIX,fbcdn.com,AI-Auto
+HOST-SUFFIX,fbsbx.com,AI-Auto
+HOST-SUFFIX,fburl.com,AI-Auto
+HOST-SUFFIX,fb.watch,AI-Auto
+HOST-SUFFIX,messenger.com,AI-Auto
+HOST-SUFFIX,m.me,AI-Auto
+HOST-SUFFIX,accountkit.com,AI-Auto
+HOST-SUFFIX,fbinfra.net,AI-Auto
+HOST-SUFFIX,tfbnw.net,AI-Auto
 
 # 3. Instagram & Threads（防 Accounts Center 跨站鉴权与定位裂开）
-HOST-SUFFIX,instagram.com,Muse
-HOST-SUFFIX,cdninstagram.com,Muse
-HOST-SUFFIX,ig.me,Muse
-HOST-SUFFIX,igcdn.com,Muse
-HOST-SUFFIX,igsonar.com,Muse
-HOST-SUFFIX,instagr.am,Muse
-HOST-SUFFIX,threads.net,Muse
-HOST-SUFFIX,threads.com,Muse
+HOST-SUFFIX,instagram.com,AI-Auto
+HOST-SUFFIX,cdninstagram.com,AI-Auto
+HOST-SUFFIX,ig.me,AI-Auto
+HOST-SUFFIX,igcdn.com,AI-Auto
+HOST-SUFFIX,igsonar.com,AI-Auto
+HOST-SUFFIX,instagr.am,AI-Auto
+HOST-SUFFIX,threads.net,AI-Auto
+HOST-SUFFIX,threads.com,AI-Auto
 
 # 4. 关键词兜底（仅兜 metaai* 兄弟域，防误伤其他站）
-HOST-KEYWORD,metaai,Muse
+HOST-KEYWORD,metaai,AI-Auto
 
 # 5. 可选：Meta Quest / VR 账号互通（不用 Quest 保持注释即可）
-# HOST-SUFFIX,oculus.com,Muse
-# HOST-SUFFIX,oculuscdn.com,Muse
+# HOST-SUFFIX,oculus.com,AI-Auto
+# HOST-SUFFIX,oculuscdn.com,AI-Auto
 
 # 6. 可选：ASN 兜底（需 QX 已加载 ASN 库；启用前确认 WhatsApp 规则优先级高于 12）
-# IP-ASN,32934,Muse,no-resolve
+# IP-ASN,32934,AI-Auto,no-resolve
