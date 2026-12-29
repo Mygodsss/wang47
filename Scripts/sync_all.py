@@ -504,7 +504,7 @@ def scan_detection_scripts(scripts_dir="Scripts"):
     DEFAULT_META = {
         "server-info-pure": ("节点纯净度详情", "🛡️", "五维深度纯净度旗舰体检、AS 归属纠偏、原生住宅与机房判定"),
         "streaming-ui-check": ("流媒体解锁查询", "🎬", "Netflix、YouTube、TikTok 等全球版权与原生解锁检测"),
-        "ai-check": ("AI智能助手诊断", "🤖", "ChatGPT、Claude、Gemini 等主流前沿 AI 可用性与区域并发体检"),
+        "ai-check": ("AI智能助手诊断", "🤖", "ChatGPT、Claude、Gemini、Muse 等主流前沿 AI 可用性与区域并发体检"),
         "google-check": ("Google送中排查", "🔍", "Google 搜索归属地、原生 IP 未送中判定与风控验证码诊断"),
         "crypto-check": ("交易所合规排查", "🪙", "全球 11 大主流 Web3 交易所真实 API 连通性与地区合规并发体检")
     }

@@ -8,7 +8,7 @@
 ![Auto Sync](https://img.shields.io/badge/Auto%20Sync-Daily%20UTC%2B8-30D158?style=flat-square)
 ![Anti Downgrade](https://img.shields.io/badge/Guard-双端同步防降级自检-FF9F0A?style=flat-square)
 
-> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-29 10:51:22 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,474` 条<!-- TOTAL_RULES_END -->
+> 🕒 **最近自动编译**：<!-- SYNC_TIME_START -->`2026-12-29 16:47:23 (UTC+8)`<!-- SYNC_TIME_END --> ｜ 📦 **去重聚合总规则**：<!-- TOTAL_RULES_START -->`12,474` 条<!-- TOTAL_RULES_END -->
 
 </div>
 
@@ -49,7 +49,7 @@
 <!-- TOOLS_TABLE_START -->
 | 体检组件 | 图标 | 检测维度说明 | 脚本源码 |
 | :--- | :---: | :--- | :---: |
-| **AI智能助手诊断** | 🤖 | ChatGPT、Claude、Gemini 等主流前沿 AI 可用性与区域并发体检 | [查看源码](Scripts/ai-check/ai-check.js) |
+| **AI智能助手诊断** | 🤖 | ChatGPT、Claude、Gemini、Muse 等主流前沿 AI 可用性与区域并发体检 | [查看源码](Scripts/ai-check/ai-check.js) |
 | **交易所合规排查** | 🪙 | 全球 11 大主流 Web3 交易所真实 API 连通性与地区合规并发体检 | [查看源码](Scripts/crypto-check/crypto-check.js) |
 | **Google送中排查** | 🔍 | Google 搜索归属地、原生 IP 未送中判定与风控验证码诊断 | [查看源码](Scripts/google-check/google-check.js) |
 | **节点纯净度详情** | 🛡️ | 五维深度纯净度旗舰体检、AS 归属纠偏、原生住宅与机房判定 | [查看源码](Scripts/server-info-pure/server-info-pure.js) |
