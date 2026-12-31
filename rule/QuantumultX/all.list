@@ -1,5 +1,5 @@
 # Quantumult X 全量自动化集成规则表 (Pro 防冲突去重版)
-# 更新时间: 2026-12-29 19:24:35 (UTC+8)
+# 更新时间: 2026-12-31 08:56:19 (UTC+8)
 
 HOST-SUFFIX,translate.googleapis.com,台湾节点
 HOST-SUFFIX,translate-pa.googleapis.com,台湾节点
@@ -463,6 +463,7 @@ HOST,bianxian.com,reject
 HOST,bid.shanghailingye.cn,reject
 HOST,bj-td-menta-01-callback.advlion.com,reject
 HOST,bj.ad.track.66mobi.com,reject
+HOST,bjuser.jpush.cn,reject
 HOST,books-analytics-events.apple.com,reject
 HOST,boost-cmp.hismarttv.com,reject
 HOST,bootpreload.uve.weibo.com,reject
@@ -498,6 +499,8 @@ HOST,cdn.hpplay.com.cn,reject
 HOST,cdn.iads.unitychina.cn,reject
 HOST,cdn.liftoff-creatives.io,reject
 HOST,cdn.ynuf.aliapp.org,reject
+HOST,ce3e75d5-ipv6.jpush.cn,reject
+HOST,ce3e75d5.jpush.cn,reject
 HOST,cfg.imtt.qq.com,reject
 HOST,chat1.jd.com,reject
 HOST,cheka.biz.weibo.com,reject
@@ -524,6 +527,7 @@ HOST,commercial.shouji.360.cn,reject
 HOST,conf.hpplay.cn,reject
 HOST,config.chsmarttv.com,reject
 HOST,config.inmobi.com,reject
+HOST,config.jpush.cn,reject
 HOST,config.unityads.unity3d.com,reject
 HOST,cpc-service-square.aiclk.com,reject
 HOST,cpro.baidustatic.com,reject
@@ -654,6 +658,7 @@ HOST,ifacelog.iqiyi.com,reject
 HOST,ifs.tanx.com,reject
 HOST,ii.gdt.qq.com,reject
 HOST,im-x.jd.com,reject
+HOST,im64.jpush.cn,reject
 HOST,image-ad.sm.cn,reject
 HOST,image.hpplay.cn,reject
 HOST,images.outbrainimg.com,reject
@@ -677,9 +682,7 @@ HOST,irc.qubiankeji.com,reject
 HOST,ixav-cse.avlyun.com,reject
 HOST,iyfbodn.com,reject
 HOST,janapi.jd.com,reject
-HOST,jiguang.cn,reject
 HOST,jp.ad.gameley.com,reject
-HOST,jpush.cn,reject
 HOST,jpush.html5.qq.com,reject
 HOST,jpush.io,reject
 HOST,jswebcollects.kugou.com,reject
@@ -908,6 +911,7 @@ HOST,rt.applvn.com,reject
 HOST,rtb.adxsenmeng.com,reject
 HOST,rtb.voiceads.cn,reject
 HOST,s.amazon-adsystem.com,reject
+HOST,s.jpush.cn,reject
 HOST,s1.cdn-sg.advlion.com,reject
 HOST,s8t.teads.tv,reject
 HOST,saad.ms.zhangyue.net,reject
@@ -971,6 +975,7 @@ HOST,shihuo-new.log.shihuocdn.cn,reject
 HOST,shihuo.log.shihuocdn.cn,reject
 HOST,shouji.sogou.com,reject
 HOST,sigmob.com,reject
+HOST,sis-ipv6.jpush.cn,reject
 HOST,skdisplay.jd.com,reject
 HOST,sl.hpplay.cn,reject
 HOST,slb-p2p.vcloud.ks-live.com,reject
@@ -981,6 +986,8 @@ HOST,sms.ads.oppomobile.com,reject
 HOST,sngmta.qq.com,reject
 HOST,snowflake.qq.com,reject
 HOST,ssapi.anythinktech.com,reject
+HOST,ssp-sdk-api.jiguang.cn,reject
+HOST,ssp-sdk-status.jiguang.cn,reject
 HOST,ssp.cloooud.com,reject
 HOST,staging-notify.sec.miui.com,reject
 HOST,stat.dongqiudi.com,reject
@@ -990,6 +997,8 @@ HOST,static.ads-twitter.com,reject
 HOST,static.fancyapi.com,reject
 HOST,statichf.shihuocdn.cn,reject
 HOST,statics.woozooo.com,reject
+HOST,stats-ipv6.jpush.cn,reject
+HOST,stats.jpush.cn,reject
 HOST,stats.wp.com,reject
 HOST,statsigapi.net,reject
 HOST,stg-data.ads.heytapmobi.com,reject
@@ -1067,6 +1076,7 @@ HOST,tracker.gitee.com,reject
 HOST,tracking-adnet.vivo.com.cn,reject
 HOST,tracking.miui.com,reject
 HOST,tracking.rus.miui.com,reject
+HOST,tsis.jpush.cn,reject
 HOST,tstatic.66mobi.com,reject
 HOST,tuiguang.meitu.com,reject
 HOST,tvapp.hpplay.cn,reject
@@ -1101,6 +1111,7 @@ HOST,update0.aiclk.com,reject
 HOST,upgrade-update.hismarttv.com,reject
 HOST,uranus.jd.com,reject
 HOST,us.l.qq.com,reject
+HOST,user.jpush.cn,reject
 HOST,usr-api.aiclk.com,reject
 HOST,utoken.umeng.com,reject
 HOST,v.110route.cn,reject
